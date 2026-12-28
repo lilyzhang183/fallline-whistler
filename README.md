@@ -2,12 +2,28 @@
 
 **[Open Fallline](https://lilyzhang183.github.io/fallline-whistler/)** · [Plan with everything open](https://lilyzhang183.github.io/fallline-whistler/#plan) · [Explore slope angles](https://lilyzhang183.github.io/fallline-whistler/#slopes)
 
-An independent ski planner for Whistler and Blackcomb. Explore the slope map and preview a route across both mountains in a mobile or desktop browser.
+An independent ski planner for Whistler and Blackcomb. Open the link in Safari on iPhone or in a desktop browser. No sign-in is required.
 
-On an iPhone, open Fallline in Safari. Share the link to send the app to a friend. Saved plans stay in the browser. To send your plans too, use **Plan a lap → Saved → Export plans**. This exports all saved plans together.
+## Checking conditions
 
-For a sample route, choose **Plan a lap → Assume all open** and go from Roundhouse Lodge to 7th Heaven summit. The planner ignores closures and lift hours in this mode. The included resort report is a dated snapshot. Check the current resort report, posted signs and patrol instructions before skiing.
+Fallline checks the [Whistler Blackcomb terrain and lift report](https://www.whistlerblackcomb.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx) at launch and every five minutes while the tab is visible. It checks again on return if an update is due. The resort publishes on its own schedule. Tap the timestamp beside **Mountain status** to see the last successful check, refresh now or open the official sources.
 
-The browser version needs the screen awake and the tab visible for GPS recording. Export a GPX before closing the tab to keep the session. GPX files can include private location data. Saved plans and recorded tracks are separate from the published page.
+| Status | Meaning |
+| --- | --- |
+| Live | The resort report has been verified this session and its timestamp is at most 15 minutes old. |
+| Stale | The resort timestamp is more than 15 minutes old. A successful download alone cannot make it fresh. |
+| Offline | The latest check failed or the device lost connectivity. The last available report stays on screen. |
+| Saved | A cached or imported report awaits verification. |
+| Demo | Historical example only. Use it to explore the app. |
 
-The map and planner are bundled in `index.html`. Serve this folder over HTTPS for browser location access. Open `#plan` to go straight to the planner or `#slopes` for the slope map. See the app for map and terrain credits.
+The report covers lift operations, available wait times, trail status and grooming. A dash means a wait is unknown. Check the [snow and weather report](https://www.whistlerblackcomb.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx) separately. Always follow posted signs, closures and patrol instructions.
+
+## Routes and recording
+
+**Plan a lap → Resort report** recalculates the route when conditions change. Check the status and timestamp before relying on a preview. For a planning example, choose **Assume all open** and go from Roundhouse Lodge to 7th Heaven summit. This mode ignores closures, operating hours and reported waits.
+
+Saved plans stay in the browser. **Plan a lap → Saved → Export plans** exports all saved plans together. The browser needs the screen awake and the tab visible for GPS recording. Export your GPX before closing the tab. A GPX can include private location data.
+
+## Hosting
+
+GitHub Pages serves the map and planner from `index.html` on the `gh-pages` branch. A separate Fallline service reads the resort's public status page and returns just the report data. The browser requests the same URL for everyone, without including GPS tracks, saved plans or cookies. The service may reuse a response for up to a minute. See the app for terrain and map credits.

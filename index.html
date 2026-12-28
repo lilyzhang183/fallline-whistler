@@ -2,9 +2,9 @@
 <html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://fallline-whistler.cleverbarge9.chatgpt.site/api/conditions; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Fallline · Whistler Blackcomb ski planner</title>
-<meta name="description" content="Plan ski routes across Whistler and Blackcomb. Explore the slope map, choose lifts and runs, and compare an all-open preview with a saved report.">
+<meta name="description" content="Plan ski routes across Whistler and Blackcomb. Explore the slope map, choose lifts and runs, and check lift and trail reports with five-minute updates.">
 <meta name="theme-color" content="#125ce8">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow">
@@ -555,6 +555,24 @@ body.expanded #map{height:100%!important;width:100%}
 #slopeLink:disabled .forward{visibility:hidden}
 @media(max-width:365px){.sCaution{font-size:.66rem}#sCredit{max-width:65%;font-size:.56rem;padding:4px}.sScale{left:4px;padding:4px}.sMode button{font-size:.79rem}}
 @media(max-height:555px) and (max-width:735px){#slopePanel{max-height:57%}.sCaution{line-height:1.18}#sProfile{padding-top:2px}#sPlot{margin:4px 2px}}
+.stamp.feedStamp{font-size:.84rem;color:var(--muted);gap:8px;min-height:30px;max-width:100%;text-align:left;flex-wrap:wrap;line-height:1.3}
+.stamp.feedStamp:hover{color:var(--blue)}
+.feedStamp .signal{display:inline-flex;gap:6px;align-items:center;padding:4px 8px;font-weight:740;font-size:.8rem;line-height:1.2;border-radius:20px;background:#edf3fc;color:#305996}
+.signal::before{content:"";background:currentColor;width:7px;height:7px;border-radius:50%;flex:none}
+.feedStamp[data-status=Live] .signal{color:#006345;background:#def7ec}
+.feedStamp[data-status=Stale] .signal,.feedStamp[data-status=Demo] .signal,.feedStamp[data-status=Saved] .signal{color:#815008;background:#fff0ce}
+.feedStamp[data-status=Offline] .signal{color:#aa2439;background:#ffe9ee}
+.feedStamp .when{font-variant-numeric:tabular-nums}
+.feedStamp svg{flex:none}
+#modal .reportNote{color:#324963;line-height:1.48;margin-top:8px}
+#modal .reportNote a{text-decoration:underline}
+#modal .reportNote b{color:#112742}
+#modal .feedStamp{display:flex;margin:0}
+#modal .syncInfo{display:flex;flex-direction:column;gap:4px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;line-height:1.4;margin:14px 0}
+#modal .syncInfo div{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 12px}
+#modal .syncInfo span{color:var(--muted)}
+@media(max-width:375px){.feedStamp.stamp{gap:5px;font-size:.8rem}.feedStamp .signal{font-size:.76rem;padding:4px 6px}#planner .feedStamp svg{display:none}}
+
 </style>
 </head>
 <body>
@@ -1436,6 +1454,7 @@ function setGeo(geo=[],selected=0,route=null,fit=true){
 function resizeMap(){
   const box=canvas.getBoundingClientRect();
   if(box.width<=0||box.height<=0)return;
+  if(box.width===view.w&&box.height===view.h&&view.ratio===Math.min(devicePixelRatio||1,2.5))return;
   view.w=box.width;view.h=box.height;view.ratio=Math.min(devicePixelRatio||1,2.5);
   canvas.width=Math.round(view.w*view.ratio);canvas.height=Math.round(view.h*view.ratio);
   refit();
@@ -2250,7 +2269,7 @@ const slopes=(()=>{
   }
   function close(){
     if(!active())return;
-    page.hidden=true;$('panel').inert=false;$('map').inert=false;
+    page.hidden=true;$('panel').inert=false;$('map').inert=false;setTimeout(flushConditions,0);
     twoFingers.clear();gesture=mouse=null;drawing=false;
     refreshHeader();invalidate();
     document.querySelector('nav button.active')?.focus({preventScroll:true});
@@ -2492,7 +2511,7 @@ function planMode(ahead,results=false){
     S.scenario=scenarioCopy(S.scenario,'skip');
     S.departure=0;
     if(demoMode){
-      report=latest;demoMode=latest===SNAPSHOT;
+      report=latest;chosenDemo=false;demoMode=latest===SNAPSHOT;
       byId=Object.fromEntries(report.items.map(i=>[i.id,i]));
     }
   }
@@ -2509,7 +2528,7 @@ function planSwitch(){
     ${toggle('open','Assume all open','sun',S.allOpen)}
   </div>${S.allOpen?
     '<p class="aheadHint">Assume every lift and trail in the planner is open. Lift hours and closures are ignored.</p>':
-    '<div class="line between planStamp">'+reportStamp()+btn('refresh',icon('refresh',16,'rotate'),'','plain '+cls(busy,'spinning'),nativeApp?'Refresh resort report':'Update saved report')+'</div>'}`;
+    '<div class="line between planStamp">'+reportStamp()+btn('refresh',icon('refresh',16,'rotate'),'','plain '+cls(busy,'spinning'),'Refresh resort report')+'</div>'}`;
 }
 function aheadControls(){
   return `<div class="two aheadControls">
@@ -2709,7 +2728,7 @@ const post=(action,data={})=>window.webkit?.messageHandlers?.fallline?.postMessa
 function loadLocal(key,fallback){try{return JSON.parse(localStorage.getItem('ff-'+key))??fallback}catch{return fallback}}
 function keep(key,value){try{localStorage.setItem('ff-'+key,JSON.stringify(value));return true}catch{return false}}
 let report=loadLocal('report',SNAPSHOT);
-if(!report?.items||!(report.time>SNAPSHOT.time))report=SNAPSHOT;
+if(!Array.isArray(report?.items)||!Number.isFinite(report.time)||report.time<=SNAPSHOT.time||report.time>Date.now()+300000||report.items.length<225||report.items.some(i=>!i||!Number.isSafeInteger(i.id)||typeof i.n!=='string'))report=SNAPSHOT;
 let latest=report, demoMode=report===SNAPSHOT;
 const observed=loadLocal('observations',[]);
 function saveObservation(r){
@@ -2746,9 +2765,211 @@ function modal(title,html){
   $('modal').innerHTML=`<div class="line between"><h2>${esc(title)}</h2>${btn('close',icon('x'),'','square','Close')}</div>`+html;
   if(!$('modal').open)$('modal').showModal();
 }
-function reportStamp(){
-  return `<button class="stamp ${demoMode?'demoStamp':''}" data-action="source">${icon('clock',15)}<span>${demoMode?'Demo report':stale()?'Saved':'Report'} · ${sourceText()}</span>${icon('info',14)}</button>`;
+const SYNC_MS=5*60*1000;
+const CONDITIONS_URL='https://fallline-whistler.cleverbarge9.chatgpt.site/api/conditions';
+let verifiedReport=null, lastAttempt=0, checkFailed=false, chosenDemo=false;
+let pendingPaint=false, paintTimer=null, syncTimer=null, inFlight=null, controller=null;
+let paintedStatus='', isRefreshingView=false;
+function conditionState(){
+  if(demoMode)return 'Demo';
+  if(checkFailed||navigator.onLine===false)return 'Offline';
+  if(stale())return 'Stale';
+  if(report!==verifiedReport || !lastChecked)return busy?'Checking':'Saved';
+  return 'Live';
 }
+function stampText(){
+  const state=conditionState();
+  if(state==='Demo')return chosenDemo?'Demo':busy?'Checking · Demo':checkFailed?'Offline · Demo':'Demo';
+  return state;
+}
+function stampParts(){
+  return `<span class="signal">${stampText()}</span><span class="when">${sourceText()}</span>`;
+}
+function reportStamp(){
+  return `<button class="stamp feedStamp" data-action="source" aria-live="polite" data-status="${conditionState()}" title="Report details and freshness">${stampParts()}${icon('info',15)}</button>`;
+}
+function paintStatus(){
+  const state=conditionState(),key=[state,stampText(),report.time,busy,checkFailed,!!pendingPaint].join('/');
+  if(paintedStatus===key)return;
+  paintedStatus=key;
+  for(const stamp of document.querySelectorAll('.feedStamp')){
+    if(pendingPaint&&stamp.closest('#panel')){
+      stamp.dataset.status='Checking';
+      const label=stamp.querySelector('.signal');if(label)label.textContent='Updating';
+      continue;
+    }
+    stamp.dataset.status=state;
+    const label=stamp.querySelector('.signal'),time=stamp.querySelector('.when');
+    if(label)label.textContent=stampText();
+    if(time)time.textContent=sourceText();
+  }
+  for(const button of document.querySelectorAll('[data-action="refresh"]')){
+    button.classList.toggle('spinning',busy);
+    button.setAttribute('aria-busy',String(busy));
+  }
+  if($('modal').open&&document.querySelector('#reportDetails'))paintReportInfo();
+}
+function paintReportInfo(){
+  const el=document.querySelector('#reportDetails');
+  if(!el)return;
+  const state=conditionState();
+  const desc=state==='Demo'?'Daytime example only. These openings and waits are historical.':
+    state==='Offline'?'Update unavailable. You are viewing a saved report. Check the resort for changes.':
+    state==='Stale'?'The resort timestamp is over 15 minutes old. Check directly for changes.':
+    state==='Live'?'Verified against the resort feed within the last 15 minutes. Conditions can change between reports.':
+    state==='Checking'?'Checking the resort. The saved report is shown while you wait.':
+    'Saved copy. Its current status has not been verified.';
+  const checked=lastChecked?shortDate(lastChecked)+' · '+shortTime(lastChecked)+' PT':'No successful check yet';
+  el.innerHTML=`<div class="stamp feedStamp" data-status="${state}">${stampParts()}</div>
+    <p class="reportNote">${desc}</p>
+    <div class="syncInfo"><div><span>Last successful check</span><b>${checked}</b></div>
+    <div><span>Auto-update</span><b>${busy?'Checking now…':'Every 5 min while open'}</b></div></div>
+    <p class="reportNote">The time beside the status comes from the resort. A dash means no wait was reported. Zero means a reported zero-minute wait.</p>`;
+}
+function sourceInfo(){
+  modal('Mountain report',`<div id="reportDetails"></div>
+    ${btn('refresh',icon('refresh',17)+'Refresh now','','btn primary wide')}
+    <p class="reportNote">${external(REPORT_URL,'Whistler Blackcomb report')} · ${external('https://www.whistlerblackcomb.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx','Snow &amp; weather')} · ${external('https://www.whistlerblackcomb.com/the-mountain/mountain-conditions/mountain-cams.aspx','Cameras')} · ${external(MYEPIC,'My Epic')}</p>
+    <p class="reportNote">Check posted closures and patrol instructions. All-open previews ignore closures, hours and actual waits.</p>
+    ${latest!==SNAPSHOT?btn('switchSource',demoMode?'Return to latest report':'Try the daytime demo','','btn wide topgap'):''}
+    ${btn('loadReport',icon('file',17)+'Open saved report','','btn wide topgap')}`);
+  paintReportInfo();
+}
+function refreshCurrentView(){
+  pendingPaint=false;
+  const panel=$('panel'), scroll=panel.querySelector('.scroll'), top=scroll?.scrollTop||0;
+  const state={...view}, input=panel.querySelector('#mywait')?.value;
+  if(S.tab==='day'){
+    for(const row of panel.querySelectorAll('.item[data-action="item"]')){
+      const i=byId[row.dataset.v];
+      if(i)row.outerHTML=itemRow(i);else row.remove();
+    }
+    invalidate();return;
+  }
+  if(S.tab==='map'){
+    if(S.selected&&!byId[S.selected]){S.selected=0;setGeo([],0,null,false);refreshHeader();}
+    unhover();
+    if(S.selected){
+      detailPanel();
+      if(input!=null&&$('mywait'))$('mywait').value=input;
+    }else{
+      S.listY=panel.querySelector('#list')?.scrollTop??S.listY;
+      // Preserve the active search field and its selection, including during dictation.
+      if(document.activeElement?.id==='query'){
+        filteredList();
+        for(const tab of panel.querySelectorAll('[data-action="kind"]')){
+          const rows=report.items.filter(i=>i.lift===(tab.dataset.v==='lift')&&isHere(i));
+          tab.querySelector('.count').textContent=rows.filter(i=>i.open).length+'/'+rows.length;
+        }
+      }else explorePanel();
+    }
+  }else if(S.tab==='plan'){
+    const oldRoute=plans[S.routeIndex], prev=oldRoute?routeCode(oldRoute):'';
+    const expandedCheck=panel.querySelector('.aheadCheck')?.open;
+    // Re-rank the default route. Keep a deliberately selected alternative when still usable.
+    if(prev&&(S.allOpen||S.routeIndex>0))savedSelection=prev;
+    else S.routeIndex=0;
+    isRefreshingView=true;
+    try{planPanel()}finally{isRefreshingView=false}
+    const active=plans[S.routeIndex], next=active?routeCode(active):'';
+    if(next===prev){
+      Object.assign(view,state);
+      const check=panel.querySelector('.aheadCheck');
+      if(check&&expandedCheck)check.open=true;
+    }else if(prev){
+      toast(next?'Report changed · Route recalculated':'Report changed · Route unavailable');
+      showPlanResult();invalidate();return;
+    }
+  }
+  const updated=panel.querySelector('.scroll');
+  if(updated)updated.scrollTop=top;
+  invalidate();
+}
+function flushConditions(){
+  if(!pendingPaint)return;
+  const active=document.activeElement;
+  clearTimeout(paintTimer);
+  if(document.hidden||$('modal').open||slopes.active())return;
+  if(drag||fingers.size||(active?.matches?.('#mywait, select:active')&&$('panel').contains(active))){
+    paintTimer=setTimeout(flushConditions,600);
+    return;
+  }
+  refreshCurrentView();
+  paintStatus();
+}
+function acceptConditions(data){
+  if(!data||data.ResortId!==19||data.IsSuccessful!==true||!Array.isArray(data.Lifts)||
+    !Array.isArray(data.GroomingAreas)||data.Lifts.length<25||
+    data.GroomingAreas.reduce((n,a)=>n+a.Trails.length,0)<200||
+    !/(Z|[+-]\d{2}:\d{2})$/.test(data.Date)||data.Lifts.some(i=>typeof i.Status!=='string')||
+    data.GroomingAreas.some(a=>a.Trails.some(t=>t.IsOpen!==null&&typeof t.IsOpen!=='boolean')))
+    throw Error('Incomplete report');
+  const r=parseReport(JSON.stringify(data));
+  if(r.time<latest.time)throw Error('Older report');
+  const same=latest!==SNAPSHOT&&r.time===latest.time&&JSON.stringify(r.items)===JSON.stringify(latest.items);
+  const changed=!same||(!chosenDemo&&demoMode);
+  if(!same){
+    const i=observed.findIndex(row=>row.time===r.time);
+    if(i>=0)observed.splice(i,1);
+    saveObservation(r);
+    latest=r;
+    keep('report',r);
+  }
+  lastChecked=Date.now();checkFailed=navigator.onLine===false;
+  verifiedReport=latest;
+  if(!chosenDemo&&changed){
+    demoMode=false;report=latest;
+    byId=Object.fromEntries(report.items.map(i=>[i.id,i]));
+    pendingPaint=true;
+  }
+  return changed;
+}
+function scheduleConditions(){
+  clearTimeout(syncTimer);
+  if(!document.hidden)syncTimer=setTimeout(()=>refreshConditions(),Math.max(0,lastAttempt+SYNC_MS-Date.now()));
+}
+function refreshConditions(manual=false){
+  if(manual)chosenDemo=false;
+  if(inFlight)return inFlight;
+  if(document.hidden&&!manual)return;
+  clearTimeout(syncTimer);
+  busy=true;lastAttempt=Date.now();paintStatus();
+  controller=new AbortController();
+  const cancel=setTimeout(()=>controller.abort(),18000);
+  inFlight=(async()=>{
+    let message='';
+    try{
+      const response=await fetch(CONDITIONS_URL,{method:'GET',mode:'cors',credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',redirect:'error',signal:controller.signal});
+      if(!response.ok||!response.headers.get('content-type')?.includes('application/json'))throw Error('Report unavailable');
+      const data=await response.json();
+      const changed=acceptConditions(data);
+      message=changed?'Updated · '+sourceText():'No newer report · '+sourceText();
+    }catch{
+      checkFailed=true;
+      message=demoMode?'Report unavailable · Showing historical demo':'Could not update · Last report kept';
+    }finally{
+      busy=false;controller=null;clearTimeout(cancel);scheduleConditions();
+    }
+    flushConditions();paintStatus();
+    if(manual)toast(message);
+  })().finally(()=>{inFlight=null});
+  return inFlight;
+}
+function resumeConditions(){
+  if(document.hidden){clearTimeout(syncTimer);return}
+  if(!lastAttempt||Date.now()-lastAttempt>=SYNC_MS||Date.now()<lastAttempt||checkFailed)refreshConditions();
+  else if(!inFlight)scheduleConditions();
+  flushConditions();paintStatus();
+}
+function startConditions(){
+  window.addEventListener('online',()=>{if(!document.hidden)refreshConditions()});
+  window.addEventListener('offline',()=>{controller?.abort();checkFailed=true;paintStatus()});
+  window.addEventListener('pageshow',e=>{if(e.persisted)resumeConditions()});
+  document.addEventListener('visibilitychange',resumeConditions);
+  $('modal').addEventListener('close',()=>setTimeout(flushConditions,0));
+  resumeConditions();
+}
+
 function defaultFoot(){
   return `<div class="foot">${external(REPORT_URL,'Resort report','book')}${external(OFFICIAL_MAP,'Trail map','map')}${btn('about',icon('info',17),'','plain','Sources and safety')}</div>`;
 }
@@ -2813,7 +3034,7 @@ function explorePanel(){
   }).join('');
   const status=[['all','All statuses'],['open','Open only'],['closed','Not open'],lift?['known','Reported waits']:['groom','Open & groomed']];
   $('panel').innerHTML=`<div class="filters">
-    <div class="line between"><h1>Mountain status</h1>${btn('refresh',icon('refresh',19,'rotate'),'','square border '+cls(busy,'spinning'),nativeApp?'Refresh resort report':'Update saved report')}</div>
+    <div class="line between"><h1>Mountain status</h1>${btn('refresh',icon('refresh',19,'rotate'),'','square border '+cls(busy,'spinning'),'Refresh resort report')}</div>
     ${reportStamp()}
     <div class="switch" role="group" aria-label="Open and total counts">${tabs}</div>
     <div class="line"><div class="search">${icon('search',19)}<input id="query" type="search" aria-label="Search ${lift?'lifts':'trails'}" placeholder="Search ${lift?'lifts':'trails'}" autocomplete="off" value="${esc(S.q)}"><button id="clearQuery" data-action="clearQuery" aria-label="Clear search">${icon('x',17)}</button></div><button id="saveFilter" data-action="saved" class="square border" title="Show saved only" aria-label="Show saved only"></button></div>
@@ -2874,7 +3095,7 @@ function planPanel(){
     const index=plans.findIndex(q=>routeCode(q)===savedSelection);
     savedSelection='';
     S.routeIndex=Math.max(0,index);
-    if(index<0)toast('The saved route changed. Recalculated with the same settings.');
+    if(index<0&&!isRefreshingView)toast('The saved route changed. Recalculated with the same settings.');
   }
   S.routeIndex=clamp(S.routeIndex,0,Math.max(0,plans.length-1));
   const froms=starts.map(k=>[k,hubs[k]]);
@@ -3040,34 +3261,23 @@ function dayPanel(){
   $('panel').innerHTML=`<div class="pad scroll"><div class="line between daytitle"><h1>My day</h1>${btn('statsInfo',icon('info'),'','square','Tracking information')}</div>${body}
     ${logs.length?`<section class="block"><h3>Recorded lines</h3>${logs.slice(0,8).map(q=>btn('item','<span>'+esc(byId[q.id].n)+'<small>'+shortDate(q.t)+' · '+shortTime(q.t)+' PT</small></span><b>'+elapsed(q.s)+'</b>',q.id,'line log between')).join('')}${btn('clearTimes','Clear line history','','textlink')}</section>`:''}
     ${saved.length?'<section class="block"><h3>Saved in this browser</h3>'+saved.map(itemRow).join('')+'</section>':''}
-    <p class="fine privacy">${icon('shield',17)}Tracks stay in this window until exported. Closing the app clears them.</p>
+    <p class="fine privacy">${icon('shield',17)}Only the public report is requested. Tracks stay in this window until exported. Closing the app clears them.</p>
   </div>${defaultFoot()}`;
   if($('trackSlope'))updateTrackSlope();
   if($('progress')){$('progress').oninput=e=>{pauseReplay();scrub(+e.target.value)};scrub(replayIndex)}
   updateClocks();
 }
 function about(){
-  modal('Map & sources',`<p>Fallline is an independent personal demo. It uses a dated resort report and an oblique relief map. Actual terrain, connections and openings can change quickly.</p>
+  modal('Map & sources',`<p>Fallline is an independent ski planner. It checks the resort’s lift and trail report every five minutes while open. Actual terrain, connections and openings can change quickly.</p>
   <div class="note"><b>For planning only.</b> Use the ${external(OFFICIAL_MAP,'official trail map')}, posted signs and patrol instructions. Never enter closed terrain.</div>
-  <h3>Operations</h3><p>${external(REPORT_URL,'Whistler Blackcomb report')} · ${sourceText()}. Refresh manually to check for changes. Waits can be unavailable, especially for carpets and gondolas. ${external(MYEPIC,'My Epic')} also provides lift information.</p>
+  <h3>Operations</h3><p>${external(REPORT_URL,'Whistler Blackcomb report')} · ${sourceText()}. Tap the timestamp to check report age or refresh now. Waits can be unavailable, especially for carpets and gondolas. ${external(MYEPIC,'My Epic')} also provides lift information.</p>
   <h3>Slopes</h3><p>Open Slopes to check any point or to draw a line. Local slope estimates use a 25 m terrain grid. Small features may be missed. Slope colors show steepness only, including outside the resort.</p><h3>Map coverage</h3><p>${report.items.filter(i=>!i.lift&&shapesOf(i.id).length).length} of ${report.items.filter(i=>!i.lift).length} trail entries have a map match. Named sections can share a line. The chart prioritizes closures where they overlap. Forest cover is illustrative. Profiles and trail matches are approximate.</p>
   <p class="fine">Data from ${external('https://www.openskidata.org/','OpenSkiData')} / ${external('https://openskimap.org/','OpenSkiMap.org')}, © ${external('https://www.openstreetmap.org/copyright','OpenStreetMap contributors')} (${external(TERRAIN.license,'ODbL')}), Skimap.org, Who’s On First, © Mapterhorn. Map extract dated ${TERRAIN.date}.</p>
   <p class="fine">${external('https://registry.opendata.aws/terrain-tiles/','Mapzen Terrain Tiles')} accessed on 2026-12-27. Canada terrain data contains information licensed under the Open Government Licence – Canada. ${external('https://github.com/tilezen/joerd/blob/master/docs/attribution.md','Terrain credits')}.</p>
   ${btn('mapData','Save adapted map data (ODbL)','','btn wide')}`);
 }
-function sourceInfo(){
-  modal('Mountain report',`<p><b>${shortDate(report.time)}, ${pt(report.time,{year:'numeric'})} · ${shortTime(report.time)} PT</b></p>
-  <p>${demoMode?'This demo shows a historical report. Check the resort for current conditions.':stale()?'This saved snapshot is over 15 minutes old. Check the official report for changes.':'A point-in-time snapshot, refreshed only on request.'}</p>
-  <p>Counts show open entries out of the total. Upper and lower sections are separate. A dash means the resort did not report a wait. Zero is a reported wait.</p>
-  <p>${external('https://www.whistlerblackcomb.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx','Snow &amp; weather')} · ${external('https://www.whistlerblackcomb.com/the-mountain/mountain-conditions/mountain-cams.aspx','Cameras')} · ${external(MYEPIC,'My Epic')}</p>
-  <p>Data comes from the public ${external(REPORT_URL,'Whistler Blackcomb report')}. The page format can change. Check the resort and signs before skiing.</p>
-  ${nativeApp?btn('refresh',icon('refresh',17)+'Refresh from resort','','btn primary wide'):'<p>To update the browser demo, save the resort report as an HTML file and open it here. For current openings, follow the Resort report link.</p>'}
-  ${latest.time>SNAPSHOT.time?btn('switchSource',demoMode?'Return to latest report':'Try the daytime demo','','btn wide topgap'):''}
-  ${btn('loadReport',icon('file',17)+'Open saved report','','btn wide topgap')}`);
-}
 function updateClocks(){
-  const stamp=$('panel').querySelector('.stamp span');
-  if(stamp&&!demoMode&&stale()&&!stamp.textContent.startsWith('Saved'))stamp.textContent='Saved · '+sourceText();
+  paintStatus();
   if($('timerText')&&timing)$('timerText').textContent=elapsed(Math.max(0,Date.now()-timing.t)/1000);
   if(live&&$('liveElapsed'))$('liveElapsed').textContent=elapsed(((live.paused?live.pause:Date.now())-live.start-live.pausedFor)/1000);
   if(live&&$('accuracy'))$('accuracy').textContent=geoMsg;
@@ -3098,22 +3308,21 @@ function resetFilters(){
   refreshList();refit();
 }
 function applyReport(str){
-  busy=false;
   try{
     const r=parseReport(str);
     if(r.time<latest.time)throw Error('That report is older. The current snapshot was kept.');
     const newer=r.time>report.time;
     if(newer){
+      chosenDemo=false;pendingPaint=false;checkFailed=false;verifiedReport=null;
       saveObservation(r);latest=r;demoMode=false;report=r;byId=Object.fromEntries(report.items.map(i=>[i.id,i]));
       reportChanged();
       keep('report',r);
     }
-    lastChecked=Date.now();
     if(S.selected&&byId[S.selected])openItem(S.selected);else changeTab(S.tab);
     toast(newer?'Report updated · '+sourceText():'No newer report yet · '+sourceText());
   }catch(e){reportError(e instanceof SyntaxError?'The report format changed. Kept your previous snapshot.':e.message)}
 }
-function reportError(msg){busy=false;document.querySelector('.spinning')?.classList.remove('spinning');toast(msg||'Refresh unavailable. Your saved report is unchanged.')}
+function reportError(msg){toast(msg||'Refresh unavailable. Your saved report is unchanged.')}
 function updateScenario(id,values){
   S.scenario[id]={...S.scenario[id],...values};
   if(!S.scenario[id].skip&&S.scenario[id].wait==null)delete S.scenario[id];
@@ -3170,13 +3379,11 @@ function action(a,v,b){
       if(S.saved.has(id))S.saved.delete(id);else S.saved.add(id);
       keep('saved',[...S.saved]);b.outerHTML=favorite(byId[id]);break;
     case 'switchSource':
-      $('modal').close();demoMode=!demoMode;report=demoMode?SNAPSHOT:latest;byId=Object.fromEntries(report.items.map(i=>[i.id,i]));reportChanged();changeTab(S.tab);break;
+      $('modal').close();demoMode=!demoMode;chosenDemo=demoMode;report=demoMode?SNAPSHOT:latest;byId=Object.fromEntries(report.items.map(i=>[i.id,i]));reportChanged();changeTab(S.tab);break;
     case 'source':sourceInfo();break;
     case 'about':about();break;
     case 'close':$('modal').close();break;
-    case 'refresh':
-      if(!nativeApp){sourceInfo();break}
-      $('modal').close();if(busy)break;busy=true;document.querySelector('[data-action="refresh"]')?.classList.add('spinning');post('refresh');break;
+    case 'refresh':$('modal').close();refreshConditions(true);break;
     case 'loadReport':$('modal').close();if(nativeApp)post('reportFile');else $('reportFile').click();break;
     case 'mapData':$('modal').close();saveText('Fallline-map.json',JSON.stringify(TERRAIN),'application/json');break;
     case 'layers':$('layerbox').hidden=!$('layerbox').hidden;break;
@@ -3296,5 +3503,6 @@ setInterval(updateClocks,500);
 changeTab('map');resizeMap();
 if(location.hash==='#slopes')slopes.open();
 if(location.hash==='#plan'){enterMode(true);changeTab('plan')}
+startConditions();
 
 </script></body></html>
