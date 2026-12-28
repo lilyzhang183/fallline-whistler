@@ -27,3 +27,5 @@ Saved plans stay in the browser. **Plan a lap → Saved → Export plans** expor
 ## Hosting
 
 GitHub Pages serves the map and planner from `index.html` on the `gh-pages` branch. A separate Fallline service reads the resort's public status page and returns just the report data. The browser requests the same URL for everyone, without including GPS tracks, saved plans or cookies. The service may reuse a response for up to a minute. See the app for terrain and map credits.
+
+The `main` branch also includes the conditions adapter and the offline tests. The hosted worker calls `conditions(request)` from `service/conditions.mjs` at `/api/conditions`. It accepts no user-configured upstream URL. To run the tests with Node.js 20 or newer, use `node --test tests/live-test.cjs` from the repository root.
