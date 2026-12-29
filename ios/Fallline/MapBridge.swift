@@ -104,7 +104,11 @@ final class MapBridge: NSObject, ObservableObject, WKScriptMessageHandler, WKNav
             return
         }
         #if os(iOS)
-        if action.navigationType == .linkActivated, url.scheme == "https", externalHosts.contains(url.host ?? "") {
+        // Only user-activated links to these exact account pages can open the browser.
+        let accountLink = ["https://fallline-whistler.cleverbarge9.chatgpt.site/#account",
+                           "https://fallline-whistler.cleverbarge9.chatgpt.site/#privacy"].contains(url.absoluteString)
+        if action.navigationType == .linkActivated, url.scheme == "https",
+           accountLink || externalHosts.contains(url.host ?? "") {
             UIApplication.shared.open(url)
         }
         #endif

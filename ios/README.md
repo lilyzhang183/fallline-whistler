@@ -16,11 +16,15 @@ This Xcode project for iOS 17 and later uses the iPhone’s built-in GPS to reco
 
 ## Switch map views
 
-In portrait on a phone, the five map buttons are under your thumb at the bottom of the screen. **Trails**, **Snow**, **Weather**, **Cams** and **Slopes** stay in the same order. The active view has a midnight blue background. On wide screens the controls sit at the top.
+In portrait, **Map**, **Guide**, **Record**, **Plan** and **My day** sit along the bottom. The top row switches between **Trails**, **Snow**, **Weather**, **Cams** and **Slopes**. An underline marks the active layer.
+
+**Guide** shows resort snow totals, freezing level, available weather, reported openings and links to the map layers. Check the report time and status. Counts use reported openings even when planning with **Assume all open**. Tap **Map** to return to your previous spot. A layer link keeps your selected run or pinned point. Selecting a lift, trail or bowl list resets the search and shows both mountains.
+
+Tap the account icon to manage the blue dot and your ski day. **Data & privacy** and **Profile & friends** open the hosted web account in your browser. Opening these links doesn't upload recordings. Browser settings apply to the web session.
 
 - Tap **Locate me** once. While the map is following you, tap **Snow**, **Weather** or **Cams** to check your area. Pan to browse elsewhere. Tap **Recenter** to follow again or **Stop** to clear the location. Recording and sharing have separate controls.
 - In **Trails**, search or tap the heart for saved items. Tap the sliders to filter by status, sort lifts or choose a difficulty. Tap them again to collapse the filters. The number on the button counts active choices. **Clear filters** resets them.
-- Tap the stacked layers to customize the map. On short screens this panel also holds the key and extra zoom controls. Use the expand button to give the map more space.
+- Tap the stacked layers to customize the map. On phones the panel includes zoom and fit controls. On short screens it also holds the map key. Use the expand button to give the map more space.
 
 Select a run in **Trails**, tap **Snow** and choose **Lower** where available. Switch to **Weather** to see hourly readings for that section. In **Cams**, open the nearby camera and choose **Back to pin**. The tilted map keeps your zoom and location. **Slopes** uses an overhead map and carries the same terrain point. Selecting a new point replaces the old pin.
 
