@@ -8,7 +8,7 @@ An independent ski planner for Whistler and Blackcomb. Open the link in Safari o
 
 Open [Snow feel](https://lilyzhang183.github.io/fallline-whistler/#quality) or choose **Snow & cams → Snow feel**. Compare Whistler Peak, Roundhouse, Pig Alley, Whistler Village, Rendezvous, Glacier Creek and Blackcomb Base. Tap the terrain for a local estimate, including off marked runs. From a run, open **Snow & cams** to switch between **Upper**, **Middle** and **Lower** where available. These sample 10%, 50% and 90% of the longest mapped section. It must span at least 180 m with at least 75 m of fall between the samples.
 
-Expand **How we estimated this** to see which observations support the estimate and what is uncertain. Blackcomb relies on Whistler weather stations. Local wind, tree cover, crowds, clouds and overnight freezing can change how snow skis. The estimates have not been verified against on-slope texture observations. Check posted signs and closures separately.
+Expand **How we estimated this** to see which observations support the estimate and what is uncertain. Blackcomb combines Whistler station temperatures with local model estimates when available. Local wind, tree cover, crowds, clouds and overnight freezing can change how snow skis. The estimates have not been verified against on-slope texture observations. Check posted signs and closures separately.
 
 The model uses these rules of thumb on your device.
 
@@ -16,6 +16,21 @@ The model uses these rules of thumb on your device.
 - Combine the resort surface report with the last 12 hours of snowfall, using 24 hours when the shorter total is absent. [Pig Alley snowfall](https://www.whistler.com/blog/post/the-science-behind-a-whistler-snow-report/) is a reference for the resort. It can differ substantially from the amount on a specific slope. Use grooming only for a current, verified open run selected directly or with an unambiguous centerline within 12 m. The all-open planner setting has no effect on these checks.
 - Use the [NOAA solar equations](https://gml.noaa.gov/grad/solcalc/solareqns.PDF) with slope direction and the terrain horizon to identify potential sunlight. Treat temperatures within about 2°C of freezing as uncertain. Flag possible wind effects in cold conditions with recent snow and wind of at least 25 km/h at a station within 3 km and 240 vertical metres. See [how aspect affects sun and wind exposure](https://avysavvy.avalanche.ca/en-ca/slope-aspect).
 - Confidence tops out at moderate. Untimed readings always lower it. Skip observations over an hour old and withhold estimates after a failed refresh, a check older than ten minutes, a snow report older than twelve hours, or inadequate station coverage. The forecast freezing line is independent of the calculation.
+
+## Hourly weather and observations
+
+Tap a location in **Snow feel**, then choose **Hourly weather**. Drag the slider to check an hour in the past day. The snow estimate and closures stay on the latest report. Under **Weather**, open **Check the model** to compare recorded and modelled valley temperatures. Each series has its own timestamps. Hourly totals cover the preceding hour.
+
+- **Observed** comes from [Whistler Nesters, 662 m](https://api.weather.gc.ca/collections/swob-realtime). These valley readings include air temperature, relative humidity, wet bulb, rain, precipitation and snow depth as available. The precipitation and rain gauges are independent. Contains information licenced under the [Data Server End-use Licence of Environment and Climate Change Canada](https://eccc-msc.github.io/open-data/en/licence/).
+- **Model** uses the experimental 1 km GEM HRDPS West model through [Open-Meteo](https://open-meteo.com/en/docs/gem-api), adapted under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Twenty fixed locations cover both mountains and the valley. Model values are hourly, with new model runs typically twice daily. They can miss local wind, precipitation phase and cloud. The public app uses the [free non-commercial API](https://open-meteo.com/en/terms). If the service returns readings without the model, the app can query Open-Meteo directly with the same fixed points. The provider sees the connecting IP address. No selected location, account, cookies or GPS track is sent.
+- **Snow feel** is a conditional estimate wherever there is snow. Matching air temperature at a station does not establish the accuracy of a snow texture estimate. The app has no direct measurements of surface hardness or liquid water on each slope.
+
+### How the checks work
+
+1. For each selected point, use the model location minimizing the distance in metres with vertical separation weighted sixfold. Show context up to 2.6 km and 260 m of elevation difference. Only use a model location within 1.75 km, 150 vertical metres and 65 minutes to adjust the snow estimate.
+2. Compare Nesters observations and model temperatures at exactly matching UTC hours. For at least six pairs across the last 24 hours, report the mean of absolute differences and the mean signed difference (model minus measured). If mean absolute error exceeds 2°C, leave the model out of snow decisions within 2.8 km and 125 vertical metres of Nesters. Never transport this bias uphill. A local air discrepancy over 4°C suppresses the texture estimate.
+3. Integrate temperatures on each side of freezing with linear interpolation, splitting at zero. A complete 24-hour series is required. To flag a potential refrozen layer, look for at least two earlier hourly readings of 1°C or higher in succession, or rain of at least 0.2 mm with positive air and wet bulb. Then require three latest readings at or below −1°C ending at or below −2°C and a resort-based estimate at or below −2°C. Air temperature alone cannot prove melting or refreezing.
+4. Nearby hourly rain of at least 0.2 mm with positive air and wet bulb can suggest damp snow. Use observed rain near Nesters. Elsewhere the rain signal comes from the model. Model winds of 25 km/h or more can flag wind effects with recent snow. Model cloud of 80% or more suppresses the direct sun softening rule. These thresholds are uncalibrated screening rules and give no safety assessment.
 
 ## Mountain cameras and snow
 
@@ -25,7 +40,7 @@ Open [Snow & cams](https://lilyzhang183.github.io/fallline-whistler/#snow) from 
 
 The [Whistler Blackcomb report](https://www.whistlerblackcomb.com/the-mountain/mountain-conditions/snow-and-weather-report) gives snowfall, base depth and surface for the resort. The Whistler Peak, Roundhouse, Pig Alley and Whistler Village stations report air temperature and wind. Consult the Rendezvous and Blackcomb Base cameras for Blackcomb views. There is no separate Blackcomb station in this feed. Missing readings are marked with a dash. Report, forecast and camera times can differ.
 
-The layer checks every five minutes while visible. Its read-only service at `/api/snow` contacts a fixed resort URL. Selecting a camera loads its image directly from the provider. These requests do not include GPS points, tracks or account details. Camera images are not bundled with the app. Run `node --test tests/*test.cjs service/*test*.mjs` to check the web app and services.
+The layer checks every five minutes while visible. Its read-only service at `/api/snow` contacts fixed public endpoints for the resort, Environment Canada and Open-Meteo. Selecting a camera loads its image directly from the provider. These requests do not include GPS points, tracks or account details. Camera images are not bundled with the app. Run `node --test tests/*test.cjs service/*test*.mjs` to check the web app and services.
 
 ## Finding yourself on the map
 
