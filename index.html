@@ -7196,7 +7196,7 @@ async function performAccess(op,provider){
       const password=fields.newPassword??fields.password;
       if(!password.trim()||[...password].length<6)return ffAccessError('Use at least 6 characters.');
     }
-    if(op==='signup')fields.prefs=profilePrefs();
+    if(op==='signup')fields.prefs=skiLibrary.newPreferences();
   }
   st.pending=true;st.epoch++;st.error='';st.message='';
   const controls=[...document.querySelectorAll('#crewView button,#ffAccess input')];
@@ -7254,6 +7254,9 @@ $('modal').addEventListener('close',()=>{
 
 function paintCrew(){
   const st=crewState,d=st.data;
+  // A browser may already be signed in on the account origin when it
+  // follows Create account from the map. Offer that identity for review.
+  if(st.screen==='signup'&&d?.profile&&skiLibrary.linkView())st.screen='account';
   if(st.screen==='account'&&ffAccess.deleteAfterLogin&&d)confirmDeletion('account');
   if(st.screen==='confirmDelete'&&(!st.deleteConfirm||st.deleteConfirm.key!==deletionKey())){
     st.screen='account';st.deleteConfirm=null;
@@ -7434,7 +7437,8 @@ async function crewAction(name,id,button){
       sharing.set(id,{...session,sent:0});
       watchFriends();updateCrewButton();st.screen='friends';
     }else{
-      if(name==='register'||name==='renameSave')body={action:name==='register'?'register':'rename',nick:$('crewNick').value,prefs:profilePrefs()};
+      if(name==='register'||name==='renameSave')body={action:name==='register'?'register':'rename',nick:$('crewNick').value};
+      if(name==='register')body.prefs=skiLibrary.newPreferences();
       if(name==='request')body.code=$('crewCode').value;
       if(name==='day'){
         if(!currentDay())throw Error('Finish a recording or import a GPX first.');
@@ -8000,7 +8004,7 @@ function journalHTML(){
     </details>`).join('');
   return `<section class="skiJournal" aria-label="Ski history${skiLibrary.active?'':' in this browser'}">
     <div class="journalTitle"><h2>History</h2><span>${icon('shield',16)}${skiLibrary.active?(skiLibrary.enabled?'Private':'Sync off'):'This browser'}</span></div>
-    ${days.length?`<dl class="skiTotals">${stat('Sessions',days.length)}${stat('Distance',km(sum('m')))}${stat(known.length===days.length?'Vertical':'Known vertical',known.length?met(sum('down')):'—')}</dl>${entries}`:
+    ${days.length?`<dl class="skiTotals">${stat(days.length===1?'Session':'Sessions',days.length)}${stat('Distance',km(sum('m')))}${stat(known.length===days.length?'Vertical':'Known vertical',known.length?met(sum('down')):'—')}</dl>${entries}`:
       `<p>${skiLibrary.active?'Record a day or save an imported GPX to see it here.':'Open a GPX file or finish a recording, then save the summary to compare ski days here.'}</p>`}
     <p class="journalPrivacy">${skiLibrary.active?(skiLibrary.enabled?'Finished days and GPS routes sync privately.':'New changes stay here until you turn sync on.') : days.length?'Only stats are saved here. Keep your GPX files to replay routes. Clearing site data removes this history.':'Your GPS route stays in the open session.'}</p>
     ${skiLibrary.active?btn('syncSettings','Account sync','','textlink'):crewBtn('days',onAccountSite?'Account history':currentDay()?'Copy summary to account':'Account options','','textlink')}
@@ -8008,6 +8012,16 @@ function journalHTML(){
 }
 function showJournal(){
   pauseReplay();
+  const inline=$('panel').querySelector('.journalHome .skiJournal');
+  if(inline&&matchMedia('(min-width:901px) and (min-height:526px)').matches){
+    if($('modal').open)$('modal').close();
+    skiLibrary.refreshJournal();
+    const current=$('panel').querySelector('.journalHome .skiJournal');
+    current.scrollIntoView({block:'nearest'});
+    const heading=current.querySelector('h2');
+    if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true})}
+    return;
+  }
   modal('My day',journalHTML());
   $('modal').scrollTop=0;
 }
@@ -12743,6 +12757,7 @@ function createSkiLibrary(phone){
   const githubURL='https://lilyzhang183.github.io/fallline-whistler/';
   const prefsKeys=['maxGrade','goal','pace','planWait','planStart','groom','downloads'];
   const defaults={maxGrade:1,goal:'fast',pace:1,planWait:5,planStart:540,groom:false,downloads:true};
+  const newPreferences=()=>({...defaults,difficulty:false,saved:[],runs:[]});
   const defaultLayers={bowls:true,difficulty:false,trails:true,lifts:true,waits:true,closed:true,closedLifts:true,peaks:true};
   const field=(obj,keys)=>Object.fromEntries(keys.map(k=>[k,obj[k]]));
   const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
@@ -13221,6 +13236,7 @@ function createSkiLibrary(phone){
     const on=owner?.enabled||owner?.toggle===true;
     return `<button type="button" class="syncToggle" data-action="syncToggle" role="switch" aria-label="Sync ski data across devices" aria-checked="${!!on}"><span></span></button>`;
   }
+  const countText=(n,word)=>n+' '+word+(n===1?'':'s');
   function settingsBody(){
     const o=owner;
     const when=o.last?new Date(o.last).toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'';
@@ -13230,9 +13246,9 @@ function createSkiLibrary(phone){
       <p>Your ski days, exact GPS routes, lift wait history, favorites, saved plans and settings follow this account.</p>
       <p>Turn off to pause on all devices. Existing copies stay saved. New changes sync when you turn it back on.</p>
       <p>GPS routes stay private. Friend sharing has its own controls.</p>
-      ${!panel?`<div class="syncFacts"><span>${history().length} ski days · ${o.local.saved.length} favorites</span>${when?`<small>Last sync ${esc(when)}</small>`:''}</div>
+      ${!panel?`<div class="syncFacts"><span>${countText(history().length,'ski day')} · ${countText(o.local.saved.length,'favorite')}</span>${when?`<small>Last sync ${esc(when)}</small>`:''}</div>
         ${o.enabled||o.toggle!==null?btn('syncNow','Sync now','','btn wide'):''}
-        ${earlier.exists?`<h3>${earlierText}</h3><p>${earlier.count} earlier ski days · ${earlier.s.saved.length} favorites · ${earlier.s.plans.length} plans${earlier.s.lines.length?' · '+earlier.s.lines.length+' lift waits':''}. Add these and local preferences only if they belong to you.${phone?' This includes exact GPS routes.':''}</p>
+        ${earlier.exists?`<h3>${earlierText}</h3><p>${[countText(earlier.count,'earlier ski day'),countText(earlier.s.saved.length,'favorite'),countText(earlier.s.plans.length,'plan'),earlier.s.lines.length?countText(earlier.s.lines.length,'lift wait'):''].filter(Boolean).join(' · ')}. Add these and local preferences only if they belong to you.${phone?' This includes exact GPS routes.':''}</p>
         ${btn('syncClaim','Add earlier data to my account','','btn wide')}`:''}`:''}
       ${btn('syncBack','Back to account','','textlink wide')}
     </section>`;
@@ -13266,18 +13282,34 @@ function createSkiLibrary(phone){
       $('crewButton').setAttribute('aria-label',owner?'Account and friends, signed in':'Account and friends');
       if(crewVisible()&&crewState.screen==='account')paintCrew();
     }
-    const signature=JSON.stringify([owner?.key,!!owner?.enabled,owner?.unclaimed,days,owner?.pending.map(d=>d.id)]);
+    const signature=JSON.stringify([owner?.key,!!owner?.enabled,owner?.unclaimed,days,owner?.pending.map(d=>d.id),
+      owner?.local.saved,owner?.local.lines]);
     if(signature===lastHistory)return;
     lastHistory=signature;
-    if(!phone)refreshJournal();
-    if(!live&&S.tab==='day'&&!S.selected){
-      const top=$('panel').querySelector('.scroll')?.scrollTop||0;
-      if(!track||track.syncOwner||!document.querySelector('#progress'))dayPanel();
-      const scroll=$('panel').querySelector('.scroll');if(scroll)scroll.scrollTop=top;
+    const repaint=!live&&S.tab==='day'&&!S.selected;
+    if(!phone)refreshJournal(repaint);
+    if(repaint){
+      // A second device can finish a day while the skier is reviewing
+      // history. Keep the expanded dates, scroll, playback and focus intact.
+      const panel=$('panel'),top=panel.querySelector('.scroll')?.scrollTop||0;
+      const opened=new Set(Array.from(panel.querySelectorAll('.skiEntry[open]'),x=>x.dataset.id));
+      const focus=document.activeElement,inside=panel.contains?.(focus);
+      const row=inside&&focus.closest?.('.skiEntry')?.dataset.id;
+      const a=inside&&focus.dataset?.action,v=inside&&focus.dataset?.v;
+      dayPanel();
+      for(const el of panel.querySelectorAll('.skiEntry'))if(opened.has(el.dataset.id))el.open=true;
+      if(replay!=null&&$('playback'))$('playback').innerHTML=icon('pause',18)+'Pause';
+      const scroll=panel.querySelector('.scroll');if(scroll)scroll.scrollTop=top;
+      if(inside){
+        const node=focus.id?$(focus.id):a?Array.from(panel.querySelectorAll('button')).find(x=>x.dataset.action===a&&x.dataset.v===v):
+          row?Array.from(panel.querySelectorAll('.skiEntry')).find(x=>x.dataset.id===row)?.querySelector('summary'):null;
+        node?.focus({preventScroll:true});
+      }
     }
   }
-  function refreshJournal(){
+  function refreshJournal(skipPanel=false){
     for(const el of document.querySelectorAll('.skiJournal')){
+      if(skipPanel&&$('panel').contains?.(el))continue;
       const expanded=new Set([...el.querySelectorAll('.skiEntry[open]')].map(x=>x.dataset.id));
       const body=el.parentElement,pos=body.scrollTop;
       const focus=document.activeElement,action=focus?.dataset?.action,value=focus?.dataset?.v;
@@ -13302,7 +13334,11 @@ function createSkiLibrary(phone){
     // Opening a previously exported phone GPX must not add a second ski day.
     const original=history().find(d=>d.route&&Math.abs(d.t-item.t)<=1&&Math.abs(d.m-item.m)<2);
     if(original&&original.id!==item.id){
-      const previous=await routeRead(o,original.id);
+      let previous=await routeRead(o,original.id);
+      if(!previous&&phone&&o.native.includes(original.id)){
+        const record=await phoneCall('read',{id:original.id,key:o.key}).catch(()=>null);
+        previous=record?.points;
+      }
       if(o!==owner)return;
       if(previous?.length===t.points.length&&previous.every((p,i)=>Math.abs(p[0]-t.points[i][0])<1e-6&&Math.abs(p[1]-t.points[i][1])<1e-6)){
         t.syncId=original.id;t.syncOwner=o.key;
@@ -13564,7 +13600,7 @@ function createSkiLibrary(phone){
     document.addEventListener('visibilitychange',()=>{if(!document.hidden)schedule(40)});
     setInterval(()=>{if(owner&&!document.hidden&&!busy)schedule(80)},30000);
   }
-  return {start,bind,detach,timerKey,connectedProfile,nativeEvent,run,schedule,dispatch,settingsChanged,history,saveTrack,
+  return {start,bind,detach,timerKey,newPreferences,connectedProfile,nativeEvent,run,schedule,dispatch,settingsChanged,history,saveTrack,
     saveButton,statusRow,mapAccount,resumeLink,linkView,openDay,refreshJournal,
     get account(){return owner},get hosted(){return hosted},get github(){return github},get panel(){return panel},
     get active(){return !!owner},get enabled(){return !!owner?.enabled},get key(){return owner?.key||''}};
