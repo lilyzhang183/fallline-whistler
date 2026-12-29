@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://fallline-whistler.cleverbarge9.chatgpt.site/api/conditions; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self' https://fallline-whistler.cleverbarge9.chatgpt.site/api/conditions; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Fallline · Whistler Blackcomb ski planner</title>
 <meta name="description" content="Plan ski routes across Whistler and Blackcomb. Explore the slope map, choose lifts and runs, and check lift and trail reports with five-minute updates.">
 <meta name="theme-color" content="#125ce8">
@@ -208,6 +208,22 @@ input[type=range]{width:100%;margin:13px 0 18px;accent-color:var(--blue)}
 .liveDock #accuracy{margin:2px 0 9px;font-size:.85rem}
 .liveDock #liveElapsed{font-variant-numeric:tabular-nums}
 .liveDock + .scroll{overflow-anchor:none}
+.speedPanel{margin:15px 0 0;padding:15px 16px 16px;color:white;background:linear-gradient(116deg,#102f51,#164970);border-radius:15px}
+.speedPanel .speedTitle{display:flex;justify-content:space-between;align-items:center;color:#d7eeff;font-size:.82rem;font-weight:650}
+.speedTitle span{display:flex;align-items:center;gap:6px}
+.speedPanel dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:13px 0 0}
+.speedPanel dl div{display:flex;flex-direction:column-reverse;justify-content:end}
+.speedPanel dt{color:#d7eeff;font-size:.805rem;font-weight:520}
+.speedPanel dd{margin:0 0 4px;font-size:1.68rem;font-weight:700;line-height:1.12;letter-spacing:-.65px;font-variant-numeric:tabular-nums}
+.speedPanel dl div:first-child dd{color:#90efff}
+.speedPanel+.metrics.grid2{margin:10px 0 13px;gap:14px;padding:15px 16px}
+#screenAwake{min-height:44px;font-size:.87rem;margin:0 0 10px;gap:9px}
+#screenAwake[aria-pressed=true]{background:#e6f5ff;color:#0b528d;border-color:#97c7ee}
+#screenAwake i{width:29px;height:18px;background:#778ba0;border-radius:12px;padding:3px}
+#screenAwake i:after{display:block;content:"";width:12px;height:12px;background:white;border-radius:50%}
+#screenAwake[aria-pressed=true] i{background:#1263bd}
+#screenAwake[aria-pressed=true] i:after{transform:translateX(11px)}
+@media(max-width:365px){.speedPanel{padding:12px}.speedPanel dd{font-size:1.36rem}.speedPanel dt{font-size:.75rem}}
 @media(max-height:520px){.liveDock{padding-block:6px}.liveDock #accuracy{margin-bottom:4px}}
 #snack{position:fixed;z-index:16;background:#112a43;color:white;left:50%;bottom:26px;transform:translateX(-50%);font-size:.92rem;max-width:min(520px,94%);padding:13px 20px;border-radius:12px;box-shadow:var(--shadow)}
 dialog{color:var(--ink);border:0;padding:23px 25px 28px;border-radius:19px;width:min(475px,94vw);max-height:85vh;box-shadow:0 18px 85px #04183133}
@@ -627,6 +643,17 @@ body.expanded #map{height:100%!important;width:100%}
 }
 .mapnote{font-size:.73rem;color:#4b667e}
 #legend .unknownKey{width:17px;border-top:3px dotted #53677b}
+#map #legend:not([hidden]){max-width:calc(100% - 58px);flex-wrap:wrap;row-gap:6px}
+#map i.closedLiftKey{position:relative;display:inline-grid;place-items:center;width:22px;min-width:19px;height:15px;flex:none;background:linear-gradient(#a44600,#a44600) center/100% 3px no-repeat}
+#map i.closedLiftKey:before{content:"";display:block;width:14px;height:14px;border-radius:50%;background:#a44600}
+#map i.closedLiftKey:after{content:"";position:absolute;width:8px;height:8px;transform:rotate(45deg);background:linear-gradient(white,white) center/100% 2px no-repeat,linear-gradient(white,white) center/2px 100% no-repeat}
+#layerbox .check span{display:inline-flex;gap:7px;align-items:center}
+#layerbox .shutKey{width:22px;height:3px;background:repeating-linear-gradient(90deg,#a6264b 0 5px,transparent 5px 9px)}
+@media(max-width:435px){
+  #map #legend:not([hidden]):not(.grades):has(.closedLiftKey):has(.shutKey):not(:has(.unknownKey)){
+    display:grid;grid-template-columns:auto auto;gap:5px 14px;
+  }
+}
 .areaCard p.fine{margin:12px 0 0}
 @media(max-width:735px){
  #map #legend:not([hidden]){flex-wrap:wrap;row-gap:5px}
@@ -651,6 +678,54 @@ body.expanded #map{height:100%!important;width:100%}
  #map #legend:not([hidden]):has(.unknownKey){column-gap:6px;padding:6px}
  #legend:has(.unknownKey) i{max-width:12px}
 }
+
+.crewActions{display:flex;align-items:center;gap:10px;flex-shrink:0}
+#crewButton{border:1px solid #ccdef2;position:relative;min-height:41px;padding:0 13px;border-radius:11px;background:#edf5ff;color:#164677;font-size:.9rem;gap:7px}
+#crewIcon{display:flex;align-items:center}
+#crewButton.connected:after{content:'';width:9px;height:9px;border-radius:50%;background:#0d9975;border:2px solid white;position:absolute;right:-3px;top:-3px}
+#crewButton.sending{color:white;background:#673ac1;border-color:#5123a3}
+#crewButton.sending:after{background:#fdaa13}
+#sharingNow{background:#5123a3;color:white;padding:8px 16px;font-size:.9rem;width:100%;min-height:35px}
+body:has(#sharingNow:not([hidden])) main{height:calc(100% - var(--head) - 35px)}
+#crewView{font-size:1rem;line-height:1.45;padding-top:10px;overflow-wrap:anywhere}
+#crewView h3{margin:10px 0;font-size:1.08rem}
+#crewView p{line-height:1.45;margin:7px 0 13px;font-size:.94rem}
+#crewView .btn{min-height:41px;white-space:normal;text-align:center}
+#crewView .btn.small{min-height:36px;padding:6px 10px}
+#crewView .btn:disabled{opacity:.6}
+#crewView a.btn{text-decoration:none}
+#crewView .crewHero,.inviteBand{background:linear-gradient(135deg,#e5f2ff,#f2f8ff);border:1px solid #cbdff5;border-radius:16px;padding:16px;margin:6px 0 16px}
+#crewView .crewHero svg{width:32px;height:32px;color:#165fc1}
+#crewView .crewHero h3{font-size:1.35rem;margin-top:4px}
+#crewView .crewHero p{margin-bottom:0}
+#crewView .transferNote{margin-top:20px}
+#crewMsg:not(:empty),.shareWarning{background:#fff5e1;border:1px solid #efd6a1;padding:10px 12px;color:#76500b;font-size:.9rem;border-radius:12px;margin-bottom:10px}
+.crewTabs{display:flex;padding:4px;border-radius:12px;background:#e7f1fc;gap:3px;margin-bottom:15px}
+.crewTabs button{flex:1;justify-content:center;font-size:.91rem;min-height:39px;border-radius:8px}
+.crewTabs button.on{background:white;color:#14529c;box-shadow:0 1px 4px #11396822}
+.crewForm input{width:100%;min-height:48px;padding:0 12px;font-size:1rem;border:1px solid #a6bdd7;border-radius:10px;margin:6px 0 10px}
+.crewForm label{color:#234465;font-weight:650}
+.copyCode{display:block;letter-spacing:.06em;font-variant-numeric:tabular-nums;font-size:1.11rem;margin:6px 0 12px;user-select:all;-webkit-user-select:all;word-break:normal}
+#crewView small{font-size:.84rem;color:#495f7b;display:block;font-weight:500}
+.person{border:1px solid #d7e5f4;border-radius:15px;margin:5px 0 13px;padding:15px;overflow-wrap:anywhere}
+.skiAvatar{display:grid;place-items:center;width:41px;height:41px;flex-shrink:0;border-radius:100%;background:#e9e6ff;color:#472595;font-weight:780}
+.personName{flex:1;min-width:0}
+.person .consent{display:flex;align-items:center;justify-content:space-between;gap:9px;font-size:.925rem;border-top:1px solid #e0eaf5;margin-top:12px;padding-top:12px}
+#crewView .personRemove{font-size:.88rem;color:#954051;margin-top:12px}
+#crewView summary{font-size:.9rem;font-weight:640;color:#18496e;cursor:pointer}
+.friendFav{margin-top:13px}
+.friendFav button{display:flex;min-height:38px}
+.summaryStats{display:grid;grid-template-columns:repeat(3,1fr);margin:12px 0;gap:4px}
+.summaryStats b{font-size:1.02rem}
+#crewView .two{align-items:stretch}
+@media(max-width:1390px){header{gap:10px}header .resort{display:none}nav{gap:14px}}
+@media(max-width:1020px){#crewLabel{display:none}#crewButton{width:40px;padding:0}.crewActions{gap:6px}}
+@media(max-width:870px){header .identity{display:none}}
+@media(max-width:735px){#crewButton{width:36px;min-height:37px}.crewActions{gap:4px}header{padding:0 7px}header nav{gap:8px}}
+@media(max-width:375px){header nav{gap:6px}header #record svg{display:none}header nav button{font-size:.78rem}#crewButton{width:34px}}
+@media(max-width:348px){header{padding:0 4px}header nav{gap:5px}header nav button{font-size:.74rem}header #record{font-size:.74rem;padding:0 5px;min-width:44px}.person,.inviteBand{padding:11px}#modal:has(#crewView){padding:16px}.copyCode{letter-spacing:0;font-size:1rem}}
+
+
 </style>
 </head>
 <body>
@@ -658,8 +733,11 @@ body.expanded #map{height:100%!important;width:100%}
   <div class="identity"><button class="brand" data-action="home" aria-label="Fallline home"><svg width="41" height="34" viewBox="0 0 50 38" fill="currentColor" aria-hidden="true"><path d="M0 34 18.8 2.5h9.5L9.4 34zm14 0L30.7 6.6 50 34H38.7l-8-12.2L23.5 34z"/></svg>Fallline</button>
   <div class="resort"><span data-icon="pin"></span>Whistler Blackcomb</div></div>
   <nav aria-label="Workspace"><button data-action="tab" data-v="map"><span data-icon="map"></span>Explore</button><button data-action="slopeOpen" data-v="slopes"><span data-icon="slope"></span>Slopes</button><button data-action="tab" data-v="plan"><span data-icon="route"></span>Plan a lap</button><button data-action="tab" data-v="day"><span data-icon="activity"></span>My day</button></nav>
+  <div class="crewActions"><button id="crewButton" data-action="crew-open" aria-label="Account and friends" title="Account and friends"><span id="crewIcon"></span><span id="crewLabel">Friends</span></button>
   <button class="btn primary record-button" data-action="record" id="record" aria-label="Record with this browser"></button>
+  </div>
 </header>
+<button hidden id="sharingNow" data-action="crew-stopAll"></button>
 <main>
   <aside id="panel" aria-label="Mountain information"></aside>
   <section id="map" aria-label="Interactive Whistler Blackcomb terrain map">
@@ -1626,7 +1704,14 @@ const view={w:0,h:0,x:0,y:-250,z:0.1,base:0.1,ratio:1};
 let geoFocus=[],mapSelected=0,activeRoute=null,activityXY=[],activityCursor=-1;
 let pins=[],segments=[],hoverID=null,listHover=null,mapRAF=0;
 const partialOwners={...routeOwners,1001:4136,1002:12224,1003:12224,1004:4136,1006:4090,1007:6951,1008:4151,1009:12092,1010:12092,1011:4151,1012:4230,1013:4227,1014:4247,1015:4235,1016:6951,1017:12137,1018:4103,1019:4235,1020:4114};
-const flags={bowls:true,difficulty:false,trails:true,lifts:true,waits:true,closed:true,peaks:true};
+const flags={bowls:true,difficulty:false,trails:true,lifts:true,waits:true,closed:true,closedLifts:true,peaks:true};
+// A reported hold, delay or unknown status is not a confirmed closure.
+const closedLift=i=>i.lift&&!i.open&&i.status==='Closed';
+const closedLiftInk='#a44600';
+function layerVisible(i){
+  return i.lift?flags.lifts&&(flags.closedLifts||!closedLift(i)):
+    flags.trails&&(flags.closed||i.open);
+}
 const pos=([x,y])=>[(x-view.x)*view.z+view.w/2,(y-view.y)*view.z+view.h/2];
 const world=(x,y)=>[(x-view.w/2)/view.z+view.x,(y-view.h/2)/view.z+view.y];
 const fitMap=(points=[],pad=60)=>{
@@ -1729,6 +1814,31 @@ function chairOnMap(x,y,type,col) {
   ctx.strokeStyle=col;ctx.lineWidth=2.3;ctx.stroke(mapSymbols[type]);ctx.restore();
 }
 const mapSymbols=Object.fromEntries(['chair','gondola','carpet','tbar'].map(k=>[k,new Path2D(icons[k].match(/d="([^"]+)/)[1])]));
+// Place a separate, tappable closure symbol on the actual cable path. It
+// stays visible when wait labels are off, including at the phone overview.
+function markClosedLift(row,reserve){
+  const {p,i,bright}=row;
+  const lengths=[0];
+  for(let j=1;j<p.length;j++)lengths.push(lengths[j-1]+hdist(p[j-1],p[j]));
+  const length=lengths.at(-1);
+  if(!length)return;
+  const radius=bright?9:7, count=Math.max(1,Math.round(length/105));
+  for(let n=0;n<count;n++){
+    for(const fraction of [.5,.28,.72,.14,.86]){
+      const d=length*(n+fraction)/count;
+      const k=lengths.findIndex(t=>t>=d);
+      if(k<1)continue;
+      const f=(d-lengths[k-1])/(lengths[k]-lengths[k-1]);
+      const [x,y]=p[k-1].map((a,axis)=>a+f*(p[k][axis]-a));
+      if(!reserve(x,y,2*radius,2*radius))continue;
+      circle(x,y,radius,closedLiftInk,'#fff',1.8);
+      const r=radius*.4;
+      line([[x-r,y-r],[x+r,y+r],null,[x-r,y+r],[x+r,y-r]],'#fff',2.1);
+      pins.push({x,y,w:2*radius+4,h:2*radius+4,id:i.id});
+      break;
+    }
+  }
+}
 function paintPins(rows,rel,focus){
   const blocks=[];
   const reserve=(x,y,w,h,force=false)=>{
@@ -1739,9 +1849,17 @@ function paintPins(rows,rel,focus){
   if(!document.getElementById('mountain').hidden)reserve(view.w/2,innerWidth<=735?25:39,Math.min(386,view.w-40),innerWidth<=735?39:53,true);
   const compact=innerWidth<=735;
   reserve(view.w-(compact?25:41),compact?91:140,compact?43:55,compact?180:250,true);
-  if(!$('legend').hidden)reserve(compact?138:190,view.h-39,compact?265:380,compact?26:42,true);
+  const key=$('legend');
+  if(!key.hidden){
+    // The two closure keys can wrap on a small screen.
+    const w=key.offsetWidth||(compact?235:415),h=key.offsetHeight||(compact?45:42);
+    reserve((key.offsetLeft??8)+w/2,(key.offsetTop??view.h-h-23)+h/2,w,h,true);
+  }
   reserve(view.w-129,view.h-15,260,28,true);
   if(!$('mapcaption').hidden)reserve(view.w/2,42,Math.min(410,view.w-85),50,true);
+  if(!assumedMap())for(const row of rows){
+    if(!row.muted&&closedLift(row.i))markClosedLift(row,reserve);
+  }
   if(flags.peaks&&!focus&&overviewBowls()&&S.mountain==='Both'&&view.h>274&&rel<1.65){
     for(const [u,title] of [[.235,'BLACKCOMB'],[.651,'WHISTLER']]){
       const x=view.w*u,y=compact?67:108;
@@ -1755,7 +1873,10 @@ function paintPins(rows,rel,focus){
       const overview=rel<1.16&&view.h>225&&S.mountain==='Both';
       if(overview&&view.w>=380)a=clamp(a,fs*4.5+5,view.w-fs*4.5-75);
       const b=overview?Math.max(compact?81:106,yy):yy;
-      if(!reserve(a,b,fs*8.5,48))continue;
+      if(!reserve(a,b,fs*8.5,48)){
+        if(compact&&overview&&reserve(a,60,fs*7.5,16))label(title,a,60,fs,'#173653',820,'#f6fcff',3.5);
+        continue;
+      }
       ctx.save();ctx.letterSpacing='2px';label(title,a,b,fs,'#173653',820,'rgba(247,253,255,.9)',4.3);ctx.restore();
       line([[a-9,b-16],[a-2,b-27],[a+4,b-16],[a+8,b-22],[a+12,b-16]],'#fff',5);
       line([[a-9,b-16],[a-2,b-27],[a+4,b-16],[a+8,b-22],[a+12,b-16]],'#1d4563',2.1);
@@ -1789,13 +1910,13 @@ function paintPins(rows,rel,focus){
     else if(S.tab==='plan'&&S.scenario[i.id]?.wait!=null)value+='*';
     const long=bright||rel>1.42;
     const name=i.n.replace(/ Express$/,'').replace(' Gondola','').replace('Whistler Village','Village');
-    const text=(id===4080&&!long?'Peak 2 Peak':(long?name+'  ·  ':'')+value);
+    const text=(id===4080&&!long&&i.open?'Peak 2 Peak':(long?name+'  ·  ':'')+value);
     ctx.font=mapFont(13,720);const w=Math.ceil(ctx.measureText(text).width)+42,h=28;
     const visAt=bright?[.49,.55,.7,.3]:id===4068?[.65,.4,.23]:[.46,.68,.28,.84,.12];
     for(const z of visAt){
       const a=p[0][0]+z*(p.at(-1)[0]-p[0][0]),b=p[0][1]+z*(p.at(-1)[1]-p[0][1]);
       if(!reserve(a,b,w,h))continue;
-      const bg=hoverID===id||bright?'#1258e5':i.open?'#112f51':i.status==='Closed'?'#902e48':'#445e79';
+      const bg=closedLift(i)?closedLiftInk:hoverID===id||bright?'#1258e5':i.open?'#112f51':'#445e79';
       pill(a-w/2,b-h/2,w,h,8,bg,'#ffffffdd',true);
       chairOnMap(a-w/2+16,b,liftIcon(i),'#fff');
       label(text,a+10,b+0.5,13,'#fff',720,null);
@@ -1844,7 +1965,7 @@ function draw(){
     if(assumedMap()&&!marked.has(g)&&!ids.some(id=>plannerMapIDs.has(id)))continue;
     const i=(mapSelected&&ids.includes(mapSelected)&&lookup[mapSelected])||ids.map(id=>lookup[id]).find(j=>j&&!j.open)||ids.map(id=>lookup[id]).find(Boolean)||lookup[partialOwners[g]]||(routeLabels[g]?{n:routeLabels[g],id:0,g:0,open:true,lift:false}:null);
     const bright=marked.has(g)||hoverID===i?.id||ids.includes(listHover);
-    if(!i||(!bright&&((i.lift&&!flags.lifts)||(!i.lift&&!flags.trails)||(!flags.closed&&!i.open))))continue;
+    if(!i||(!marked.has(g)&&!layerVisible(i)))continue;
     const sh=shapes[g];
     if(!bright&&!i.lift&&(sh.d*z<12||sh.poly&&rel<1.45))continue;
     const p=(g===-6?[sh.xy[0],sh.xy.at(-1)]:sh.xy).map(pos);
@@ -1852,8 +1973,8 @@ function draw(){
     const searchActive=S.tab==='map'&&!S.selected&&(S.q||S.status!=='all'||S.grade!=='all'||S.onlySaved);
     const masked=overviewBowls()||searchActive&&!ids.some(id=>matchedIDs.has(id))&&((S.kind==='lift')===i.lift);
     const muted=(!bright&&(masked||focus))||(!focus&&S.mountain!=='Both'&&i.m!==S.mountain&&i.m!=='Both');
-const width=bright?(activeRoute?4.8:5.8):i.lift?1.65:clamp(1.96+rel*.43,2.35,4.5);
-    const color=bright&&activeRoute?(i.lift?'#112e52':'#0956ff'):i.lift?(i.open?'#122e4b':i.status==='Closed'?'#8b3250':'#49647d'):flags.difficulty&&i.open?gradeColors[i.g]||'#6e8196':ink[runStyle(i)];
+    const width=bright?(activeRoute?4.8:5.8):closedLift(i)?2.8:i.lift?1.65:clamp(1.96+rel*.43,2.35,4.5);
+    const color=bright&&activeRoute?(i.lift?'#112e52':'#0956ff'):i.lift?(i.open?'#122e4b':closedLift(i)?closedLiftInk:'#49647d'):flags.difficulty&&i.open?gradeColors[i.g]||'#6e8196':ink[runStyle(i)];
     rows.push({i,ids,p,routeName:routeLabels[g],bright,muted,width,color,len:sh.d,poly:sh.poly,alpha:muted?(overviewBowls()?.085:.15):bright?1:i.lift?.87:.97});
   }
   rows.sort((a,b)=>Number(a.bright)-Number(b.bright)||Number(a.i.lift)-Number(b.i.lift)||Number(b.i.open)-Number(a.i.open));
@@ -1868,7 +1989,7 @@ const width=bright?(activeRoute?4.8:5.8):i.lift?1.65:clamp(1.96+rel*.43,2.35,4.5
     ctx.globalAlpha=alpha;
     if(!i.lift&&!(activeRoute&&bright))trailStroke(row);
     else{
-      const dash=i.lift?(bright?[9,5]:[6,3]):[];
+      const dash=i.lift&&!closedLift(i)?(bright?[9,5]:[6,3]):[];
       if(!poly&&(!activeRoute||!bright))line(p,'#ffffffdc',width+(bright?4:1.7));
       line(p,color,width,dash,poly,poly?color+'22':'');
     }
@@ -1889,6 +2010,7 @@ const width=bright?(activeRoute?4.8:5.8):i.lift?1.65:clamp(1.96+rel*.43,2.35,4.5
   }
   ctx.globalAlpha=1;
   paintPins(rows,rel,focus);
+  drawFriends();
   if(activeRoute?.path.length){
     const first=activeRoute.path[0],last=activeRoute.path.at(-1);
     const a=pos(shapes[first.geo[0]].xy.at(first.reverse?-1:0)),b=pos(shapes[last.geo.at(-1)].xy.at(last.reverse?0:-1));
@@ -2010,16 +2132,52 @@ function horizontal(a,b){
   const d=Math.PI/180, u=(b[0]-a[0])*.5*d, v=(b[1]-a[1])*.5*d;
   return 12742000*Math.asin(Math.min(1,Math.hypot(Math.sin(u),Math.sqrt(Math.cos(a[0]*d)*Math.cos(b[0]*d))*Math.sin(v))));
 }
-function analyse(points){
+// Short horizontal baselines filter single-fix GPS noise. Speed windows
+// never cross a segment, an untimed point or a long sampling interval.
+function speedEstimator(){
+  let anchor=null,windowStart=null,currentSpeed=null,topSpeed=null,movingSeconds=0,movingDistance=0;
+  function sample(p,split,prev,stillUntil){
+    const t=p[3];
+    // A verified stationary fix can mark the end of a stop without adding
+    // drifting points to the track or changing any exported GPS timestamp.
+    if(!split&&Number.isFinite(stillUntil)&&stillUntil>prev?.[3]&&stillUntil<t){
+      anchor=windowStart=[prev[0],prev[1],null,stillUntil];currentSpeed=0;
+    }
+    if(split||!anchor||!Number.isFinite(t)||t<=anchor[3]||t-anchor[3]>=GPS_GAP_MS){
+      anchor=Number.isFinite(t)?p:null;
+      windowStart=anchor;currentSpeed=null;
+    }else{
+      const dt=(t-anchor[3])/1000,d=horizontal(anchor,p);
+      if(dt>=2&&(d>=5||dt>=4)){
+        const moving=d>=5&&d/dt>=1.5&&d/dt<=45;
+        currentSpeed=moving?3.6*d/dt:0;
+        if(moving){
+          movingSeconds+=dt;movingDistance+=d;
+          const span=(t-windowStart[3])/1000;
+          if(span>=4){
+            const sustained=3.6*horizontal(windowStart,p)/span;
+            if(sustained>=5.4&&span<30)topSpeed=Math.max(topSpeed??0,sustained);
+            windowStart=dt<4?anchor:p;
+          }
+        }else windowStart=p;
+        anchor=p;
+      }
+    }
+    return {currentSpeed,avgSpeed:movingSeconds?3.6*movingDistance/movingSeconds:null,topSpeed,movingSeconds,movingDistance};
+  }
+  return sample;
+}
+function analyse(points,motionStarts={}){
+  const speed=speedEstimator();
   // 12 m vertical hysteresis prevents a stopped skier from accumulating minor altitude changes.
   let distance=0,vertical=0,runs=0,up=0,runStart=null,summit=null,trough=null,prev=null,valid=0,seconds=0;
   const finish=()=>{if(runStart!=null&&runStart-trough>=30){runs++;vertical+=runStart-trough}runStart=null};
   const timeline=[];
-  const data={distance,vertical,runs,valid,seconds,timeline,append};
+  const data={distance,vertical,runs,valid,seconds,timeline,append,currentSpeed:null,avgSpeed:null,topSpeed:null,movingSeconds:0,movingDistance:0};
   function append(p){
     const z=p[2],dt=Number.isFinite(prev?.[3])&&Number.isFinite(p[3])?(p[3]-prev[3])/1000:0;
     const gap=prev?horizontal(prev,p):0;
-    const split=!prev||p[4]||dt<0||dt>300||gap>Math.max(400,dt*55);
+    const split=!prev||p[4]||dt<0||dt>300||gap>Math.max(400,dt*55)||(dt>0&&gap/dt>45);
     if(split){p[4]=true;finish();summit=null;trough=null}
     else {distance+=gap;seconds+=dt}
     if(Number.isFinite(z)){
@@ -2034,7 +2192,7 @@ function analyse(points){
       }
     }
     const descending=runStart!=null&&runStart-trough>=30;
-    const current={distance,seconds,vertical:vertical+(descending?runStart-trough:0),runs:runs+(descending?1:0)};
+    const current={distance,seconds,...speed(p,split||dt<=0,prev,motionStarts?.[timeline.length]),vertical:vertical+(descending?runStart-trough:0),runs:runs+(descending?1:0)};
     timeline.push(current);Object.assign(data,current,{valid});
     prev=p;
   }
@@ -2110,7 +2268,7 @@ function updateTrackSlope(){
   $('slopeLink').disabled=!point;
 }
 function activityData(t,fit=true){
-  track=t;stats=t?analyse(t.points):null;
+  track=t;stats=t?analyse(t.points,t.motionStarts):null;
   replayIndex=Math.max(0,(t?.points.length||0)-1);activityCursor=replayIndex;
   slopeCoverage=false;
   const projected=t?.points.map(trackXY)||[];
@@ -2127,6 +2285,7 @@ function scrub(index) {
   activityCursor=replayIndex=clamp(Math.floor(index),0,track.points.length-1);
   updateTrackSlope();
   const v=stats.timeline[replayIndex];
+  paintSpeeds(v);
   if($('progress'))$('progress').value=replayIndex;
   if($('statDistance'))$('statDistance').textContent=km(v.distance);
   if($('statRuns'))$('statRuns').textContent=stats.valid?v.runs:'—';
@@ -2154,6 +2313,69 @@ function startReplay(){
   }
   replay=requestAnimationFrame(advance);
 }
+function currentTrackSpeed(){
+  if(!live||live.paused||live.interrupted||document.hidden||Date.now()-gpsLast>10000)return null;
+  return live.still?0:stats?.currentSpeed??null;
+}
+function recordTrackFix(lat,lon,z,time,accuracy){
+  // TRACK_FIX
+}
+function speedText(v){return Number.isFinite(v)?v.toFixed(1):'—'}
+function speedPanel(){
+  return `<section class="speedPanel" aria-label="Estimated GPS speed in kilometres per hour">
+    <div class="speedTitle"><span>${icon('activity',17)}GPS speed</span>km/h</div>
+    <dl><div><dt>${live?'Current':'At cursor'}</dt><dd id="speedNow">—</dd></div>
+    <div><dt>Moving avg</dt><dd id="speedAvg">—</dd></div>
+    <div><dt>Top · 4s+</dt><dd id="speedTop">—</dd></div></dl>
+  </section>`;
+}
+function paintSpeeds(v){
+  if(!v||S.tab!=='day')return;
+  for(const [key,value] of [['speedNow',live?currentTrackSpeed():v.currentSpeed],['speedAvg',v.avgSpeed],['speedTop',v.topSpeed]]){
+    const el=$(key),next=speedText(value);
+    if(el&&el.textContent!==next)el.textContent=next;
+  }
+}
+const canWake=()=>typeof navigator.wakeLock?.request==='function';
+let awakeLock=null,awakeVersion=0,awakePending=false;
+function paintAwake(){
+  const b=$('screenAwake');
+  if(!b||!live)return;
+  b.setAttribute('aria-pressed',String(!!live.keepAwake));
+  b.disabled=!!live.paused;
+  const label=$('awakeText');
+  if(label)label.textContent=awakePending?'Requesting…':awakeLock?'Screen kept awake':'Keep screen awake';
+}
+function releaseAwake(){
+  ++awakeVersion;awakePending=false;
+  const old=awakeLock;awakeLock=null;
+  if(old)Promise.resolve(old.release()).catch(()=>{});
+  paintAwake();
+}
+async function syncAwake(){
+  if(!live?.keepAwake||live.paused||document.hidden||!canWake()){releaseAwake();return}
+  if(awakeLock||awakePending)return;
+  const token=++awakeVersion;
+  awakePending=true;paintAwake();
+  try{
+    const lock=await navigator.wakeLock.request('screen');
+    if(token!==awakeVersion){await lock.release();return}
+    if(lock.released)throw Error('Released');
+    awakeLock=lock;
+    lock.addEventListener('release',()=>{
+      if(awakeLock!==lock)return;
+      awakeLock=null;
+      if(live&&!document.hidden){live.keepAwake=false;toast('Screen may sleep again. Keep this tab visible.')}
+      paintAwake();
+    });
+  }catch{
+    if(token===awakeVersion&&live){live.keepAwake=false;toast('Could not keep the screen awake. Check your device settings.')}
+  }finally{
+    if(token===awakeVersion){awakePending=false;paintAwake()}
+  }
+}
+window.addEventListener('pagehide',releaseAwake);
+window.addEventListener('pageshow',()=>{if(live?.keepAwake)syncAwake()});
 function gpsGap(message='GPS interrupted · Waiting for signal…'){
   if(!live||live.paused)return;
   const changed=!live.interrupted;
@@ -2165,25 +2387,32 @@ function locationFix({lat,lon,alt,accuracy,altAccuracy,time}){
   const now=Date.now(),prev=live.points.at(-1);
   if(!Number.isFinite(time)||time<live.since||time>now+1000||now-time>=GPS_GAP_MS||
      time<=live.lastFix||!Number.isFinite(lat)||!Number.isFinite(lon)||Math.abs(lat)>90||Math.abs(lon)>180)return;
-  if(!Number.isFinite(accuracy)||accuracy<0||accuracy>80){
+  if(!Number.isFinite(accuracy)||accuracy<0||accuracy>40){
     gpsGap('GPS interrupted · Low accuracy');return;
   }
-  const z=Number.isFinite(alt)&&(altAccuracy==null||altAccuracy>=0&&altAccuracy<=45)?alt:null;
+  const z=Number.isFinite(alt)&&alt>-1000&&alt<10000&&(altAccuracy==null||altAccuracy>=0&&altAccuracy<=35)?alt:null;
   // Check the source clock as well as the watchdog. A suspended event loop may
   // receive a position before it has had a chance to run any overdue timers.
   const p=[lat,lon,z,time,!prev||!!live.break||time-gpsLast>=GPS_GAP_MS||now-gpsLast>=GPS_GAP_MS];
   if(prev&&!p[4]){
     const dist=horizontal(prev,p),dt=(time-prev[3])/1000;
-    if(dt<1||dist/dt>55)return;
-    if(dist<Math.max(5,Math.min(20,accuracy*.5))){
+    if(dt<1||dist/dt>45)return;
+    // Stationary points are absent from the GPX but constrain the next
+    // plausible displacement even after a long stop.
+    if(live.stillPoint&&horizontal(live.stillPoint,p)>45*(time-live.lastFix)/1000)return;
+    if(dist<Math.max(5,Math.hypot(live.fixAccuracy??accuracy,accuracy)*1.1)){
       // A stationary fix proves GPS is still available. Don't accumulate drift.
-      gpsLast=live.lastFix=time;geoMsg='Location accuracy ±'+met(accuracy);return;
+      gpsLast=live.lastFix=time;
+      geoMsg='Location accuracy ±'+met(accuracy);
+      live.still=dt>=4;live.stillPoint=p;
+      paintSpeeds(stats);recordTrackFix(lat,lon,z,time,accuracy);return;
     }
   }
+  if(live.still&&!p[4])(live.motionStarts??={})[live.points.length]=live.lastFix;
   const resumed=live.interrupted;
   gpsLast=live.lastFix=time;
   geoMsg=(p[4]&&prev?'Gap excluded · ':'Location accuracy ')+'±'+met(accuracy);
-  live.points.push(p);live.break=false;live.interrupted=false;
+  live.points.push(p);live.break=false;live.interrupted=false;live.fixAccuracy=accuracy;live.still=false;live.stillPoint=null;
   if(resumed)updateRecordingStatus();
   if(live.points.length===2)previousTrack=null;
   if(live.points.length>=60000){finishTracking();return}
@@ -2195,6 +2424,7 @@ function locationFix({lat,lon,alt,accuracy,altAccuracy,time}){
   if(S.tab==='day'&&(live.points.length===1||live.points.length%12===0))refit();
   else invalidate();
   refreshLiveData();
+  recordTrackFix(lat,lon,z,time,accuracy);
 }
 function locationError(msg){
   if(!live||live.paused)return;
@@ -2204,6 +2434,7 @@ function locationError(msg){
   updateRecordingStatus();toast(geoMsg);
 }
 function startLocation(){
+  if(live.keepAwake)syncAwake();
   gpsLast=live.since=Date.now();
   geoMsg=live.interrupted?'GPS interrupted · Waiting for signal…':'Waiting for a location fix…';
   if(nativeApp){post('locate');return}
@@ -2222,6 +2453,7 @@ function startLocation(){
   }catch{locationError('Could not start Location Services.')}
 }
 function stopLocation(){
+  releaseAwake();
   ++watchVersion;
   if(nativeApp)post('stopLocation');
   if(watchID!=null){navigator.geolocation.clearWatch(watchID);watchID=null}
@@ -2237,7 +2469,7 @@ document.addEventListener('visibilitychange',()=>{
 function startTracking(){
   if(live)return;
   pauseReplay();previousTrack=track;gpsLast=Date.now();geoMsg='Waiting for a location fix…';
-  live={source:'local',name:'My ski day',timed:true,start:Date.now(),points:[],paused:false,pausedFor:0,lastFix:-Infinity};
+  live={source:'local',name:'My ski day',timed:true,start:Date.now(),points:[],motionStarts:{},paused:false,pausedFor:0,lastFix:-Infinity};
   activityData(live);
   changeTab('day');startLocation();updateRecordingStatus();
 }
@@ -2255,7 +2487,9 @@ function finishTracking(){
   if(t.points.length<2){
     activityData(previousTrack);
     toast(previousTrack?'No new route. Your previous session is still available.':'Tracking stopped. No route recorded.');
-  }else{activityData(t);toast('Session complete. Export a GPX to keep your track.')}
+  }else{activityData(t);
+    // TRACK_FINISHED
+    toast('Session complete. Export a GPX to keep your track.')}
   previousTrack=null;
   changeTab('day');
 }
@@ -3373,6 +3607,421 @@ function startConditions(){
   resumeConditions();
 }
 
+// The public GitHub mirror never receives identity, session credentials, or friends' positions.
+const ACCOUNT_SITE='https://fallline-whistler.cleverbarge9.chatgpt.site';
+const onAccountSite=location.origin===ACCOUNT_SITE;
+const crewState={data:null,screen:'friends',guest:false,active:false,dirty:false,pending:false,loaded:false,error:'',message:'',epoch:0};
+const sharing=new Map();
+let friendWatch=null,watchEpoch=0,positionNote='',accountPoll=0,profileSaveTimer=0;
+const profilePrefs=()=>{
+  const {maxGrade,goal,pace,planWait,planStart,groom,downloads}=S;
+  const saved=[...S.saved],runs=saved.filter(id=>id>0&&byId[id]&&!byId[id].lift);
+  return {saved,runs,maxGrade,goal,pace,planWait,planStart,groom,downloads,difficulty:flags.difficulty};
+};
+const profileDays=new WeakMap();
+function currentDay(){
+  if(live||!track||track.source==='sample'||track.points.length<2||!stats)return null;
+  if(!profileDays.has(track)){
+    const t=track.points.find(p=>Number.isFinite(p[3])&&p[3]>0)?.[3]||Date.now();
+    profileDays.set(track,{id:Math.floor(t)+'-'+track.points.length+'-'+Math.round(stats.distance),
+      metrics:{t,m:Math.round(stats.distance),down:stats.valid?Math.round(stats.vertical):null,runs:stats.valid?stats.runs:null,
+        seconds:Math.round(stats.seconds)||0,avg:stats.avgSpeed??null,best:stats.topSpeed??null}});
+  }
+  return profileDays.get(track);
+}
+function applyPreferences(p){
+  if(!p||!Array.isArray(p.saved))return;
+  S.saved=new Set(p.saved);
+  for(const key of ['maxGrade','goal','pace','planWait','planStart','groom','downloads'])S[key]=p[key];
+  flags.difficulty=p.difficulty;
+  if(!slopes.active()&&!live){refreshHeader();refreshCurrentView()}
+  if(S.tab==='day'&&!live)dayPanel();
+}
+function clearCrew(){
+  stopWatches(false);
+  if(crewState.data?.profile){
+    S.saved=new Set(localArray('saved').filter(Number.isSafeInteger));
+    Object.assign(S,{maxGrade:1,goal:'fast',pace:1,groom:false,downloads:true,planWait:5,planStart:540});
+    flags.difficulty=false;
+    if(!slopes.active()&&!live){refreshHeader();refreshCurrentView()}
+  }
+  crewState.data=null;crewState.dirty=false;crewState.loaded=false;crewState.active=false;
+  clearTimeout(profileSaveTimer);updateCrewButton();invalidate();
+}
+async function crewRequest(body=null,closing=false){
+  if(!onAccountSite)throw Error('Open the account site first.');
+  const controller=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),10000);
+  try{
+    const res=await fetch('/api/account',{method:body?'POST':'GET',credentials:'same-origin',mode:'same-origin',redirect:'error',
+      referrerPolicy:'strict-origin-when-cross-origin',headers:{'X-Fallline':'1',...(body?{'Content-Type':'application/json'}:{})},
+      body:body?JSON.stringify({...body,profileKey:crewState.data?.profile?.key}):undefined,signal:controller.signal,cache:'no-store',keepalive:closing});
+    if(res.status===401){if(!closing){clearCrew();crewState.guest=true}throw Error('Please sign in.')}
+    const data=await res.json();
+    if(!res.ok)throw Error(data.error||'Could not reach your account.');
+    return data;
+  }finally{clearTimeout(timer)}
+}
+const crewVisible=()=>$('modal').open&&!!document.querySelector('#crewView');
+const visibleFriend=f=>f.approved&&f.point&&f.point.expires>Date.now();
+function updateCrewButton(){
+  const count=sharing.size,available=(crewState.data?.friends||[]).filter(visibleFriend).length;
+  const b=$('crewButton');
+  b.classList.toggle('sending',!!count);b.classList.toggle('connected',!!crewState.data?.profile);
+  b.setAttribute('aria-label',count?'Location sharing on. Manage friends':'Account and friends');
+  $('crewLabel').textContent=count?'Sharing':available?'Friends · '+available:'Friends';
+  $('sharingNow').hidden=!count;
+  if(count)$('sharingNow').textContent='Sharing with '+count+' · Stop';
+}
+function receiveCrew(data,apply=false){
+  const state=crewState;
+  state.guest=false;
+  if(state.data?.profile&&data.profile?.key!==state.data.profile.key)clearCrew();
+  state.data=data;state.active=true;
+  if(data.profile&&(apply||!state.loaded)){
+    state.loaded=true;state.dirty=false;applyPreferences(data.profile.prefs);
+  }
+  for(const [id,s] of sharing){
+    const remote=data.friends?.find(f=>f.id===id&&f.approved);
+    if(!remote||remote.until!==s.until)stopOne(id,false);
+  }
+  updateCrewButton();invalidate();
+}
+async function loadCrew(show=false){
+  if(!onAccountSite||crewState.pending||saveInProgress)return;
+  const stamp=++crewState.epoch;
+  try{
+    const data=await crewRequest();
+    if(stamp!==crewState.epoch)return;
+    if(crewState.dirty&&data.profile&&crewState.data?.profile?.key===data.profile.key&&data.profile.revision!==crewState.data.profile.revision){
+      crewState.error='Another device saved changes. Reload preferences to use that version.';
+      data.profile=crewState.data.profile;
+    }
+    receiveCrew(data);
+  }catch(e){
+    if(stamp!==crewState.epoch)return;
+    if(!crewState.guest)crewState.error='Offline. Reconnect to check friends and save changes.';
+  }
+  if(crewVisible()&&(show||crewState.screen==='friends'&&!document.querySelector('#crewView input:focus')))paintCrew();
+}
+function preferencesChanged(){
+  if(!crewState.data?.profile)return;
+  crewState.dirty=true;clearTimeout(profileSaveTimer);
+  profileSaveTimer=setTimeout(()=>saveProfilePrefs().catch(e=>{crewState.error=e.message;toast('Account preferences not saved. Open Friends to retry.')}),450);
+}
+let saveInProgress=null;
+async function saveProfilePrefs(){
+  clearTimeout(profileSaveTimer);
+  if(saveInProgress)return saveInProgress;
+  saveInProgress=(async()=>{
+    while(crewState.dirty&&crewState.data?.profile){
+      const profile=crewState.data.profile,prefs=profilePrefs();
+      crewState.epoch++;
+      const out=await crewRequest({action:'prefs',revision:profile.revision,prefs});
+      if(!crewState.data?.profile)return;
+      Object.assign(crewState.data.profile,{revision:out.revision,prefs});
+      crewState.dirty=JSON.stringify(profilePrefs())!==JSON.stringify(prefs);
+      crewState.error='';
+    }
+  })().finally(()=>{saveInProgress=null});
+  return saveInProgress;
+}
+function stopOne(id,signal=true){
+  const active=sharing.get(id);
+  sharing.delete(id);
+  if(!sharing.size){
+    watchEpoch++;
+    if(friendWatch!==null)navigator.geolocation?.clearWatch(friendWatch);
+    friendWatch=null;positionNote='';
+  }
+  const row=crewState.data?.friends?.find(x=>x.id===id);
+  if(row)row.until=0;
+  updateCrewButton();
+  if(signal&&active)crewRequest({action:'stop',id,session:active.session},true).catch(()=>{crewState.error='Updates stopped. Any last pin expires within two minutes.'});
+}
+function stopWatches(signal=true){for(const id of [...sharing.keys()])stopOne(id,signal)}
+function watchFriends(){
+  if(friendWatch!==null||!sharing.size)return;
+  const epoch=++watchEpoch;
+  if(!navigator.geolocation||document.hidden){stopWatches();return}
+  positionNote='Waiting for a GPS fix…';
+  friendWatch=navigator.geolocation.watchPosition(async fix=>{
+    if(epoch!==watchEpoch||document.hidden)return;
+    const {latitude:lat,longitude:lon,accuracy}=fix.coords,at=Math.floor(fix.timestamp);
+    if(!Number.isFinite(accuracy)||accuracy>80||Date.now()-at>25000){positionNote='Waiting for a more accurate position.';return}
+    if(lat<50.01||lat>50.155||lon< -123.04||lon> -122.82){
+      positionNote='Outside Whistler Blackcomb. No position sent.';return;
+    }
+    for(const [id,s] of sharing){
+      if(s.until<=Date.now()){stopOne(id);continue}
+      if(s.busy||at-s.sent<12000)continue;
+      s.busy=true;
+      try{
+        await crewRequest({action:'point',id,session:s.session,lat,lon,at});
+        if(sharing.get(id)===s){s.sent=at;positionNote='Last update '+shortTime(at)+' PT'}
+      }catch{if(sharing.get(id)===s)positionNote='Update failed. Waiting for GPS and network.'}
+      finally{s.busy=false}
+    }
+  },err=>{
+    if(epoch!==watchEpoch)return;
+    if(err.code===1){stopWatches();toast('Location permission was denied. Sharing stopped.');if(crewVisible())paintCrew()}
+    else positionNote='Location unavailable. Pins expire after two minutes.';
+  },{enableHighAccuracy:true,maximumAge:10000,timeout:18000});
+}
+function friendPosition(f){
+  if(!visibleFriend(f))return null;
+  const v=gridPoint(f.point.lat,f.point.lon,0);
+  if(!ground.inside(...v))return null;
+  v[2]=ground.sample(...v).height;return project(v);
+}
+function drawFriends(){
+  if(S.tab!=='map'||S.selected||!crewState.data?.friends||document.hidden)return;
+  for(const f of crewState.data.friends){
+    const p=friendPosition(f);if(!p)continue;
+    const [x,y]=pos(p);
+    if(x<0||y<0||x>view.w||y>view.h)continue;
+    const name=f.name.slice(0,16);ctx.font=mapFont(12,720);
+    const w=Math.ceil(ctx.measureText(name).width)+16;
+    circle(x,y,12,'#6536c6','#fff',2.5);label(f.name.slice(0,1).toUpperCase(),x,y,12,'white',800,null);
+    pill(x-w/2,y-41,w,23,8,'#4c258c','#ffffff',true);
+    label(name,x,y-29,12,'#fff',720,null);
+    pins.unshift({x,y:y-12,w:Math.max(30,w),h:56,id:'friend:'+f.id});
+  }
+}
+function focusFriend(id){
+  const f=crewState.data?.friends.find(f=>f.id===id);
+  const p=f&&friendPosition(f);
+  if(!p){toast('No recent position on this map.');return}
+  $('modal').close();changeTab('map');setExpanded(true);
+  requestAnimationFrame(()=>{resizeMap();fitMap([p]);invalidate()});
+}
+
+const crewBtn=(action,text,id='',cls='btn wide')=>btn('crew-'+action,text,id,cls);
+function friendCard(f){
+  const full=visibleFriend(f),active=sharing.get(f.id),id=f.id;
+  const runs=(f.runs||[]).map(n=>byId[n]).filter(i=>i&&!i.lift);
+  const until=Math.max(f.until||0,active?.until||0);
+  const mine=until>Date.now();
+  const txt=!f.approved?f.received?'Wants to join':'Pending approval':full?'Updated '+shortTime(f.point.at)+' PT':'No shared position';
+  return `<section class="person">
+    <div class="line"><span class="skiAvatar">${esc(f.name.slice(0,1).toUpperCase())}</span>
+    <div class="personName"><b>${esc(f.name)}</b><small>${txt}</small></div>
+    ${full?crewBtn('map','On map',id,'btn small'):''}</div>
+    ${f.approved?`
+    <div class="consent"><span>My location${mine?`<small>Until ${shortTime(until)} PT</small>`:''}</span>
+    ${crewBtn(mine?'stop':'ask',mine?'Stop':'Share for 1 hr',id,mine?'btn danger small':'btn small')}</div>
+    <div class="consent"><span>My favorite runs</span>${crewBtn(f.favorites?'private':'public',f.favorites?'Sharing · Turn off':'Share',id,'btn small '+(f.favorites?'primary':''))}</div>
+    ${f.runs?`<details class="friendFav" data-peer="${esc(id)}"><summary>${esc(f.name)}’s favorite runs (${runs.length})</summary>${runs.map(i=>crewBtn('run',symbol(i.g)+' '+esc(i.n),i.id,'textlink')).join('')||'<p>No runs saved yet.</p>'}</details>`:''}
+    `:f.received?crewBtn('approve','Approve friend',id,'btn primary wide topgap'):''}
+    ${crewBtn('remove',f.approved?'Remove friend':f.received?'Decline':'Cancel request',id,'textlink personRemove')}</section>`;
+}
+function friendsView(data){
+  const invite=data.invite?.until>Date.now()?data.invite:null;
+  const list=data.friends;
+  return `<p class="crewNote">Only approved friends can see what you share. Location and favorite runs are off for each new friend.</p>
+    <div class="inviteBand">${invite?`
+      <small>One use · Expires ${shortTime(invite.until)} PT</small>
+      <strong class="copyCode">${esc(invite.code.match(/.{4}/g).join(' '))}</strong>
+      <div class="two">${crewBtn('copy','Copy code')}${crewBtn('cancelCode','Cancel code')}</div>`:
+      `<div class="two">${crewBtn('invite','Invite a friend','','btn primary')}${crewBtn('join','Enter a code')}</div>`}</div>
+    ${sharing.size?`<div class="shareWarning"><span id="positionNote">${esc(positionNote)}</span>${crewBtn('stopAll','Stop all sharing','','textlink')}</div>`:''}
+    <div class="line between"><h3>${list.length?'Your group':'Ski together'}</h3>${crewBtn('refresh','Refresh','','textlink')}</div>
+    ${list.map(friendCard).join('')||'<p>Give a friend a one-time code, then approve their request here. Your friend can open Fallline on their own phone.</p>'}`;
+}
+function dayView(data){
+  const t=currentDay();
+  const card=d=>`<div class="summaryStats"><b>${km(d.m)}<small>Distance</small></b><b>${d.down==null?'—':met(d.down)}<small>Vertical</small></b><b>${d.runs??'—'}<small>Runs</small></b></div>
+    <small>${d.seconds?elapsed(d.seconds)+' · ':''}Avg ${speedText(d.avg)} · Top ${speedText(d.best)} km/h</small>`;
+  return `<p>Private to your account. Save distance, time, runs, vertical and speed. Your GPS route stays on this device.</p>
+    ${t?`<div class="inviteBand"><b>Current session</b>${card(t.metrics)}${data.days.some(d=>d.id===t.id)?'<p>Saved to this account</p>':crewBtn('day','Save private summary','','btn primary wide topgap')}</div>`:''}
+    <h3>Saved ski days</h3>${data.days.map(d=>`<section class="person"><div class="line between"><b>${shortDate(d.t)} · ${shortTime(d.t)} PT</b>${crewBtn('removeDay','Delete',d.id,'textlink')}</div>${card(d)}</section>`).join('')||'<p>Finish a recording or import a GPX in My day, then choose Save day summary.</p>'}
+    ${crewBtn('myDay','Go to My day')}`;
+}
+function profileView(profile){
+  return `<div class="line between"><h3>${esc(profile.name)}</h3>${crewBtn('rename','Edit name','','textlink')}</div>
+    <section class="inviteBand"><b>${crewState.dirty?'Changes waiting to sync':'Preferences saved'}</b>
+    <p>${S.saved.size} favorites · ${levels[S.maxGrade]} maximum · ${S.pace===.7?'Easy':S.pace===1?'Steady':'Brisk'} pace</p>
+    <p>Favorites, route preferences and difficulty colors sync when changed on the account site. Saved route files stay on this device.</p>
+    <div class="two">${crewBtn('save','Save now')}${crewBtn('restore','Reload saved')}</div></section>
+    ${live?'<p>Finish recording before signing out.</p>':'<a class="btn wide" href="/signout-with-chatgpt?return_to=%2F" target="_top" id="crewLogout">Sign out</a>'}
+    ${crewBtn('confirmDelete','Delete Fallline profile','','textlink personRemove')}`;
+}
+function paintCrew(){
+  const st=crewState,d=st.data,tab=st.screen;
+  const opened=new Set([...document.querySelectorAll('.friendFav[open]')].map(el=>el.dataset.peer));
+  const top=crewVisible()&&$('crewView').dataset.screen===tab?$('modal').scrollTop:0;
+  let title='Account & friends',html='';
+  const welcome=`<section class="crewHero">${peopleIcon}<h3>Your ski days, together</h3><p>Save preferences and private ski stats. Add friends to share favorite runs or a temporary map pin.</p></section>`;
+  if(!onAccountSite){
+    html=welcome+`<p>Accounts use the hosted Fallline app. You can still use this map without signing in. Sharing starts off.</p>
+      <a class="btn primary wide" href="${ACCOUNT_SITE}/#account" target="_blank" rel="noopener">Open Fallline accounts</a>
+      ${(S.saved.size||currentDay()||tab==='days')?`<p class="transferNote">To bring your current preferences, favorites${currentDay()?' and day summary':''}, send a copy to the hosted app and confirm there. GPS points stay here.</p>${crewBtn('transfer','Bring my data to Fallline')}`:''}`;
+  }else if(st.guest){
+    html=welcome+(live?'<p>Finish the recording and export it before signing in. Sign-in reloads the page.</p>':`<p>Sign in with ChatGPT, then choose a Fallline display name. Only that name is shown to friends until you choose to share more.</p>
+      <a href="/signin-with-chatgpt?return_to=%2F%3Faccount%3D1" target="_top" class="btn primary wide">Sign in with ChatGPT</a>`);
+  }else if(!d)html=`<p>${st.error?'Account unavailable':'Checking your account…'}</p>${crewBtn('refresh','Try again')}`;
+  else if(!d.profile||tab==='rename'){
+    html=`<div class="crewForm"><label for="crewNick">Your display name</label><input id="crewNick" maxlength="28" autocomplete="nickname" placeholder="Ski nickname" value="${esc(d.profile?.name||'')}">
+    <p>${d.profile?'Your friends will see this name.':'Create a Fallline profile to sync your favorites and planner preferences on this site. Your ski days are private. Location sharing starts off.'}</p>
+    ${crewBtn(d.profile?'renameSave':'register',d.profile?'Save name':'Create profile','','btn primary wide')}</div>`;
+  }else{
+    title=tab==='join'?'Join a friend':tab==='ask'?'Share my location?':tab==='public'?'Share favorite runs?':tab==='confirmDelete'?'Delete profile?':tab==='removeDay'?'Delete summary?':'My Fallline';
+    const tabs=`<div class="crewTabs">${[['friends','Friends'],['days','Ski days'],['profile','Profile']].map(([k,n])=>crewBtn('tab',n,k,tab===k?'on':'plain')).join('')}</div>`;
+    const id=st.target,other=d.friends.find(f=>f.id===id);
+    const cancel=crewBtn('tab','Cancel',tab==='removeDay'?'days':tab==='confirmDelete'?'profile':'friends','btn wide topgap');
+    const transfer=pendingCopy?`<section class="inviteBand"><b>From the GitHub map</b><p>Merge ${pendingCopy.prefs.saved.length} favorites, use these planner preferences${pendingCopy.day?' and save one private summary':''}? Existing shared favorite lists will update.</p><div class="two">${crewBtn('import','Accept')}${crewBtn('discard','Discard')}</div></section>`:'';
+    if(tab==='join')html=`<div class="crewForm"><label for="crewCode">One-time invitation code</label><input id="crewCode" maxlength="24" placeholder="XXXX XXXX XXXX XXXX" autocomplete="off" autocorrect="off" spellcheck="false"><p>Your friend will see your display name and can approve the request. Sharing stays off.</p>${crewBtn('request','Request to join','','btn primary wide')}</div>`+cancel;
+    else if(tab==='ask'&&other)html=`<p>Send your latest GPS position near Whistler Blackcomb to <b>${esc(other.name)}</b> for up to one hour while this tab is visible. This works independently of recording.</p><p>The latest pin replaces the previous one. Hiding the tab stops updates. A pin expires within two minutes if connectivity drops.</p>${crewBtn('start','Start sharing for 1 hour',id,'btn primary wide')}`+cancel;
+    else if(tab==='public'&&other)html=`<p>Let <b>${esc(other.name)}</b> see your saved runs, including future changes? Lift favorites and day summaries stay private.</p>${crewBtn('allow','Share favorite runs',id,'btn primary wide')}`+cancel;
+    else if(tab==='confirmDelete')html=`<p>This permanently removes your Fallline profile, friendships, shared positions, saved preferences and day summaries. Your ChatGPT account is unaffected.</p>${crewBtn('deleteAccount','Delete my Fallline data','','btn danger wide')}`+cancel;
+    else if(tab==='removeDay')html=`<p>Delete this private summary from your account? Your original GPX is unaffected.</p>${crewBtn('forgetDay','Delete summary',id,'btn danger wide')}`+cancel;
+    else html=tabs+transfer+(tab==='days'?dayView(d):tab==='profile'?profileView(d.profile):friendsView(d));
+  }
+  modal(title,`<div id="crewView" data-screen="${esc(tab)}"><div role="status" id="crewMsg">${esc(st.error||st.message)}</div>${html}</div>`);
+  for(const el of document.querySelectorAll('.friendFav'))el.open=opened.has(el.dataset.peer);
+  $('modal').scrollTop=top;
+}
+function crewError(text){
+  crewState.error=text;
+  if(crewVisible())$('crewMsg').textContent=text;
+  else toast(text);
+}
+function openCrew(screen='friends'){
+  crewState.screen=screen;crewState.message='';crewState.error='';
+  paintCrew();
+  if(onAccountSite)loadCrew(true);
+}
+
+const peopleIcon='<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="9" cy="8" r="3.7"/><path d="M2.8 20v-2a6.2 4.3 0 0 1 12.4 0v2M15 4.6a3.6 3.6 0 0 1 0 6.8M17 14c2.2.2 4.2 1.7 4.2 4v2"/></svg>';
+const GH_SITE='https://lilyzhang183.github.io';
+let carryWindow=null,pendingCopy=null;
+const copyKey='ff-transfer';
+function dropCopy(){pendingCopy=null;try{sessionStorage.removeItem(copyKey)}catch{}}
+function receiveCopy(d){
+  if(!d||typeof d.when!=='number'||Math.abs(Date.now()-d.when)>900000||!Array.isArray(d.prefs?.saved)||
+    d.prefs.saved.length>480||!d.prefs.saved.every(Number.isSafeInteger))return;
+  const p=d.prefs;
+  if(![0,1,2].includes(p.maxGrade)||![.7,1,1.2].includes(p.pace)||!Number.isInteger(p.planStart)||
+    !Number.isInteger(p.planWait)||!['fast','vertical','line'].includes(p.goal))return;
+  pendingCopy=d;
+}
+window.addEventListener('message',e=>{
+  if(!onAccountSite&&e.origin===ACCOUNT_SITE&&carryWindow&&e.source===carryWindow&&e.data==='fallline-ready'){
+    carryWindow.postMessage({kind:'fallline-copy',when:Date.now(),prefs:profilePrefs(),day:currentDay()},ACCOUNT_SITE);
+    carryWindow=null;return;
+  }
+  if(onAccountSite&&e.origin===GH_SITE&&window.opener&&e.source===window.opener&&e.data?.kind==='fallline-copy'){
+    receiveCopy(e.data);
+    if(!pendingCopy)return;
+    try{sessionStorage.setItem(copyKey,JSON.stringify(pendingCopy));window.opener=null}catch{}
+    openCrew();
+  }
+});
+async function crewAction(name,id,button){
+  const st=crewState;
+  if(name==='open'||name==='days'){openCrew(name==='days'?'days':'friends');return}
+  if(name==='transfer'){
+    carryWindow=window.open(ACCOUNT_SITE+'/#transfer','_blank');
+    if(!carryWindow)crewError('Allow the account tab to open, then retry.');
+    return;
+  }
+  if(name==='stopAll'){
+    stopWatches(false);st.epoch++;
+    try{receiveCrew(await crewRequest({action:'stopAll'}));toast('Location sharing stopped.')}
+    catch{crewError('Updates stopped. If offline, the last pin expires within two minutes.')}
+    if(crewVisible())paintCrew();return;
+  }
+  if(name==='stop')stopOne(id,false);
+  if(st.pending&&name!=='stop')return;
+  st.error='';st.message='';
+  if(name==='refresh'){await loadCrew(true);return}
+  if(name==='tab'){st.screen=id;paintCrew();return}
+  if(['join','ask','public','confirmDelete','removeDay','rename'].includes(name)){
+    st.screen=name;st.target=id;paintCrew();return;
+  }
+  if(name==='map'){focusFriend(id);return}
+  if(name==='run'){$('modal').close();openItem(+id);return}
+  if(name==='myDay'){$('modal').close();changeTab('day');return}
+  if(name==='discard'){dropCopy();paintCrew();return}
+  if(name==='copy'){
+    try{await navigator.clipboard.writeText(st.data.invite.code);$('crewMsg').textContent='Code copied. Send it privately.'}
+    catch{crewError('Select the code above and copy it manually.')}return;
+  }
+  st.pending=true;st.epoch++;
+  if(button)button.disabled=true;
+  try{
+    let body={action:name,id};
+    if(name==='save'){st.dirty=true;await saveProfilePrefs();st.message='Preferences saved.'}
+    else if(name==='restore'){
+      clearTimeout(profileSaveTimer);
+      if(saveInProgress)await saveInProgress.catch(()=>{});
+      receiveCrew(await crewRequest(),true);
+      st.message='Loaded saved preferences.';
+    }else if(name==='import'){
+      const incoming=pendingCopy;
+      const saved=[...new Set([...S.saved,...incoming.prefs.saved])];
+      applyPreferences({...incoming.prefs,saved});st.dirty=true;
+      await saveProfilePrefs();
+      if(incoming.day)receiveCrew(await crewRequest({action:'day',id:incoming.day.id,metrics:incoming.day.metrics}));
+      dropCopy();st.message='Your copy was saved.';
+    }else if(name==='start'){
+      if(!navigator.geolocation||document.hidden)throw Error('Location unavailable. Use a visible browser tab.');
+      const session=await crewRequest(body);
+      if(document.hidden||!crewVisible()){await crewRequest({action:'stop',id,session:session.session},true);return}
+      sharing.set(id,{...session,sent:0});
+      watchFriends();updateCrewButton();st.screen='friends';
+    }else{
+      if(name==='register'||name==='renameSave')body={action:name==='register'?'register':'rename',nick:$('crewNick').value,prefs:profilePrefs()};
+      if(name==='request')body.code=$('crewCode').value;
+      if(name==='day'){
+        if(!currentDay())throw Error('Finish a recording or import a GPX first.');
+        body={...body,...currentDay()};
+      }
+      if(name==='allow'||name==='private'){
+        if(name==='allow')await saveProfilePrefs();
+        body={action:'favorites',id,on:name==='allow'};
+      }
+      if(name==='remove')stopOne(id,false);
+      if(name==='deleteAccount'){stopWatches(false);dropCopy()}
+      receiveCrew(await crewRequest(body));
+      st.screen=['day','forgetDay'].includes(name)?'days':name==='renameSave'?'profile':'friends';
+      st.message=({request:'Request sent. Wait for approval.',register:'Profile ready. All sharing is off.',day:'Private summary saved.',deleteAccount:'Your profile was deleted.',private:'Favorite runs are now private for this friend.',stop:'Location sharing stopped.'})[name]||'';
+    }
+    if(crewVisible())paintCrew();
+  }catch(e){
+    if(st.guest&&crewVisible())paintCrew();
+    crewError(e.message||'Unable to update account. Retry.');
+  }finally{st.pending=false;if(button)button.disabled=false}
+}
+function startCrew(){
+  $('crewIcon').innerHTML=peopleIcon;
+  if(!onAccountSite)return;
+  try{receiveCopy(JSON.parse(sessionStorage.getItem(copyKey)||'null'));if(!pendingCopy)dropCopy()}catch{}
+  if(location.hash==='#transfer'&&window.opener)window.opener.postMessage('fallline-ready',GH_SITE);
+  const open=['#account','#transfer'].includes(location.hash)||location.search==='?account=1';
+  if(open){history.replaceState(null,'',location.pathname);openCrew()}else loadCrew();
+  window.addEventListener('pagehide',()=>{stopWatches();if(crewState.dirty)saveProfilePrefs().catch(()=>{})});
+  window.addEventListener('pageshow',e=>{if(e.persisted)loadCrew()});
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden){stopWatches();for(const f of crewState.data?.friends||[])f.point=null;invalidate()}
+    else loadCrew();
+  });
+  document.addEventListener('click',e=>{if(e.target.closest('#crewLogout')){stopWatches();clearCrew()}});
+  window.addEventListener('online',()=>{if(crewState.dirty)saveProfilePrefs().catch(()=>{});else loadCrew()});
+  setInterval(()=>{
+    if(document.hidden||!crewState.data?.profile)return;
+    let changed=false;
+    for(const [id,s] of sharing)if(s.until<=Date.now()){stopOne(id);changed=true}
+    for(const f of crewState.data.friends)if(f.point&&f.point.expires<=Date.now()){f.point=null;changed=true}
+    if(changed){updateCrewButton();invalidate();if(crewVisible()&&crewState.screen==='friends')paintCrew()}
+    if($('positionNote'))$('positionNote').textContent=positionNote;
+    if(++accountPoll>=15){
+      accountPoll=0;
+      if(!saveInProgress&&!crewState.pending&&(crewVisible()||crewState.data.friends.length||crewState.data.invite))loadCrew();
+    }
+  },1000);
+}
+
 function defaultFoot(){
   return `<div class="foot">${external(REPORT_URL,'Resort report','book')}${external(OFFICIAL_MAP,'Trail map','map')}${btn('about',icon('info',17),'','plain','Sources and safety')}</div>`;
 }
@@ -3386,16 +4035,28 @@ function refreshHeader(){
   if(S.tab==='day'&&track)mapCaption('activity',track.source==='sample'?'Sample ski day':track.source==='import'?'Imported GPX':live?recordingCaption():'Recorded session');
   if(S.tab==='map'&&S.selected)mapCaption(viewItem(S.selected).lift?liftIcon(viewItem(S.selected)):'mt',viewItem(S.selected).n);
   $('legend').classList.toggle('grades',flags.difficulty&&S.tab!=='plan');
-  $('legend').innerHTML=flags.difficulty?levels.slice(0,4).map((n,j)=>`<span>${symbol(j)}${n}</span>`).join('')+'<span><i class="closedline"></i>Closed</span>':
-    '<span><i class="openKey"></i>Open</span><span><i class="groomKey"></i>Groomed</span>'+(flags.closed?'<span><i class="shutKey"></i>Closed</span>':'');
+  const selected=S.selected&&viewItem(S.selected);
+  const terrain=flags.trails||flags.bowls||selected&&!selected.lift;
+  const showTerrain=terrain&&(flags.closed||selected&&!selected.lift&&!selected.open);
+  const showClosedLift=!overviewBowls()&&(flags.lifts&&flags.closedLifts||selected&&closedLift(selected));
+  const terrainKey='<i class="shutKey" aria-hidden="true"></i>';
+  const liftKey='<i class="closedLiftKey" aria-hidden="true"></i>';
+  const openKeys=flags.difficulty?levels.slice(0,4).map((n,j)=>`<span>${symbol(j)}${n}</span>`).join(''):
+    '<span><i class="openKey"></i>Open</span><span><i class="groomKey"></i>Groomed</span>';
+  $('legend').innerHTML=(terrain?openKeys:'')+
+    (showTerrain?'<span>'+terrainKey+'Closed terrain</span>':'')+
+    (showClosedLift?'<span>'+liftKey+'Closed lift</span>':'');
   if(S.tab==='plan')$('legend').innerHTML='<span><i class="skiline"></i>Ski</span><span><i class="liftline"></i>Ride</span><span>'+(S.allOpen?'All-open preview':'Planning only')+'</span>';
-  if(S.tab==='map'&&flags.closed&&report.items.some(i=>!i.lift&&i.status==='Unknown'))$('legend').innerHTML+='<span><i class="unknownKey"></i>Unknown</span>';
+  if(S.tab==='map'&&terrain&&flags.closed&&report.items.some(i=>!i.lift&&i.status==='Unknown'))$('legend').innerHTML+='<span><i class="unknownKey"></i>Unknown</span>';
   if(mapOnly[S.selected]||overviewBowls()&&flags.bowls&&extraBowls().length&&['all','unreported'].includes(S.status)&&S.grade==='all')
     $('legend').innerHTML+='<span><i class="unknownKey"></i>No report</span>';
   if(mapOnly[S.selected]||overviewBowls()&&flags.bowls&&S.status==='unreported')
     $('legend').innerHTML='<span><i class="unknownKey"></i>No report</span>';
-  $('legend').hidden=S.tab==='day'&&!!track||(!flags.trails&&!flags.bowls&&S.tab!=='plan');
-  $('layerbox').innerHTML='<strong>Map layers</strong>'+Object.entries({trails:'Trail lines',bowls:'Bowls & areas',difficulty:'Difficulty colors',lifts:'Lifts',waits:'Wait labels',...(assumedMap()?{}:{closed:'Closed terrain'}),peaks:'Place names'}).map(([key,name])=>`<label class="check">${name}<input type="checkbox" data-layer="${key}" ${flags[key]?'checked':''}></label>`).join('');
+  $('legend').hidden=S.tab==='day'&&!!track||!$('legend').innerHTML;
+  $('layerbox').innerHTML='<strong>Map layers</strong>'+Object.entries({
+    ...(assumedMap()?{}:{closedLifts:'<span>'+liftKey+'Closed lifts</span>',closed:'<span>'+terrainKey+'Closed terrain</span>'}),
+    lifts:'Lifts',waits:'Wait labels',trails:'Trail lines',bowls:'Bowls & areas',difficulty:'Difficulty colors',peaks:'Place names'
+  }).map(([key,name])=>`<label class="check">${name}<input type="checkbox" data-layer="${key}" ${flags[key]?'checked':''}></label>`).join('');
   $('timebar').hidden=!timing;
   if(timing)$('timebar').innerHTML=icon('timer',18)+`<span>${esc(byId[timing.id]?.n||'Lift line')}</span><b id="timerText"></b>`+btn('lineStop','Finish',timing.id,'btn primary small')+btn('cancelLine',icon('x',16),'','plain','Cancel timer');
   updateClocks();
@@ -3708,6 +4369,7 @@ function recordingCaption(){
   return live.paused?'Tracking paused':live.interrupted?'GPS interrupted':'Recording on this device';
 }
 function updateRecordingStatus(){
+  if(live){paintSpeeds(stats);paintAwake()}
   const state=!live?'Record':live.paused?'Paused':live.interrupted?'GPS gap':'Recording';
   $('record').innerHTML=icon(live?.paused?'pause':'record',live?18:17)+state;
   $('record').classList.toggle('running',!!live);
@@ -3737,6 +4399,7 @@ function trackProfile(){
 function refreshLiveData(){
   if(!live||S.tab!=='day'||!$('liveControls'))return;
   const n=live.points.length;
+  paintSpeeds(stats);
   $('accuracy').textContent=geoMsg;
   $('statDistance').textContent=n>1?km(stats.distance):'0 km';
   $('statDrop').textContent=stats.valid?met(stats.vertical):'—';
@@ -3752,10 +4415,10 @@ function refreshLiveData(){
 function dayPanel(){
   if(S.tab!=='day')return;
   let body;
-  const saved=[...S.saved].map(id=>byId[id]).filter(Boolean);
+  const saved=[...S.saved].map(viewItem).filter(Boolean);
   const imported=track?.source==='import',sample=track?.source==='sample';
   if(!track){
-    body=`<div class="dayhero"><div class="dayIcon">${icon('activity',35)}</div><h2>Track your ski day</h2><p>See your route, vertical descent and time on the mountain.</p>${btn('record',icon('record',18)+'Start tracking','','btn primary wide')}</div>
+    body=`<div class="dayhero"><div class="dayIcon">${icon('activity',35)}</div><h2>Track your ski day</h2><p>See your route, moving speed, vertical descent and time on the mountain.</p>${btn('record',icon('record',18)+'Start tracking','','btn primary wide')}</div>
     <div class="block"><h3>Explore a session</h3><p class="muted">Replay three sample laps from Roundhouse or open your own GPX recording.</p>
     ${btn('sample',icon('play',17)+'Play sample day','','btn wide')}${btn('import',icon('file',18)+'Import GPX','','btn wide topgap')}</div>`;
   }else{
@@ -3763,7 +4426,10 @@ function dayPanel(){
     const slopeButton='<button class="btn wide" id="slopeLink" data-action="slopeOpen" title="Inspect terrain angle at this GPS point">'+icon('slope',18)+'<span id="trackSlope"></span>'+icon('back',16,'forward')+'</button>';
     const offMap='<p class="note" id="offMap">This map covers Whistler Blackcomb. Your available stats are shown here.</p>';
     body=`${live?'':`<h2>${esc(track.name)}</h2><p class="muted">${sample?'Simulated route and times':imported?'GPX · Only on this device':'Location Services · Only on this device'}</p>`}
+      ${speedPanel()}
+      ${!live&&!sample&&has?crewBtn('days','Save day summary','','btn wide topgap'):''}
       ${metrics([[has?km(stats.distance):'0 km','Total distance','statDistance'],[stats.valid?met(stats.vertical):'—','Vertical down','statDrop'],[stats.valid?stats.runs:'—','Runs','statRuns'],[track.timed?elapsed(stats.seconds):'—','Track time','statTime']],'grid2')}
+      ${live&&canWake()?'<button type="button" data-action="awake" id="screenAwake" class="btn wide" aria-label="Keep screen awake while recording" aria-pressed="false"><i aria-hidden="true"></i><span id="awakeText">Keep screen awake</span></button>':''}
       ${live||has&&slopeCoverage?slopeButton:''}
       ${live?'<div id="liveChart"></div>':has?trackProfile():''}
       ${live||has&&!activityXY.length?offMap:''}
@@ -3771,13 +4437,13 @@ function dayPanel(){
       <input id="progress" type="range" min="0" max="${track.points.length-1}" value="${replayIndex}" aria-label="Track playback position">
       <div class="two"><button id="playback" data-action="replay" class="btn primary">${icon('play',17)}Replay</button>${btn('export',icon('file',17)+'Export GPX')}</div>
       <div class="line between topgap">${btn('clearTrack','Close session','','textlink')}${btn('statsInfo','How stats work','','textlink')}</div>`:''}
-      <p class="fine">Distance includes lift rides. Runs and vertical use descents of 30 m or more. Export before closing to keep your track.</p>`;
+      <p class="fine">Speed and distance include lift rides. Runs and vertical use descents of 30 m or more. Export before closing to keep your track.</p>`;
   }
   const logs=Object.entries(waits).flatMap(([id,list])=>list.map(q=>({...q,id}))).filter(i=>byId[i.id]).sort((x,y)=>y.t-x.t);
-  $('panel').innerHTML=`${live?liveControls():''}<div class="pad scroll"><div class="line between daytitle"><h1>My day</h1>${btn('statsInfo',icon('info'),'','square','Tracking information')}</div>${body}
+  $('panel').innerHTML=`${live?liveControls():''}<div class="pad scroll"><div class="line between daytitle"><h1>My day</h1>${crewBtn('days','Ski days','','textlink')}${btn('statsInfo',icon('info'),'','square','Tracking information')}</div>${body}
     ${logs.length?`<section class="block"><h3>Recorded lines</h3>${logs.slice(0,8).map(q=>btn('item','<span>'+esc(byId[q.id].n)+'<small>'+shortDate(q.t)+' · '+shortTime(q.t)+' PT</small></span><b>'+elapsed(q.s)+'</b>',q.id,'line log between')).join('')}${btn('clearTimes','Clear line history','','textlink')}</section>`:''}
-    ${saved.length?'<section class="block"><h3>Saved in this browser</h3>'+saved.map(itemRow).join('')+'</section>':''}
-    <p class="fine privacy">${icon('shield',17)}Only the public report is requested. Tracks stay in this window until exported. Closing the app clears them.</p>
+    ${saved.length?'<section class="block"><h3>My favorites</h3>'+saved.map(itemRow).join('')+'</section>':''}
+    <p class="fine privacy">${icon('shield',17)}Full tracks stay here until exported. Save a private summary in your account or share a temporary pin separately in Friends.</p>
   </div>${defaultFoot()}`;
   if(live){updateRecordingStatus();refreshLiveData();updateClocks();return}
   if($('trackSlope'))updateTrackSlope();
@@ -3798,6 +4464,7 @@ function updateClocks(){
   if($('timerText')&&timing)$('timerText').textContent=elapsed(Math.max(0,Date.now()-timing.t)/1000);
   if(live&&$('liveElapsed'))$('liveElapsed').textContent=elapsed(((live.paused?live.pause:Date.now())-live.start-live.pausedFor)/1000);
   if(live&&!live.paused&&!live.interrupted&&Date.now()-gpsLast>=GPS_GAP_MS)gpsGap();
+  if(live)paintSpeeds(stats);
   if(live&&$('accuracy')&&$('accuracy').textContent!==geoMsg)$('accuracy').textContent=geoMsg;
 }
 function changeTab(t){
@@ -3808,6 +4475,7 @@ function changeTab(t){
   if(t==='map')explorePanel();else if(t==='plan')planPanel();else dayPanel();
 }
 function openItem(id){
+  if(typeof id==='string'&&id.startsWith('friend:')){openCrew();return}
   if(slopes.active())slopes.close();
   const i=viewItem(id);
   if(!i){
@@ -3882,6 +4550,7 @@ function setExpanded(value){
   $('layerbox').hidden=true;
 }
 function action(a,v,b){
+  if(a.startsWith('crew-')){crewAction(a.slice(5),v,b).catch(e=>crewError(e.message));return}
   if(a.startsWith('slope')){slopes.action(a,v);return}
   const id=+v;
   switch(a){
@@ -3896,7 +4565,7 @@ function action(a,v,b){
     case 'back':changeTab(S.returnTab);break;
     case 'fav':
       if(S.saved.has(id))S.saved.delete(id);else S.saved.add(id);
-      keep('saved',[...S.saved]);b.outerHTML=favorite(viewItem(id));break;
+      if(crewState.data?.profile)preferencesChanged();else keep('saved',[...S.saved]);b.outerHTML=favorite(viewItem(id));break;
     case 'switchSource':
       $('modal').close();demoMode=!demoMode;chosenDemo=demoMode;report=demoMode?SNAPSHOT:latest;byId=Object.fromEntries(report.items.map(i=>[i.id,i]));reportChanged();changeTab(S.tab);break;
     case 'source':sourceInfo();break;
@@ -3958,7 +4627,7 @@ function action(a,v,b){
       <p>Fastest time compares the minutes shown. A plus sign means the total excludes an unknown wait, so a shorter estimate can take longer. Least waiting and vertical per hour favour options with known waits. Up to four distinct options are shown.</p>
       <p>Times combine estimated lift rides, waits, trail length and short transfers. Easy, steady and brisk estimates use 210, 300 and 360 metres per minute. Through gondola rides count only the first queue. In report mode, the planner allows two extra minutes before each lift closes. It checks for a mapped way back to a valley base under your settings. That check cannot guarantee a return. Additional exit rides are outside the trip total.</p>
       <p>Downhill gondola options appear separately marked when needed. Confirm boarding and last descent with staff. Some short links lack separate status reports. Station areas group nearby terminals. Check the ${external(OFFICIAL_MAP,'official map')}, signs and patrol instructions. This map omits some connections and cannot provide navigation.</p>`);break;
-    case 'statsInfo':modal('About tracking',`<p>Location is requested only after you start recording. This demo keeps your track in memory. Use Export GPX before closing the window. GPX files contain sensitive coordinates and timestamps.</p><p>Keep this browser tab visible and the device awake while recording. Background tracking with a locked phone requires the native iPhone app. Use a phone or watch GPX recording to review a day on the mountain.</p><p>Distance includes lifts. Each descent of 30 metres or more counts as a run after a 12-metre climb or the end of a segment. Terrain heights position the track on the map. Only measured elevations count toward your vertical. Pauses, leaving this tab, and interruptions of 30 seconds or more split browser recordings. Track time excludes gaps between segments. These are approximations. Sample playback uses synthetic times.</p>`);break;
+    case 'statsInfo':modal('About tracking',`<p>Recording and friend location sharing each require a separate action. Your full track stays in memory. Use Export GPX before closing the window. GPX files contain sensitive coordinates and timestamps.</p><p>Keep this browser tab visible and the device awake while recording. Background tracking with a locked phone requires the native iPhone app. Use a phone or watch GPX recording to review a day on the mountain.</p><h3>Speed estimates</h3><p>Speed uses horizontal GPS displacement over at least two seconds. Moving average divides moving distance by moving time. Stops, motion below 5.4 km/h, missing times and gaps of 30 seconds or more are excluded. Top speed uses intervals of at least four seconds. A dash means there is no reliable reading yet. Replay shows estimates up to the cursor.</p><p>Speed and distance include lifts. GPS accuracy varies. Each descent of 30 metres or more counts as a run after a 12-metre climb or the end of a segment. Terrain heights position the track on the map. Only measured elevations count toward your vertical. Pauses, leaving this tab, and interruptions of 30 seconds or more split browser recordings. Track time excludes gaps between segments. These are approximations. Sample playback uses synthetic times.</p>`);break;
     case 'record':
       if(live){changeTab('day');break}
       if(!permitReplace('recordAgain'))break;
@@ -3966,6 +4635,7 @@ function action(a,v,b){
     case 'recordAgain':
       modal('Start tracking?',`<p>Use this device’s location while Fallline stays open. Your track stays in memory until you clear or export it. Keep this tab visible and the screen awake. Locking your phone can interrupt browser recording.</p><p>For a mountain-free test, play the sample day without sharing your location.</p><div class="two">${btn('sample','Try sample')}${btn('begin','Use location','','btn primary')}</div>`);break;
     case 'begin':$('modal').close();startTracking();break;
+    case 'awake':if(live&&!live.paused){live.keepAwake=!live.keepAwake;syncAwake()}break;
     case 'pauseLive':togglePause();break;
     case 'finish':finishTracking();break;
     case 'sample':$('modal').close();pauseReplay();activityData(sampleTrack());changeTab('day');startReplay();break;
@@ -3987,10 +4657,11 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('change',e=>{
   const t=e.target;
-  if(t.dataset.layer){flags[t.dataset.layer]=t.checked;refreshHeader();invalidate();return}
+  if(t.dataset.layer){flags[t.dataset.layer]=t.checked;if(t.dataset.layer==='difficulty')preferencesChanged();refreshHeader();invalidate();return}
   if(['grade','sort','status'].includes(t.id)){S[t.id]=t.value;S.listY=0;filteredList();if(S.kind==='bowl')refreshHeader();return}
   if(['maxGrade','pace','from','to','goal','groom','downloads','departure','planStart','planWait'].includes(t.id)){
     S[t.id]=t.type==='checkbox'?t.checked:['maxGrade','pace','departure','planStart','planWait'].includes(t.id)?Number(t.value):t.value;
+    if(['maxGrade','goal','pace','groom','downloads','planWait','planStart'].includes(t.id))preferencesChanged();
     if(t.id==='from')S.manualFrom=true;
     if(S.from===S.to)S.to='lap';
     S.routeIndex=0;planPanel();
@@ -4026,6 +4697,7 @@ changeTab('map');resizeMap();
 if(location.hash==='#slopes')slopes.open();
 if(location.hash==='#plan'){enterMode(true);changeTab('plan')}
 startConditions();
+startCrew();
 document.addEventListener('visibilitychange',scheduleTripClock);
 window.addEventListener('pageshow',scheduleTripClock);
 scheduleTripClock();
