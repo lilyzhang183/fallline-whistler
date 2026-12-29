@@ -36,7 +36,7 @@ The app calculates sunlight times on the device for Whistler Village (50.11285°
 
 Select a run in **Trails**, tap **Snow** and choose **Lower** where available. Switch to **Weather** to see hourly readings for that section. In **Cams**, open the nearby camera and choose **Back to pin**. The tilted map keeps your zoom and location. **Slopes** uses an overhead map and carries the same terrain point. Selecting a new point replaces the old pin.
 
-Open **Snow report** for resort totals and the forecast freezing level. In **Weather**, the Whistler list shows resort stations. Pins marked with ~ show Blackcomb model estimates when recent data is available. A camera image loads when you select a camera.
+Open **Snow report** for resort totals and the forecast freezing level. In **Weather**, the Whistler list shows resort stations. Pins marked with ~ show Blackcomb model estimates when recent data is available. In **Cams**, tap a map thumbnail to watch video or choose a camera from the list for its still image.
 
 ## Snow forecast
 
@@ -66,12 +66,18 @@ The model uses these rules of thumb on your device.
 
 - Use the 25 m terrain grid and interpolate air temperature between stations bracketing the selected elevation. Where possible, withhold each intermediate station and compare its temperature with the estimate from its neighbors. A discrepancy over 2°C reduces confidence and over 4°C suppresses interpolation. This check only tests air temperature at a station. Air temperature and snow surface temperature can differ.
 - Combine the resort surface report with the last 12 hours of snowfall, using 24 hours when the shorter total is absent. [Pig Alley snowfall](https://www.whistler.com/blog/post/the-science-behind-a-whistler-snow-report/) is a reference for the resort. It can differ substantially from the amount on a specific slope. Use grooming only for a current, verified open run selected directly or with an unambiguous centerline within 12 m. The all-open planner setting has no effect on these checks.
-- Use the [NOAA solar equations](https://gml.noaa.gov/grad/solcalc/solareqns.PDF) with slope direction and the terrain horizon to identify potential sunlight. Treat temperatures within about 2°C of freezing as uncertain. Flag possible wind effects in cold conditions with recent snow and wind of at least 25 km/h at a station within 3 km and 240 vertical metres. See [how aspect affects sun and wind exposure](https://avysavvy.avalanche.ca/en-ca/slope-aspect).
+- Use the [NOAA solar equations](https://gml.noaa.gov/grad/solcalc/solareqns.PDF) with slope direction and the terrain horizon to identify potential sunlight. Treat temperatures within 2.5°C of freezing as uncertain. Allow a wider range when stations disagree. Flag possible wind effects in cold conditions with recent snow and wind of at least 25 km/h at a station within 3 km and 240 vertical metres. See [how aspect affects sun and wind exposure](https://avysavvy.avalanche.ca/en-ca/slope-aspect).
 - Confidence tops out at moderate. Untimed readings always lower it. Skip observations over an hour old and withhold estimates after a failed refresh, a check older than ten minutes, a snow report older than twelve hours, or inadequate station coverage. The forecast freezing line is independent of the calculation.
 
 ## Hourly weather and observations
 
-Tap a location in **Snow**, then choose **Hourly weather**. Drag the slider to check an hour in the past day. The snow estimate and closures stay on the latest report. Under **Weather**, open **Check the model** to compare recorded and modelled valley temperatures. Each series has its own timestamps. Hourly totals cover the preceding hour.
+Tap a point in **Weather**, or choose **Hourly weather** from your pin in **Snow**. Swipe through the next 24 hours and select an hour for precipitation, wind and gusts. Times are Pacific and totals cover the hour ending at the selected time. Only available hours are shown. The current snow estimate and closures stay on the latest report.
+
+Air temperature uses the selected elevation and up to four model locations on that mountain. Wind and precipitation come from a nearby model location with a similar elevation. Conflicting rain and snow signals are marked uncertain. These are estimates for a map point. Local conditions can differ.
+
+Open **Past 24 hours** and drag the slider to check earlier readings. **Check the model** compares recorded and modelled valley temperatures at matching times. Each series has its own timestamps.
+
+On a touch screen, pull down from the top of Guide, a conditions panel or the trail list to refresh. The map keeps its pan and zoom gestures.
 
 - **Observed** comes from [Whistler Nesters, 662 m](https://api.weather.gc.ca/collections/swob-realtime). These valley readings include air temperature, relative humidity, wet bulb, rain, precipitation and snow depth as available. The precipitation and rain gauges are independent. Contains information licenced under the [Data Server End-use Licence of Environment and Climate Change Canada](https://eccc-msc.github.io/open-data/en/licence/).
 - **Model** uses the experimental 1 km GEM HRDPS West model through [Open-Meteo](https://open-meteo.com/en/docs/gem-api), adapted under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Twenty fixed locations cover both mountains and the valley. Model values are hourly, with new model runs typically twice daily. They can miss local wind, precipitation phase and cloud. The public app uses the [free non-commercial API](https://open-meteo.com/en/terms). If the service returns readings without the model, the app can query Open-Meteo directly with the same fixed points. The provider sees the connecting IP address. No selected location, account, cookies or GPS track is sent.
@@ -86,13 +92,13 @@ Tap a location in **Snow**, then choose **Hourly weather**. Drag the slider to c
 
 ## Mountain cameras and snow
 
-Open [Cams](https://lilyzhang183.github.io/fallline-whistler/#cams), [Weather](https://lilyzhang183.github.io/fallline-whistler/#weather) or the [Snow report](https://lilyzhang183.github.io/fallline-whistler/#snow) directly. Seven [resort camera views](https://www.whistlerblackcomb.com/the-mountain/mountain-conditions/mountain-cams.aspx) share six approximate camera pins. Select Creekside to switch between the village and lift queue. Tap an image to enlarge it. Preview images can lag or be dark at night. The web app shows an image update time when the host provides one, which may differ from the capture time.
+Open [Cams](https://lilyzhang183.github.io/fallline-whistler/#cams), [Weather](https://lilyzhang183.github.io/fallline-whistler/#weather) or the [Snow report](https://lilyzhang183.github.io/fallline-whistler/#snow) directly. Six [resort camera locations](https://www.whistlerblackcomb.com/the-mountain/mountain-conditions/mountain-cams.aspx) have approximate map pins. Select a thumbnail to open that one video over the map. Choose **Still image** to return to the image and its update information. Select Creekside to switch between the village camera and the lift queue’s still image. Tap a still to enlarge it. Preview images can lag or be dark at night. The web app shows an image update time when the host provides one, which may differ from the capture time.
 
 **Tap terrain** or choose **Snow here** from Slopes to compare the selected elevation with the forecast freezing level. The blue-violet line traces that elevation across the terrain model. Check the nearest station and camera, along with the latest available grooming report for a mapped run. Conditions at a point can differ from the closest observation. This line doesn't predict snow quality, indicate an open route or establish safety.
 
 The [Whistler Blackcomb report](https://www.whistlerblackcomb.com/the-mountain/mountain-conditions/snow-and-weather-report) gives snowfall, base depth and surface for the resort. The Whistler Peak, Roundhouse, Pig Alley and Whistler Village stations report air temperature and wind. Consult the Rendezvous and Blackcomb Base cameras for Blackcomb views. There is no separate Blackcomb station in this feed. Missing readings are marked with a dash. Report, forecast and camera times can differ.
 
-The layer checks every five minutes while visible. Its read-only service at `/api/snow` contacts fixed public endpoints for the resort, Environment Canada and Open-Meteo. Selecting a camera loads its image directly from the provider. These requests do not include GPS points, tracks or account details. Camera images are not bundled with the app. Run `node --test tests/*test.cjs service/*test*.mjs` to check the web app and services.
+The layer checks every five minutes while visible. Its read-only service at `/api/snow` contacts fixed public endpoints for the resort, Environment Canada and Open-Meteo. Opening **Cams** loads six thumbnail images directly from the provider. Selecting a video opens the resort’s Brownrice player. The web player receives the site origin. Closing the player or hiding the tab stops playback. Fallline sends no GPS points, tracks or account details to the cameras. Camera images are not bundled with the app. Run `node --test tests/*test.cjs service/*test*.mjs` to check the web app and services.
 
 ## Finding yourself on the map
 
@@ -160,7 +166,7 @@ The map includes 16 bowls linked to the resort report and six more under **No re
 
 Choose a destination in **Plan**. Tap **Preview** to play the trip, scrub by distance or skip between runs, lifts and connections. The small map turns with the skier. Tap it to see nearby trails and lifts in detail. Tap **Skier view** to return at the same point. **Route map** shows the whole trip.
 
-The 3D preview projects the route and terrain together. A bend can slow playback and a ridge can hide the path ahead. Lift heights, including the PEAK 2 PEAK crossing, are approximations.
+The 3D preview follows mapped bends and shows nearby junctions and lift crossings. A bend can slow playback and a ridge can hide the path ahead. Lift heights, including the PEAK 2 PEAK crossing, are approximations.
 
 The preview uses mapped routes, terrain elevations and satellite tree cover. The ridgelines are approximate. Individual trees, lift towers and run widths are illustrations. A line through a bowl is just an example.
 
