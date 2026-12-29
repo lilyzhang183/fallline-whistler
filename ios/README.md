@@ -16,6 +16,8 @@ This Xcode project for iOS 17 and later uses the iPhone’s built-in GPS to reco
 
 ## Switch map views
 
+Drag the map with one finger. Spread two fingers to zoom in or pinch to zoom out. Lift one finger to keep panning. You can start on a weather, snow or camera pin. Tap a pin to open it. Use the same gestures on **Slopes**. On a Mac, pinch or scroll over the map to zoom and drag to pan.
+
 In portrait, **Map**, **Guide**, **Record**, **Plan** and **My day** sit in one floating bar. While viewing a map, tap the first button or the stacked layers icon. Choose **Trails**, **Snow**, **Weather**, **Cams** or **Slopes**. The first button shows the current view. In the wide layout, the five maps stay in the header.
 
 Tap the Whistler clock or the daylight row in **Guide** for sunrise, sunset, civil twilight and the time to the next sunrise or sunset. The sky and base map follow Whistler time, even if you’re planning for another hour or viewing a saved report. Status markers and the slope scale keep their colors.
@@ -24,7 +26,7 @@ The app calculates sunlight times on the device for Whistler Village (50.11285°
 
 **Guide** shows resort snow totals, freezing level, available weather, reported openings and links to the map layers. Check the report time and status. Counts use reported openings even when planning with **Assume all open**. Tap **Map** to return to your previous spot. A layer link keeps your selected run or pinned point. Selecting a lift, trail or bowl list resets the search and shows both mountains.
 
-Tap the account icon to manage the blue dot and your ski day. **Data & privacy** and **Profile & friends** open the hosted web account in your browser. Opening these links doesn't upload recordings. Browser settings apply to the web session.
+Tap the account icon to manage the blue dot and your ski day. **Data & privacy** and **Sign in or create account** open the Fallline web account in your browser. Use a username and a password with at least 15 characters. Save your one-time recovery code privately. Opening these links doesn't upload recordings. Browser settings apply to the web session.
 
 - Tap **Locate me** once. While the map is following you, tap **Snow**, **Weather** or **Cams** to check your area. Pan to browse elsewhere. Tap **Recenter** to follow again or **Stop** to clear the location. Recording and sharing have separate controls.
 - In **Trails**, search or tap the heart for saved items. Tap the sliders to filter by status, sort lifts or choose a difficulty. Tap them again to collapse the filters. The number on the button counts active choices. **Clear filters** resets them.

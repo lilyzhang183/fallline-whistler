@@ -1,0 +1,65 @@
+'use strict';
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const {boot,readApp}=require('./browser.cjs');
+const app=readApp(require('node:path').join(__dirname,'../index.html'));
+const account=h=>h.requests.find(r=>!r.done&&r.url==='/api/account');
+const html=h=>h.get('modal').innerHTML;
+async function visitor(info={}){
+  const h=boot(app,{hosted:true});
+  h.document.querySelector=sel=>sel==='#crewView'&&h.get('modal').open?h.get('crewView'):null;
+  account(h).reply(info,401);await h.settle();
+  await h.run("crewAction('tab','account')");
+  return h;
+}
+test('guest sign-in is independent, with only enabled providers and no automatic GPS or redirects',async()=>{
+  const h=await visitor();
+  assert.match(html(h),/Sign in to Fallline/);
+  assert.match(html(h),/autocomplete="current-password"/);
+  assert.match(html(h),/Create account/);
+  assert.doesNotMatch(html(h),/ChatGPT|Continue with|signin-with|profile to keep/i);
+  assert.equal(h.run('selfGPS.on'),false);
+  assert.equal(h.run('sharing.size'),0);
+  const other=await visitor({providers:['apple','unsupported'],canUpgrade:true});
+  assert.match(html(other),/Continue with Apple/);
+  assert.doesNotMatch(html(other),/Continue with Google|unsupported/);
+  assert.match(html(other),/Keep my existing profile/);
+});
+test('sign-up posts the credentials only to the same-origin account API and never writes them to ski data',async()=>{
+  const h=await visitor();
+  await h.run("crewAction('tab','signup')");
+  assert.match(html(h),/autocomplete="new-password"/);
+  h.get('ffUser').value='Alpine';
+  h.get('ffNew').value='a long synthetic example';
+  const run=h.run("performAccess('signup')");
+  const req=h.requests.at(-1);
+  assert.equal(req.url,'/api/auth/signup');
+  assert.equal(req.init.method,'POST');
+  assert.equal(req.init.credentials,'same-origin');
+  assert.equal(req.init.redirect,'error');
+  assert.equal(JSON.parse(req.init.body).username,'Alpine');
+  assert.equal(h.run('crewState.pending'),true);
+  assert.doesNotMatch(JSON.stringify(JSON.parse(req.init.body).prefs),/synthetic|password/);
+  req.reply({recovery:'synthetic-code'});await h.settle();
+  assert.match(html(h),/Save your recovery code/);
+  account(h).reply({profile:{name:'Alpine',key:'123',revision:0,prefs:h.expr('profilePrefs()')},login:{kind:'password',username:'alpine'},friends:[],days:[]});
+  await run;
+  assert.equal(h.run('crewState.data.profile.name'),'Alpine');
+  assert.doesNotMatch(JSON.stringify([...h.cache]),/synthetic/);
+  await h.run("crewAction('tab','profile')");
+  assert.match(html(h),/Change password/);
+  assert.doesNotMatch(html(h),/synthetic/);
+});
+test('failed login keeps form and gives a useful error without saving credentials',async()=>{
+  const h=await visitor();
+  h.get('ffUser').value='Alpine';h.get('ffPass').value='an invalid sample value';
+  const pending=h.run("performAccess('login')");
+  h.requests.at(-1).reply({error:'Check your username and password.'},401);
+  await pending;
+  assert.equal(h.get('ffProblem').textContent,'Check your username and password.');
+  assert.equal(h.run('crewState.pending'),false);
+  assert.equal(h.run('crewState.data'),null);
+  assert.doesNotMatch(html(h)+JSON.stringify([...h.cache]),/invalid sample/);
+  await h.run("crewAction('tab','reset')");
+  assert.match(html(h),/Recovery code/);
+});

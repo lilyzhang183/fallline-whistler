@@ -22,7 +22,7 @@ test('anonymous visitors see sign-in and do not get a synthetic profile',async()
   const a=boot(app,{hosted:true});
   a.requests.find(r=>r.url==='/api/account').reply({},401);
   await a.settle();a.run('paintCrew()');
-  assert.match(a.get('modal').innerHTML,/Sign in with ChatGPT/);
+  assert.match(a.get('modal').innerHTML,/Sign in to Fallline/);
   assert.equal(a.run('crewState.data'),null);
 });
 test('stored preferences restore and edits send run favorites separately from lifts',async()=>{

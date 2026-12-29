@@ -1,9 +1,9 @@
-// Sites establishes identity before this Worker runs. Account routes have no cross-origin access.
+// Only accountGateway calls this internal service, after authenticating the session.
 const accountHeaders={'content-type':'application/json; charset=utf-8','cache-control':'private, no-store','x-content-type-options':'nosniff','cross-origin-resource-policy':'same-origin'};
 const answerSocial=(body,status=200)=>new Response(JSON.stringify(body),{status,headers:accountHeaders});
 const within=(v,a,b)=>Number.isFinite(v)&&v>=a&&v<=b;
 const distinctIDs=v=>Array.isArray(v)&&v.length<=480&&v.every(n=>Number.isSafeInteger(n)&&Math.abs(n)<=9999999999);
-function skiPreferences(p){
+export function skiPreferences(p){
   if(!p||!distinctIDs(p.saved)||!distinctIDs(p.runs)||!p.runs.every(id=>id>0&&p.saved.includes(id))||
     ![0,1,2].includes(p.maxGrade)||!['fast','vertical','line'].includes(p.goal)||![.7,1,1.2].includes(p.pace)||
     !Number.isInteger(p.planWait)||!within(p.planWait,0,120)||!Number.isInteger(p.planStart)||!within(p.planStart,0,1439))return null;
@@ -19,10 +19,9 @@ function skiMetrics(d){
   return {t,m,seconds,avg,best,down,runs};
 }
 const peerAge=120000;
-export async function accountAPI(req,env){
+export async function accountAPI(req,env,uid){
   const fail=(msg,status=400)=>answerSocial({error:msg},status);
-  const uid=req.headers.get('oai-authenticated-user-id');
-  if(!uid||!req.headers.get('oai-authenticated-user-email'))return fail('Please sign in again.',401);
+  if(!uid)return fail('Please sign in again.',401);
   const post=req.method==='POST';
   if(!post&&req.method!=='GET')return fail('Method unavailable.',405);
   if(req.headers.get('X-Fallline')!=='1'||post&&(req.headers.get('origin')!==new URL(req.url).origin||
@@ -57,7 +56,8 @@ export async function accountAPI(req,env){
     const changes=async statement=>(await statement.run()).meta.changes;
     if(action==='deleteAccount'){
       await db.batch([sql('DELETE FROM permissions WHERE owner=? OR link IN (SELECT id FROM friendships WHERE host=? OR guest=?)',uid,uid,uid),
-        sql('DELETE FROM friendships WHERE host=? OR guest=?',uid,uid),sql('DELETE FROM ski_days WHERE owner=?',uid),sql('DELETE FROM skiers WHERE uid=?',uid)]);
+        sql('DELETE FROM friendships WHERE host=? OR guest=?',uid,uid),sql('DELETE FROM ski_days WHERE owner=?',uid),sql('DELETE FROM skiers WHERE uid=?',uid),
+        sql('DELETE FROM ff_session WHERE uid=?',uid),sql('DELETE FROM ff_login WHERE uid=?',uid)]);
       return answerSocial({profile:null});
     }
     if(action==='prefs'){

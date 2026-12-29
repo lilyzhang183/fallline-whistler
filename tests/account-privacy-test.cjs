@@ -42,7 +42,7 @@ test('GitHub, signed-out and unregistered users can review feedback without an a
     if(hosted){account(h).reply({profile:null},hosted);await h.settle()}
     const before=h.requests.length;
     await act(h,'tab','account');
-    assert.match(modal(h),hosted===401?/Sign in with ChatGPT/:hosted===200?/Create profile/:/Open Fallline accounts/);
+    assert.match(modal(h),hosted===401?/Sign in to Fallline/:hosted===200?/Create profile/:/Open Fallline accounts/);
     assert.match(modal(h),/data-v="privacy"/);
     await composer(h);
     h.get('feedbackText').value='  ';
@@ -152,7 +152,7 @@ test('account navigation keeps friend, private day and profile actions and requi
   assert.match(modal(h),/crew-removeDay/);
   await act(h,'tab','profile');
   assert.match(modal(h),/crew-rename/);
-  assert.match(modal(h),/crewLogout/);
+  assert.match(modal(h),/data-action="crew-logout"/);
   await act(h,'tab','privacy');
   assert.match(modal(h),/crew-confirmDelete/);
   assert.doesNotMatch(modal(h),/crew-deleteAccount/);

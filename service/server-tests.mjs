@@ -14,6 +14,7 @@ function database(t) {
   t.after(() => db.close());
   db.exec('PRAGMA foreign_keys = ON');
   db.exec(schema);
+  db.exec(readFileSync(new URL('./0001_auth.sql',import.meta.url),'utf8'));
   function statement(sql, values = []) {
     const stmt = db.prepare(sql);
     const execute = () => {
@@ -78,7 +79,9 @@ function fixture(t) {
     const req = new Request(origin + '/api/account', {
       headers, method: data ? 'POST' : 'GET', body: data && JSON.stringify(data)
     });
-    const res = await accountAPI(req, env);
+    // The domain service receives a separately verified principal from the gateway.
+    const principal = headers.has('oai-authenticated-user-email') ? headers.get('oai-authenticated-user-id') : null;
+    const res = await accountAPI(req, env, principal);
     const text = await res.text();
     assert(res.status < 500, data?.action + ' internal error ' + text);
     assert.match(res.headers.get('cache-control') || '', /no-store/i);

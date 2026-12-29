@@ -2111,6 +2111,10 @@ header .resort span{display:inline-flex;align-items:center}
  #map #expandMap.float{display:flex;bottom:26px}
 }
 
+/* Geographic pins share the terrain gesture surface, but controls, forms
+   and scrolling sheets retain their normal browser gestures. */
+#canvas,#sCanvas,#wxPins,#wxPins .wxPin{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:none}
+#mapcaption,#sNorth{pointer-events:none}
 </style>
 </head>
 <body>
@@ -3722,84 +3726,168 @@ function hit(x,y){
   const area=areaHits.find(a=>a.area.ring?insideArea([x,y],a.p):Math.hypot(x-a.center[0],y-a.center[1])<=10);
   return area&&(area.bright||overviewBowls()||!found||min>3)?area.id:found;
 }
-let drag=null;
-function unhover(){hoverID=null;$('hover').hidden=true;invalidate()}
-canvas.addEventListener('wheel',e=>{
-  e.preventDefault();unhover();zoom(Math.exp(-clamp(e.deltaY*(e.ctrlKey?.015:.0024),-.5,.5)),e.offsetX,e.offsetY);
-},{passive:false});
-const fingers=new Map();
-let pinch=null;
-function measurePinch(){
-  const [a,b]=Array.from(fingers.values()),r=canvas.getBoundingClientRect();
-  return {d:Math.max(1,Math.hypot(a.x-b.x,a.y-b.y)),x:(a.x+b.x)/2-r.left,y:(a.y+b.y)/2-r.top};
-}
-function liftFinger(e){
-  fingers.delete(e.pointerId);
-  if(!pinch)return false;
-  if(fingers.size>=2)pinch=measurePinch();
-  else if(fingers.size===0)pinch=null;
-  drag=null;unhover();return true;
-}
-canvas.onpointerdown=e=>{
-  if(e.pointerType==='touch'){
-    fingers.set(e.pointerId,{x:e.clientX,y:e.clientY});
-    canvas.setPointerCapture(e.pointerId);
-    if(fingers.size>1){pinch=measurePinch();drag=null;unhover();return}
+// All maps share the same gesture lifecycle. Keep browser scrolling/zoom
+// available everywhere except the actual chart and its geographic pins.
+function mapGestures(surface,{overlay,cam,constrain,changed,tap,hover,clearHover,wheelHover,cursor}){
+  const pointers=new Map();
+  let press=null,pinch=null,trackpad=null,dragged=false;
+  const point=e=>{
+    if(!Number.isFinite(e.clientX)||!Number.isFinite(e.clientY))
+      return {x:e.offsetX??cam.w/2,y:e.offsetY??cam.h/2};
+    const rect=surface.getBoundingClientRect();
+    return {x:e.clientX-rect.left,y:e.clientY-rect.top};
+  };
+  const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+  function pair(){
+    const [a,b]=pointers.values();
+    return {x:(a.x+b.x)/2,y:(a.y+b.y)/2,d:Math.max(8,distance(a,b))};
   }
-
-  if(e.button!==0)return;
-  canvas.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,vx:view.x,vy:view.y,moved:false};
-  canvas.style.cursor='grabbing';$('hover').hidden=true;
-};
-canvas.onpointermove=e=>{
-  if(fingers.has(e.pointerId)){
-    fingers.set(e.pointerId,{x:e.clientX,y:e.clientY});
-    if(pinch){
-      if(fingers.size>1){
-        leaveFollow();
-        const m=measurePinch();
-        const [u,v]=world(pinch.x,pinch.y);
-        view.z*=m.d/pinch.d;bound();
-        const [a,b]=world(m.x,m.y);
-        view.x+=u-a;view.y+=v-b;bound();invalidate();pinch=m;
+  function transform(from,to,scale=1){
+    if(!cam.z||!Number.isFinite(scale)||scale<=0)return;
+    leaveFollow();
+    // Anchor in terrain coordinates *before* clamping zoom. A pinch can also
+    // translate, and the fingers may already be at the zoom limit.
+    const x=cam.x+(from.x-cam.w/2)/cam.z,y=cam.y+(from.y-cam.h/2)/cam.z;
+    cam.z*=scale;constrain();
+    cam.x=x-(to.x-cam.w/2)/cam.z;cam.y=y-(to.y-cam.h/2)/cam.z;
+    constrain();changed();
+  }
+  function capture(id){
+    // During a drag, pins can move, disappear or be rebuilt by a refresh.
+    // Send subsequent moves to the stable canvas even if a pin was touched.
+    try{surface.setPointerCapture?.(id)}catch{/* Pointer already ended. */}
+  }
+  function down(e){
+    if(e.button!==0&&e.pointerType!=='touch')return;
+    const p=point(e),pin=e.target?.closest?.('.wxPin');
+    trackpad=null;
+    pointers.set(e.pointerId,p);
+    clearHover?.();
+    if(pointers.size===1){
+      press={...p,pin};dragged=false;
+      if(!pin)capture(e.pointerId);
+      else try{pin.setPointerCapture?.(e.pointerId)}catch{/* Keep native tap. */}
+    }else{
+      dragged=true;press=null;pinch=pair();
+      for(const id of pointers.keys())capture(id);
+    }
+  }
+  function move(e){
+    const previous=pointers.get(e.pointerId);
+    if(!previous){
+      if(!pointers.size&&e.pointerType!=='touch'&&e.currentTarget!==overlay){
+        const {x,y}=point(e);hover?.(x,y);
       }
       return;
     }
+    const current=point(e);
+    pointers.set(e.pointerId,current);
+    if(pinch){
+      const next=pair();
+      transform(pinch,next,next.d/pinch.d);pinch=next;
+      return;
+    }
+    if(!dragged){
+      if(distance(current,press)<=5)return;
+      if(press.pin)capture(e.pointerId);
+      dragged=true;surface.style.cursor='grabbing';
+      transform(press,current);
+    }else transform(previous,current);
   }
-
-  if(drag){
-    if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>4)drag.moved=true;
-    if(drag.moved){hoverID=null;leaveFollow();view.x=drag.vx-(e.clientX-drag.x)/view.z;view.y=drag.vy-(e.clientY-drag.y)/view.z;bound();invalidate()}
-    return;
+  function end(e,up){
+    if(!pointers.delete(e.pointerId))return;
+    const p=up&&point(e);
+    const tapped=up&&!dragged&&press&&!press.pin&&distance(press,p)<=5;
+    if(!up)dragged=true;
+    press=null;pinch=pointers.size>1?pair():null;
+    // A remaining finger becomes a pan from its current position. It must
+    // never count as a new tap when released, even after cancellation.
+    if(pointers.size){dragged=true;return}
+    surface.style.cursor=cursor;
+    if(tapped)tap(p.x,p.y);
   }
-  if(e.pointerType==='touch')return;
-  const id=hit(e.offsetX,e.offsetY);
-  canvas.style.cursor=id?'pointer':'crosshair';
-  if(id!==hoverID){hoverID=id;invalidate()}
-  showGround(e.offsetX,e.offsetY,id);
-};
+  function reset(){
+    pointers.clear();press=pinch=trackpad=null;dragged=true;surface.style.cursor=cursor;
+  }
+  function wheel(e){
+    e.preventDefault();
+    if(pointers.size||trackpad)return;
+    const p=point(e),unit=e.deltaMode===1?16:e.deltaMode===2?cam.h:1;
+    clearHover?.();
+    if(!e.ctrlKey&&(e.shiftKey||Math.abs(e.deltaX)>Math.abs(e.deltaY))){
+      const dx=e.deltaX||e.deltaY;
+      transform(p,{x:p.x-dx*unit,y:p.y});
+    }else{
+      const factor=Math.exp(-clamp(e.deltaY*unit*(e.ctrlKey?.015:.0025),-.55,.55));
+      transform(p,p,factor);
+    }
+    wheelHover?.(p.x,p.y);
+  }
+  for(const el of [surface,overlay].filter(Boolean)){
+    el.onpointerdown=down;el.onpointermove=move;
+    el.onpointerup=e=>end(e,true);
+    el.onpointercancel=e=>end(e,false);
+    el.onlostpointercapture=e=>{
+      // A handoff from a pressed pin to the canvas also emits lost capture.
+      if(el!==surface&&surface.hasPointerCapture?.(e.pointerId))return;
+      end(e,false);
+    };
+    el.addEventListener('wheel',wheel,{passive:false});
+    // Safari trackpads report a cumulative gesture scale instead of Ctrl +
+    // wheel. iOS may send both GestureEvents and touch PointerEvents.
+    el.addEventListener('gesturestart',e=>{
+      e.preventDefault();if(pointers.size)return;
+      clearHover?.();trackpad={...point(e),scale:e.scale||1};
+    },{passive:false});
+    el.addEventListener('gesturechange',e=>{
+      e.preventDefault();
+      if(pointers.size||!trackpad||!(e.scale>0))return;
+      const next={...point(e),scale:e.scale};
+      transform(trackpad,next,next.scale/trackpad.scale);trackpad=next;
+    },{passive:false});
+    el.addEventListener('gestureend',e=>{e.preventDefault();trackpad=null},{passive:false});
+  }
+  // If a weather refresh replaces a captured pin before pointerup, browsers
+  // dispatch the loss at document because the old pin is no longer attached.
+  if(overlay)document.addEventListener('lostpointercapture',e=>{
+    if(e.target===document&&!surface.hasPointerCapture?.(e.pointerId))end(e,false);
+  });
+  // Leave genuine taps and keyboard activation to the pin's own button.
+  overlay?.addEventListener('click',e=>{
+    if(dragged&&e.detail>0){e.preventDefault();e.stopPropagation()}
+  },true);
+  window.addEventListener('blur',reset);
+  window.addEventListener('pagehide',reset);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)reset()});
+  return {reset,busy:()=>pointers.size>0||!!trackpad};
+}
+function unhover(){hoverID=null;$('hover').hidden=true;invalidate()}
+const terrainInput=mapGestures(canvas,{
+  overlay:$('wxPins'),cam:view,constrain:bound,changed:invalidate,clearHover:unhover,cursor:'grab',
+  hover(x,y){
+    const id=hit(x,y);
+    canvas.style.cursor=id?'pointer':'crosshair';
+    if(id!==hoverID){hoverID=id;invalidate()}
+    showGround(x,y,id);
+  },
+  tap(x,y){
+    const id=hit(x,y),here=hereNow();
+    if(here?.xy&&hdist(pos(here.xy),[x,y])<=15&&$('layerbox').hidden){
+      locate('slopes');return;
+    }
+    if(snowMap.tap({offsetX:x,offsetY:y},id))return;
+    if(id&&id===mapSelected&&areaById[id]?.ring){
+      const p=ground.visible(...world(x,y));
+      if(p)slopes.open(p);
+    }else if(id)openItem(id);
+    else if($('layerbox').hidden){
+      const p=ground.visible(...world(x,y));
+      if(p)slopes.open(p);
+    }
+    $('layerbox').hidden=true;
+  }
+});
 canvas.onpointerleave=unhover;
-canvas.onpointercancel=e=>{liftFinger(e);drag=null;unhover()};
-canvas.onpointerup=e=>{
-  if(liftFinger(e))return;
-  if(!drag)return;
-  const tap=!drag.moved,id=tap&&hit(e.offsetX,e.offsetY);drag=null;canvas.style.cursor='grab';unhover();
-  const here=hereNow();
-  if(tap&&here?.xy&&hdist(pos(here.xy),[e.offsetX,e.offsetY])<=15&&$('layerbox').hidden){
-    locate('slopes');return;
-  }
-  if(tap&&snowMap.tap(e,id))return;
-  if(id&&id===mapSelected&&areaById[id]?.ring){
-    const p=ground.visible(...world(e.offsetX,e.offsetY));
-    if(p)slopes.open(p);
-  }
-  else if(id)openItem(id);
-  else if(tap&&$('layerbox').hidden){
-    const p=ground.visible(...world(e.offsetX,e.offsetY));
-    if(p)slopes.open(p);
-  }
-  $('layerbox').hidden=true;
-};
 canvas.onkeydown=e=>{
   if(e.key==='Enter'&&snowMap.active()){e.preventDefault();snowMap.tap({offsetX:view.w/2,offsetY:view.h/2});return}
   if(e.key==='+'||e.key==='=')zoom(1.35);
@@ -4028,9 +4116,9 @@ const slopes=(()=>{
   const fills=['#edf4fa','#cfe3f1','#aecde4','#8fb6d8','#5f86a6','#425f80','#e6d1b6','#cf9b7e','#b66469','#89455c','#562f4d'];
   const art=new Image();
   const cam={x:0,y:-650,z:0,w:0,h:0,dpr:1};
-  const twoFingers=new Map(),touchDefault=navigator.maxTouchPoints>0||matchMedia('(pointer: coarse)').matches;
+  const touchDefault=navigator.maxTouchPoints>0||matchMedia('(pointer: coarse)').matches;
   let region='Both',drawing=false,showTrails=true,locked=false,selected=null,mode='point',A=null,B=null,cut=null,strip=0,frame=0;
-  let mouse=null,gesture=null,intent='',reference=[],title='',hovering=false;
+  let intent='',reference=[],title='',hovering=false;
   const active=()=>!page.hidden;
   const fromScreen=(x,y)=>[cam.x+(x-cam.w/2)/cam.z,cam.y+(y-cam.h/2)/cam.z];
   const toScreen=([x,y])=>[cam.w/2+cam.z*(x-cam.x),cam.h/2+cam.z*(y-cam.y)];
@@ -4306,12 +4394,12 @@ const slopes=(()=>{
   function close(){
     if(!active())return;
     page.hidden=true;$('panel').inert=false;$('map').inert=false;if(selfGPS.on){locatorUI();if(selfGPS.following)centerGPS(true)}setTimeout(flushConditions,0);
-    twoFingers.clear();gesture=mouse=null;drawing=false;
+    slopeInput.reset();drawing=false;
     refreshHeader();invalidate();
     snowMap.layerFocus();
   }
   function open(fix=null){
-    snowMap.close();
+    terrainInput.reset();snowMap.close();
     if(active())return;
     if(typeof setExpanded==='function')setExpanded(false);
     pauseReplay();unhover();$('layerbox').hidden=true;
@@ -4397,64 +4485,21 @@ const slopes=(()=>{
       case 'slopeRefit':fitSelection();break;
     }
   }
-  function local(e){
-    const r=map.getBoundingClientRect();
-    return [e.clientX-r.left,e.clientY-r.top];
-  }
-  function transform(){
-    const [[x,y],[u,v]]=Array.from(twoFingers.values());
-    return {x:(x+u)/2,y:(y+v)/2,d:Math.max(1,Math.hypot(u-x,v-y))};
-  }
-  map.onpointerdown=e=>{
-    if(e.button!==0)return;
-    const [x,y]=local(e);
-    if(e.isTrusted)map.setPointerCapture(e.pointerId);
-    twoFingers.set(e.pointerId,[x,y]);
-    if(twoFingers.size>1){mouse=null;gesture=transform();return}
-    mouse={x,y,cx:cam.x,cy:cam.y,moved:false};
-  };
-  map.onpointermove=e=>{
-    const [x,y]=local(e);
-    if(twoFingers.has(e.pointerId))twoFingers.set(e.pointerId,[x,y]);
-    if(gesture){
-      if(twoFingers.size>=2){
-        const next=transform(),[a,b]=fromScreen(gesture.x,gesture.y);
-        cam.z*=next.d/gesture.d;constrain();
-        const [u,v]=fromScreen(next.x,next.y);cam.x+=a-u;cam.y+=b-v;
-        constrain();cameraChanged();gesture=next;
-      }
-      return;
-    }
-    if(mouse){
-      if(Math.hypot(x-mouse.x,y-mouse.y)>4)mouse.moved=true;
-      if(mouse.moved){
-        cam.x=mouse.cx-(x-mouse.x)/cam.z;cam.y=mouse.cy-(y-mouse.y)/cam.z;
-        map.style.cursor='grabbing';constrain();cameraChanged();
-      }
-      return;
-    }
-    if(e.pointerType==='touch'||locked||mode==='line')return;
-    const s=ground.sample(...fromScreen(x,y));
-    if(s){selected=s;hovering=true;readings()}else marker.hidden=true;
-  };
-  function lift(e){
-    twoFingers.delete(e.pointerId);
-    const tap=!gesture&&mouse&&!mouse.moved&&e.type==='pointerup';
-    if(!twoFingers.size)gesture=null;
-    mouse=null;map.style.cursor='crosshair';
-    if(tap){
-      const p=ground.sample(...fromScreen(...local(e)));
+  const slopeInput=mapGestures(map,{
+    cam,constrain,changed:cameraChanged,cursor:'crosshair',
+    hover(x,y){
+      if(locked||mode==='line')return;
+      const s=ground.sample(...fromScreen(x,y));
+      if(s){selected=s;hovering=true;readings()}else marker.hidden=true;
+    },
+    tap(x,y){
+      const p=ground.sample(...fromScreen(x,y));
       if(p)inspect(p);else toast('Outside the elevation grid. Pan back to the colored terrain.');
+    },
+    wheelHover(x,y){
+      if(!locked&&mode==='point'){selected=sampleAt(x,y);hovering=true;readings()}
     }
-  }
-  map.onpointerup=map.onpointercancel=lift;
-  map.onlostpointercapture=e=>{if(twoFingers.has(e.pointerId))lift(e)};
-  map.addEventListener('wheel',e=>{
-    e.preventDefault();
-    const [x,y]=local(e);
-    goZoom(Math.exp(-clamp(e.deltaY*(e.ctrlKey?.018:.0028),-.55,.55)),x,y);
-    if(!locked&&mode==='point'){selected=sampleAt(x,y);hovering=true;readings()}
-  },{passive:false});
+  });
   map.onkeydown=e=>{
     if(e.key==='+'||e.key==='=')action('slopeIn');
     else if(e.key==='-')action('slopeOut');
@@ -4997,7 +5042,7 @@ function flushConditions(){
   const active=document.activeElement;
   clearTimeout(paintTimer);
   if(document.hidden||$('modal').open||slopes.active())return;
-  if(drag||fingers.size||(active?.matches?.('#mywait, select:active')&&$('panel').contains(active))){
+  if(terrainInput.busy()||(active?.matches?.('#mywait, select:active')&&$('panel').contains(active))){
     paintTimer=setTimeout(flushConditions,600);
     return;
   }
@@ -5501,6 +5546,7 @@ function updateClocks(){
   if($('timerText')&&timing)$('timerText').textContent=elapsed(Math.max(0,Date.now()-timing.t)/1000);
 }
 function changeTab(t){
+  terrainInput.reset();
   if(snowMap.guideOpen())snowMap.showGuide(false);
   snowMap.close();snowMap.forget();
   if(t!=='map')leaveFollow();
@@ -6983,6 +7029,7 @@ async function gemWeather(now=Date.now()){
       summary?`<h2>Alpine forecast</h2><p>${esc(summary)}</p>`:'';
   }
   function showGuide(show){
+    terrainInput.reset();
     guiding=show;
     document.body.classList.toggle('guiding',show);
     $('guide').hidden=!show;
@@ -7110,6 +7157,7 @@ async function gemWeather(now=Date.now()){
   function switchLayer(next){
     if(!['trails','feel','weather','cameras','slopes','all'].includes(next))return;
     if((active?mode:currentLayer())===next)return;
+    terrainInput.reset();
     priorLayer=next==='slopes'&&active?mode:'';
     $('layerbox').hidden=true;unhover();
     let changedSlope=false;
@@ -7314,9 +7362,9 @@ function phoneSettings(){
     <div class="localSetting">Locate me ${selfGPS.on?btn('phonePrivacy','Turn off','stop','textlink'):'<span>Off</span>'}</div>
     ${btn('phonePrivacy','My day'+icon('nextCam',16),'day','localSetting')}
     <h3>In your browser</h3>
-    <p>Manage friends, sharing and feedback in your web account. Opening it sends no tracks.</p>
+    <p>Manage your Fallline account and friends in Safari. Your recordings stay here.</p>
     <a class="localSetting" rel="noreferrer" href="${base}#privacy">Data &amp; privacy <span aria-hidden="true">↗</span></a>
-    <a class="localSetting" rel="noreferrer" href="${base}#account">Profile &amp; friends <span aria-hidden="true">↗</span></a>
+    <a class="localSetting" rel="noreferrer" href="${base}#account">Sign in or create account <span aria-hidden="true">↗</span></a>
   </div>`);
 }
 function action(a,v,b){

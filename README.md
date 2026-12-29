@@ -6,6 +6,8 @@ An independent ski planner for Whistler and Blackcomb. Open the link in Safari o
 
 ## Switch map views
 
+Drag the map with one finger. Spread two fingers to zoom in or pinch to zoom out. Lift one finger to keep panning. You can start on a weather, snow or camera pin. Tap a pin to open it. Use the same gestures on **Slopes**. On a Mac, pinch or scroll over the map to zoom and drag to pan.
+
 In portrait, **Map**, **Guide**, **Record**, **Plan** and **My day** sit in one floating bar. While viewing a map, tap the first button or the stacked layers icon. Choose **Trails**, **Snow**, **Weather**, **Cams** or **Slopes**. The first button shows the current view. In the wide layout, the five maps stay in the header.
 
 Tap the Whistler clock or the daylight row in **Guide** for sunrise, sunset, civil twilight and the time to the next sunrise or sunset. The sky and base map follow Whistler time, even if you’re planning for another hour or viewing a saved report. Status markers and the slope scale keep their colors.
@@ -76,7 +78,9 @@ Open [Account → Data & privacy](https://fallline-whistler.cleverbarge9.chatgpt
 
 ## Account and friends
 
-Open [Fallline accounts](https://fallline-whistler.cleverbarge9.chatgpt.site/#account) or use the account icon on the GitHub map. The hosted app has the same terrain and live reports. Sign in with ChatGPT and choose a display name. Preferences and favorites sync on the account site. The GitHub copy keeps its data in that browser. **Bring my data to Fallline** lets you review a copy of favorites, settings and a completed day summary before saving it on the account site.
+Open [Fallline accounts](https://fallline-whistler.cleverbarge9.chatgpt.site/#account) or use the account icon on the GitHub map. The hosted app has the same terrain and live reports. Sign in with a Fallline username and password or [create an account](https://fallline-whistler.cleverbarge9.chatgpt.site/#signup). Choose a username of 3–24 characters and a password of 15–128 characters. Friends initially see your username. You can change the display name in **Profile**. Preferences and favorites sync on the account site. The GitHub copy keeps its data in that browser. **Bring my data to Fallline** lets you review a copy of favorites, settings and a completed day summary before saving it on the account site.
+
+Save your one-time recovery code privately when you create your account. Use **Forgot password?** with that code and your username to set a new password. A change or reset replaces the recovery code, ends location sharing and signs out other devices. There is no email reset. If your original profile is still signed in on this device, use **Keep my existing profile** to attach a username and password. New registrations do not inherit your previous profile.
 
 1. Open **Friends → Invite a friend**. Send the one-use code privately. It expires in 15 minutes.
 2. Your friend signs in, creates a profile and chooses **Enter a code**. Check the name and approve their request.
@@ -123,4 +127,6 @@ For a locked screen, install the [native iPhone project](https://github.com/lily
 
 GitHub Pages serves the map and planner from `index.html` on the `gh-pages` branch. A separate Fallline service reads the resort's public status page and returns just the report data. The browser requests the same URL for everyone, without including GPS tracks, saved plans or cookies. The service may reuse a response for up to a minute. See the app for terrain and map credits.
 
-The `main` branch also includes the conditions adapter and the offline tests. The hosted worker calls `conditions(request)` from `service/conditions.mjs` at `/api/conditions`. It accepts no user-configured upstream URL. The account worker calls `accountAPI(request,env)` in `service/social.mjs` only on the hosted origin. It relies on Sites authentication and its D1 binding. A standalone server must authenticate visitors and strip incoming client identity headers before using this handler. The schema is in `service/0000_skiers.sql`. Run the offline tests on Node.js 24 or newer with `node --test tests/*test.cjs service/server-tests.mjs`.
+The `main` branch also includes the conditions adapter and the offline tests. The hosted worker calls `conditions(request)` from `service/conditions.mjs` at `/api/conditions`. It accepts no user-configured upstream URL. For accounts, the hosted worker routes `/api/account` and `/api/auth/*` through `accountGateway` in `service/auth.mjs`. Its D1 migrations are `service/0000_skiers.sql` and `service/0001_auth.sql`. It uses scrypt with individual salts and a 14-day Secure, HttpOnly session cookie. The database stores digests of session and recovery codes. Public and private endpoints use separate access rules. A self-hosted deployment must strip all client-supplied identity headers and disable the legacy profile transfer unless the host validates the original identity.
+
+See [provider setup](https://github.com/lilyzhang183/fallline-whistler/blob/main/service/PROVIDERS.md) to enable Google or Apple. The site shows those buttons only after the provider is configured. Never commit secrets. Run the offline tests on Node.js 24 or newer with `node --test tests/*test.cjs service/*test*.mjs`.
