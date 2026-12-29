@@ -14,6 +14,12 @@ This Xcode project for iOS 17 and later uses the iPhone’s built-in GPS to reco
 
 **Before your trip** check that Fallline opens. [Free Personal Team signing expires after seven days](https://developer.apple.com/help/account/basics/about-your-developer-account/). Rebuild and install again with the same team and identifier. Export important days before deleting the app or changing its identity.
 
+## Find yourself without recording
+
+Open **Explore** or **Slopes** and tap **Locate me**. When iOS asks, allow location while using the app. Precise Location gives a better estimate. If permission was denied, check **Settings → Privacy & Security → Location Services → Fallline**. Try this outdoors while stopped. The map only covers Whistler Blackcomb.
+
+Your live map position stays on the phone. This action creates no recording, sends no location to the resort, and stops requesting position while Fallline is in the background. Returning to the app can resume the map locator. A separate recording that you started with **Record** can continue while locked.
+
 ## Try a short walk with the screen locked
 
 1. Outdoors, open **Record → Start recording**. Choose **While Using the App** with **Precise Location** on. If needed, check [Location Services](https://support.apple.com/en-us/102647) in **Settings → Privacy & Security**. The app does not request Always access.
@@ -65,3 +71,8 @@ The second offline test supplies generated Core Location points to the recording
 The [OpenSkiData](https://www.openskidata.org/) extract from December 27, 2026 is included in the map resource and can be saved via Map & sources. Its coordinates are metres in a rotated local plane. The file includes the inverse projection and the adapted database under the [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/). Data from OpenSkiData / [OpenSkiMap.org](https://openskimap.org/), © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) (ODbL), Skimap.org, Who’s On First, © Mapterhorn.
 
 The rendered relief and elevation grid use [Mapzen Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) accessed December 27, 2026. Canada terrain data contains information licensed under the [Open Government Licence – Canada](https://open.canada.ca/en/open-government-licence-canada). See [terrain attribution](https://github.com/tilezen/joerd/blob/master/docs/attribution.md). The resort status snapshot is separate from this open geographic dataset.
+
+The foreground map locator has a separate offline test. It uses a synthetic location feed and checks permission transitions, stale fixes, request identifiers, stopping in the background, and errors.
+
+    swiftc -parse-as-library Fallline/Trip.swift Fallline/Recorder.swift Fallline/RecorderView.swift Fallline/MapBridge.swift Verification/LocatorCheck.swift -o "$TMPDIR/FalllineLocatorCheck"
+    "$TMPDIR/FalllineLocatorCheck"

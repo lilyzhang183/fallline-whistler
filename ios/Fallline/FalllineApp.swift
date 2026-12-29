@@ -33,6 +33,7 @@ struct HomeView: View {
         }
         .preferredColorScheme(.light)
         .onChange(of: phase, initial: true) { _, newPhase in
+            bridge.scene(active: newPhase == .active)
             recorder.scene(active: newPhase == .active, background: newPhase == .background)
         }
         .sheet(isPresented: $bridge.showRecorder) {

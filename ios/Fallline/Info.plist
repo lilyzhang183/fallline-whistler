@@ -23,7 +23,7 @@
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>Record your ski route and descent after you tap Start, including while the screen is locked. Your route stays on this iPhone unless you share it.</string>
+	<string>Show your position privately on the map when you tap Locate me. Only Start recording saves a route and continues GPS with your screen locked.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

@@ -1,5 +1,6 @@
 import SwiftUI
 import WebKit
+import CoreLocation
 import UniformTypeIdentifiers
 #if os(iOS)
 import UIKit
@@ -32,6 +33,13 @@ final class MapBridge: NSObject, ObservableObject, WKScriptMessageHandler, WKNav
     private var ready = false
     private var pending: [(String,String)] = []
     private var fetching = false
+    private lazy var locator = MapLocator { [weak self] event, data in
+        // Unlike imported GPX files, a live fix is never queued across reloads.
+        guard let self, self.ready, let web = self.web else { return }
+        web.callAsyncJavaScript("window.falllineNative(eventName, value)",
+            arguments: ["eventName":event, "value":data], in: nil, in: .page) { _ in }
+    }
+    func scene(active: Bool) { locator.scene(active: active) }
 
     func makeMap() -> WKWebView {
         let configuration = WKWebViewConfiguration()
@@ -50,6 +58,7 @@ final class MapBridge: NSObject, ObservableObject, WKScriptMessageHandler, WKNav
     }
 
     func load() {
+        locator.end()
         ready = false
         mapError = false
         guard let url = pageURL else {
@@ -72,9 +81,13 @@ final class MapBridge: NSObject, ObservableObject, WKScriptMessageHandler, WKNav
     }
 
     func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) {
+        locator.end()
+        ready = false
         mapError = true
     }
     func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) {
+        locator.end()
+        ready = false
         mapError = true
     }
 
@@ -115,6 +128,12 @@ final class MapBridge: NSObject, ObservableObject, WKScriptMessageHandler, WKNav
               message.frameInfo.request.url?.standardizedFileURL == pageURL.standardizedFileURL,
               let body = message.body as? [String: Any], let action = body["action"] as? String else { return }
         switch action {
+        case "findMe":
+            guard ready, message.webView === web, let id = body["request"] as? Int else { return }
+            locator.begin(id)
+        case "endFindMe":
+            guard message.webView === web else { return }
+            locator.end(body["request"] as? Int)
         case "recorder":
             showRecorder = true
         case "refresh":
@@ -195,3 +214,162 @@ struct MountainMap: NSViewRepresentable {
     func updateNSView(_ view: WKWebView, context: Context) {}
 }
 #endif
+
+/// Private live position for the map. This has no reference to the recorder,
+/// its journal, the account service or the resort report request.
+@MainActor
+protocol MapLocationFeed: AnyObject {
+    var status: CLAuthorizationStatus { get }
+    func attach(_ locator: MapLocator)
+    func requestAccess()
+    func start()
+    func stop()
+}
+
+@MainActor
+private final class ForegroundGPS: NSObject, MapLocationFeed, @preconcurrency CLLocationManagerDelegate {
+    private let manager = CLLocationManager()
+    private weak var locator: MapLocator?
+    var status: CLAuthorizationStatus { manager.authorizationStatus }
+    func attach(_ locator: MapLocator) {
+        self.locator = locator
+        manager.desiredAccuracy = kCLLocationAccuracyBest
+        manager.distanceFilter = kCLDistanceFilterNone
+        #if os(iOS)
+        manager.allowsBackgroundLocationUpdates = false
+        #endif
+        manager.delegate = self
+    }
+    func requestAccess() { manager.requestWhenInUseAuthorization() }
+    func start() { manager.startUpdatingLocation() }
+    func stop() { manager.stopUpdatingLocation() }
+    func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
+        locator?.authorizationChanged()
+    }
+    func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
+        locator?.receive(locations)
+    }
+    func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) {
+        // Core Location can report a temporary unknown position while it
+        // acquires its first fix. Keep listening until the fix deadline.
+        let code = (error as? CLError)?.code
+        if code != .locationUnknown { locator?.failed(code == .denied ? 1 : 2) }
+    }
+}
+
+/// WebKit and the app scene both have to be active. The web request ID also
+/// prevents late responses for an earlier watch from moving the new marker.
+@MainActor
+final class MapLocator {
+    typealias Deliver = (String, [String: Double]) -> Void
+    private let deliver: Deliver
+    private let clock: () -> Date
+    private let create: () -> MapLocationFeed
+    private var feed: MapLocationFeed?
+    private var request: Int?
+    private var active = false
+    private var asking = false
+    private var receiving = false
+    private var since = 0.0
+    private var newest = 0.0
+    private var timeout: Task<Void,Never>?
+
+    init(source: MapLocationFeed? = nil, clock: @escaping () -> Date = Date.init,
+         deliver: @escaping Deliver) {
+        self.create = { source ?? ForegroundGPS() }
+        self.clock = clock
+        self.deliver = deliver
+    }
+
+    func scene(active: Bool) {
+        self.active = active
+        if active { reconcile() } else { suspend() }
+    }
+
+    func begin(_ id: Int) {
+        if request != id {
+            suspend()
+            request = id
+        }
+        reconcile()
+    }
+
+    func end(_ id: Int? = nil) {
+        guard id == nil || id == request else { return }
+        request = nil
+        suspend()
+        asking = false
+        feed = nil
+    }
+
+    private func suspend() {
+        timeout?.cancel()
+        timeout = nil
+        if receiving {
+            receiving = false
+            feed?.stop()
+        }
+        newest = 0
+    }
+
+    func authorizationChanged() {
+        if feed?.status != .notDetermined { asking = false }
+        reconcile()
+    }
+
+    private func reconcile() {
+        guard active, request != nil else { return }
+        if feed == nil {
+            let source = create()
+            feed = source
+            source.attach(self)
+        }
+        guard let feed else { return }
+        switch feed.status {
+        case .notDetermined:
+            if !asking {
+                asking = true
+                feed.requestAccess()
+            }
+        case .authorizedWhenInUse, .authorizedAlways:
+            guard !receiving else { return }
+            receiving = true
+            since = clock().timeIntervalSince1970
+            armTimeout()
+            feed.start()
+        default:
+            failed(1)
+        }
+    }
+
+    private func armTimeout() {
+        timeout?.cancel()
+        timeout = Task { [weak self] in
+            do { try await Task.sleep(nanoseconds: 15_000_000_000) } catch { return }
+            guard !Task.isCancelled else { return }
+            self?.failed(3)
+        }
+    }
+
+    func failed(_ code: Int) {
+        guard let request, active, receiving || code == 1 else { return }
+        if code == 1 { end() }
+        deliver("locatorError", ["code": Double(code), "request": Double(request)])
+    }
+
+    func receive(_ batch: [CLLocation]) {
+        guard let request, active, receiving else { return }
+        let now = clock().timeIntervalSince1970
+        guard let fix = batch.filter({ loc in
+            let stamp = loc.timestamp.timeIntervalSince1970
+            return stamp >= since && stamp > newest && stamp <= now + 1 && now - stamp < 15
+                && CLLocationCoordinate2DIsValid(loc.coordinate)
+                && loc.horizontalAccuracy.isFinite && loc.horizontalAccuracy > 0
+        }).max(by: { $0.timestamp < $1.timestamp }) else { return }
+        newest = fix.timestamp.timeIntervalSince1970
+        armTimeout()
+        deliver("locatorFix", ["lat":fix.coordinate.latitude, "lon":fix.coordinate.longitude,
+                               "accuracy":fix.horizontalAccuracy, "time":newest * 1000,
+                               "request":Double(request)])
+    }
+}
