@@ -16,7 +16,11 @@ This Xcode project for iOS 17 and later uses the iPhone’s built-in GPS to reco
 
 ## Switch map views
 
-The top row keeps **Trails**, **Snow**, **Weather**, **Cams** and **Slopes** in the same order. The dark blue button shows the active view. **Plan** and **My day** stay beside the map controls.
+In portrait on a phone, the five map buttons are under your thumb at the bottom of the screen. **Trails**, **Snow**, **Weather**, **Cams** and **Slopes** stay in the same order. The light blue highlight marks the active view. On wide screens the controls sit at the top.
+
+- Tap **Locate me** once. While the map is following you, tap **Snow**, **Weather** or **Cams** to check your area. Pan to browse elsewhere. Tap **Recenter** to follow again or **Stop** to clear the location. Recording and sharing have separate controls.
+- In **Trails**, search or tap the heart for saved items. Tap the sliders to filter by status, sort lifts or choose a difficulty. Tap them again to collapse the filters. The number on the button counts active choices. **Clear filters** resets them.
+- Tap the stacked layers to customize the map. On short screens this panel also holds the key and extra zoom controls. Use the expand button to give the map more space.
 
 Select a run in **Trails**, tap **Snow** and choose **Lower** where available. Switch to **Weather** to see hourly readings for that section. In **Cams**, open the nearby camera and choose **Back to pin**. The tilted map keeps your zoom and location. **Slopes** uses an overhead map and carries the same terrain point. Selecting a new point replaces the old pin.
 
@@ -24,7 +28,7 @@ Open **Snow report** for resort totals and the forecast freezing level. In **Wea
 
 ## Snow quality estimates
 
-Tap **Snow** in the top row. Compare Whistler Peak, Roundhouse, Pig Alley, Whistler Village, Rendezvous, Glacier Creek and Blackcomb Base. Tap the terrain for a local estimate, including off marked runs. From a run, open **Snow here** to switch between **Upper**, **Middle** and **Lower** where available. These sample 10%, 50% and 90% of the longest mapped section. It must span at least 180 m with at least 75 m of fall between the samples.
+Tap **Snow** in the map bar. Compare Whistler Peak, Roundhouse, Pig Alley, Whistler Village, Rendezvous, Glacier Creek and Blackcomb Base. Tap the terrain for a local estimate, including off marked runs. From a run, open **Snow here** to switch between **Upper**, **Middle** and **Lower** where available. These sample 10%, 50% and 90% of the longest mapped section. It must span at least 180 m with at least 75 m of fall between the samples.
 
 Expand **How we estimated this** to see which observations support the estimate and what is uncertain. Blackcomb combines Whistler station temperatures with local model estimates when available. Local wind, tree cover, crowds, clouds and overnight freezing can change how snow skis. The estimates have not been verified against on-slope texture observations. Check posted signs and closures separately.
 
@@ -40,7 +44,7 @@ Tap a location in **Snow**, then choose **Hourly weather**. Drag the slider to c
 
 ## Check snow and cameras
 
-Open **Weather** or **Cams** above the map. Select a temperature pin for the reading at that station or a camera pin for a mountain view. Check the report and image timestamps. Cameras may update less often than the report.
+Open **Weather** or **Cams** in the map bar. Select a temperature pin for the reading at that station or a camera pin for a mountain view. Check the report and image timestamps. Cameras may update less often than the report.
 
 The panel requests public conditions when you open it and checks again every five minutes while open. Snow updates and camera images need internet access. Neither requires location permission. If a camera is unavailable, check the [resort’s camera page](https://www.whistlerblackcomb.com/the-mountain/mountain-conditions/mountain-cams.aspx).
 

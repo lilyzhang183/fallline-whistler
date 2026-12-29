@@ -76,7 +76,9 @@ test('fresh closures update symbols while non-closed lifts and all-open previews
   const b=boot(app);
   const data=feed(app.snapshot,b.clock.now,{4064:{Status:'Open'},4065:{Status:'OnHold'},
     4081:{Status:'Scheduled'},4080:{Status:'Closed'},4076:{Status:'Delayed'}});
-  b.requests[0].reply(data);
+  // The embedded map receives a report from the native bridge instead of fetch.
+  if(b.run('typeof resortReport==="function"'))b.context.window.falllineNative('resort',JSON.stringify(data));
+  else b.requests[0].reply(data);
   await b.settle();
   b.run('draw()');
   assert(discs(b).includes(4080));
