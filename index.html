@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob: https://cache.snow.com https://live5.brownrice.com https://live9.brownrice.com https://streamer5.brownrice.com https://streamer8.brownrice.com; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self' https://fallline-whistler.cleverbarge9.chatgpt.site/api/conditions https://fallline-whistler.cleverbarge9.chatgpt.site/api/snow https://cache.snow.com https://live5.brownrice.com https://live9.brownrice.com https://streamer5.brownrice.com https://streamer8.brownrice.com https://api.open-meteo.com/v1/forecast https://api.open-meteo.com/data/cmc_gem_hrdps_west/static/meta.json https://api.open-meteo.com/data/ecmwf_ifs025/static/meta.json https://api.open-meteo.com/data/ncep_gfs013/static/meta.json; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob: https://cache.snow.com https://live5.brownrice.com https://live9.brownrice.com https://streamer5.brownrice.com https://streamer8.brownrice.com; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self' https://fallline-whistler.cleverbarge9.chatgpt.site/api/sync https://fallline-whistler.cleverbarge9.chatgpt.site/api/conditions https://fallline-whistler.cleverbarge9.chatgpt.site/api/snow https://cache.snow.com https://live5.brownrice.com https://live9.brownrice.com https://streamer5.brownrice.com https://streamer8.brownrice.com https://api.open-meteo.com/v1/forecast https://api.open-meteo.com/data/cmc_gem_hrdps_west/static/meta.json https://api.open-meteo.com/data/ecmwf_ifs025/static/meta.json https://api.open-meteo.com/data/ncep_gfs013/static/meta.json; object-src 'none'; base-uri 'none'; form-action 'none'">
 <link rel="icon" type="image/png" href="data:image/png;base64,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">
 <title>Fallline · Whistler Blackcomb ski planner</title>
 <meta name="description" content="Plan ski routes across Whistler and Blackcomb. Explore the slope map, choose lifts and runs, and check lift and trail reports with five-minute updates.">
@@ -2553,7 +2553,7 @@ body:not(.guiding)>header .brand{display:none}
  body>header nav #mapHome.active #layerLabel:after{display:none}
 }
 @media(prefers-reduced-motion:no-preference){
- @keyframes surface-enter{from{opacity:.55;translate:0 7px}to{opacity:1;translate:0 0}}
+ @keyframes surface-enter{from{opacity:.97;translate:0 7px}to{opacity:1;translate:0 0}}
  @keyframes chooser-enter{from{opacity:0;scale:.95;translate:0 6px}to{opacity:1;scale:1;translate:0 0}}
  @keyframes symbol-enter{0%{scale:.9}55%{scale:1.07}100%{scale:1}}
  nav button.active svg{animation:symbol-enter .32s var(--ease)}
@@ -3208,6 +3208,35 @@ svg.f7Scene{display:block;width:100%;height:auto;aspect-ratio:340/125;overflow:h
  #modal .skiEntry summary .skiDrop small{display:inline;margin-left:3px;font-size:.7rem}
  #modal .skiEntry summary svg{grid-row:1/3;grid-column:3}
 }
+/* Begin library.css */
+.syncRow{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:66px;border-bottom:1px solid #cfE3F1;color:#243a5e}
+.syncAbout{flex:1;text-align:left;padding:11px 0;min-height:54px;display:flex;flex-direction:column;align-items:flex-start;gap:3px;background:none;border:none;font:inherit;font-weight:650;color:inherit}
+.syncAbout small,.syncFacts small,.syncFacts span,.mapIdentity small{font-size:14px;line-height:1.35;font-weight:450;color:#415e79}
+.syncToggle{flex-shrink:0;position:relative;display:flex;align-items:center;justify-content:center;background:none;border:0;width:56px;height:50px;padding:0;border-radius:8px;touch-action:manipulation}
+.syncToggle span{display:block;width:50px;height:30px;padding:3px;background:#66798b;border-radius:16px;transition:background .18s ease;box-shadow:inset 0 0 0 1px #243a5e14}
+.syncToggle span::before{content:"";display:block;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #1935544d;transition:transform .18s ease}
+.syncToggle[aria-checked=true] span{background:#285986}
+.syncToggle[aria-checked=true] span::before{transform:translateX(20px)}
+.syncToggle:focus-visible,.syncAbout:focus-visible{outline:3px solid #366a98;outline-offset:2px}
+.syncConnect p,#syncSheet p{font-size:16px;color:#435d73;line-height:1.45;margin:13px 0}
+.syncConnect .fine{font-size:14px}.syncConnect .btn{margin-top:12px}
+.syncFacts{padding:14px 0;display:flex;flex-direction:column;gap:4px;border-top:1px solid #cfe3f1}
+#syncSheet h3,.mapIdentity h3,.syncConnect h3{margin:16px 0 4px;overflow-wrap:anywhere}
+.mapIdentity .accountLink{min-height:54px;text-decoration:none}
+.syncConnect .syncRow{border:0}
+.syncEarlier{min-height:44px;font-weight:550;color:#265475}
+#modal:has(#syncSheet,#phoneAccount,#crewView,.skiJournal){background-color:#fcfdff;color:#243a5e}
+#modal:has(#syncSheet,#phoneAccount,#crewView,.skiJournal) .line>.square{min-width:44px;min-height:44px}
+#modal:has(#syncSheet) .textlink{min-height:48px}
+#phoneAccount .syncAbout span{font-weight:620;color:#243a5e}
+@media(max-width:735px){
+ #modal:has(#syncSheet){margin:auto 0 0;width:100%;max-width:100%;max-height:94dvh;border-radius:15px 15px 0 0;padding:18px 21px calc(20px + env(safe-area-inset-bottom,0px))}
+}
+.skiEntry .journalDelete{align-items:center;gap:8px;flex-wrap:wrap}
+.skiEntry .journalDelete .syncReplay{color:#285986;margin-right:auto}
+.skiEntry .journalDelete .textlink{min-height:44px}
+@media(prefers-reduced-motion:reduce){.syncToggle span,.syncToggle span::before{transition:none}}
+/* End library.css */
 </style>
 </head>
 <body>
@@ -5153,7 +5182,7 @@ canvas.onkeydown=e=>{
   }
 };
 
-// Local-only location points are [latitude, longitude, altitude metres or null, epoch ms or null, new segment].
+// Locations are [latitude, longitude, altitude metres or null, epoch ms or null, new segment].
 function horizontal(a,b){
   const d=Math.PI/180, u=(b[0]-a[0])*.5*d, v=(b[1]-a[1])*.5*d;
   return 12742000*Math.asin(Math.min(1,Math.hypot(Math.sin(u),Math.sqrt(Math.cos(a[0]*d)*Math.cos(b[0]*d))*Math.sin(v))));
@@ -5351,8 +5380,8 @@ function speedPanel(){
   return `<section class="speedPanel" aria-label="Estimated GPS speed in kilometres per hour">
     <div class="speedTitle"><span>${icon('activity',17)}GPS speed</span>km/h</div>
     <dl><div><dt>${live?'Current':'At cursor'}</dt><dd id="speedNow">—</dd></div>
-    <div><dt>Moving avg</dt><dd id="speedAvg">—</dd></div>
-    <div><dt>Top · 4s+</dt><dd id="speedTop">—</dd></div></dl>
+    <div><dt>${track?.syncId?.startsWith('ios-')?'Average':'Moving avg'}</dt><dd id="speedAvg">—</dd></div>
+    <div><dt>${track?.syncId?.startsWith('ios-')?'Top speed':'Top · 4s+'}</dt><dd id="speedTop">—</dd></div></dl>
   </section>`;
 }
 function paintSpeeds(v){
@@ -5495,7 +5524,7 @@ document.addEventListener('visibilitychange',()=>{
 function startTracking(){
   if(live)return;
   pauseReplay();previousTrack=track;gpsLast=Date.now();geoMsg='Waiting for a location fix…';
-  live={source:'local',name:'My ski day',timed:true,start:Date.now(),points:[],motionStarts:{},paused:false,pausedFor:0,lastFix:-Infinity};
+  live={source:'local',recordOwner:skiLibrary.key,name:'My ski day',timed:true,start:Date.now(),points:[],motionStarts:{},paused:false,pausedFor:0,lastFix:-Infinity};
   activityData(live);
   changeTab('day');startLocation();updateRecordingStatus();
 }
@@ -5514,13 +5543,14 @@ function finishTracking(){
     activityData(previousTrack);
     toast(previousTrack?'No new route. Your previous session is still available.':'Tracking stopped. No route recorded.');
   }else{activityData(t);
-    // TRACK_FINISHED
-    toast('Session complete. Export a GPX to keep your track.')}
+    if(t.recordOwner&&t.recordOwner===skiLibrary.key){
+      skiLibrary.saveTrack(t,stats).catch(()=>toast('Export a GPX to keep your track.'));
+    }else toast('Session complete. Export a GPX to keep your track.')}
   previousTrack=null;
   changeTab('day');
 }
 function importTrack(text){
-  if(live||track?.source==='local'){toast('Close the current session before importing.');return}
+  if(live||track?.source==='local'&&!track.syncId){toast('Close the current session before importing.');return}
   try{const t=readGPX(text);pauseReplay();activityData(t);changeTab('day');toast('GPX loaded locally.')}
   catch(e){toast(e.message)}
 }
@@ -6220,10 +6250,12 @@ function savePlanButton(){
   return btn(done?'savedPlans':'savePlan',icon(done?'check':'bookmark',16)+(done?'Saved':'Save plan'),'','textlink savePlan');
 }
 function writePlans(list){
-  if(!keep(planStorageKey,list)){
+  const old=aheadPlans;
+  aheadPlans=list;
+  if(!skiLibrary.settingsChanged('plans')){
+    aheadPlans=old;
     toast('Couldn’t save changes. Check local storage on this device.');return false;
   }
-  aheadPlans=list;
   const shelf=document.querySelector('#planner .planShelf'),save=document.querySelector('#planner .savePlan');
   if(shelf)shelf.outerHTML=planShelf();
   if(save)save.outerHTML=savePlanButton();
@@ -6233,7 +6265,7 @@ function saveAhead(){
   const r=plans[S.routeIndex],settings=planSettings(S);
   if(!S.allOpen||!r||!settings||savedIndex(r)!==-1)return;
   if(writePlans([{settings,code:routeCode(r),name:r.name,time:r.time},...aheadPlans])){
-    toast('Saved on this device. Open Saved to revisit your plan.');
+    toast(skiLibrary.enabled?'Plan saved.':'Saved on this device. Open Saved to revisit your plan.');
   }
 }
 function showSavedPlans(){
@@ -6246,7 +6278,7 @@ function showSavedPlans(){
   const transfer=`<div class="planTransfer">${list?btn('exportPlans',icon('file',16)+'Export plans','','textlink'):''}
     ${btn('importPlans',icon('file',16)+'Import plans','','textlink')}</div>`;
   modal('Saved plans',list?`<p class="shelfCopy">Open an all-open preview or replan with the latest report on this device. Routes may change.</p>${transfer}${list}`:
-    `<p>Choose <b>Assume all open</b> and tap <b>Save plan</b> on a route. Your plans stay on this device.</p>
+    `<p>Choose <b>Assume all open</b> and tap <b>Save plan</b> on a route. ${skiLibrary.enabled?'Your plans sync with your account.':'Your plans stay on this device.'}</p>
     ${btn('startPreview','Plan with all open','','btn primary wide')}${transfer}`);
 }
 function useSavedPlan(index,ahead){
@@ -6303,7 +6335,7 @@ function importPlans(text){
   try{pendingPlans=parsePlans(text,aheadPlans)}catch(error){toast(error.message);return}
   const n=pendingPlans.length;
   if(!n){toast('These plans are already saved on this device.');return}
-  modal('Import saved plans?',`<p>Add ${n} ${n===1?'preview':'previews'} to Saved on this device? Existing plans stay as they are.</p>
+  modal('Import saved plans?',`<p>Add ${n} ${n===1?'preview':'previews'} to Saved${skiLibrary.enabled?' in your account':' on this device'}? Existing plans stay as they are.</p>
     <ul class="importSummary">${pendingPlans.slice(0,6).map(v=>'<li>'+esc(tripTitle(v.settings))+'</li>').join('')}</ul>
     <p class="fine">${n>6?'+ '+(n-6)+' more. ':''}Only routes that can be rebuilt on this map will be added.</p>
     <div class="two">${btn('cancelPlans','Cancel')}${btn('confirmPlans','Import','','btn primary')}</div>`);
@@ -6677,7 +6709,7 @@ function startConditions(){
   resumeConditions();
 }
 
-// The public GitHub mirror never receives identity, session credentials, or friends' positions.
+// Passwords, browser session cookies and friends’ positions stay on the account origin.
 const ACCOUNT_SITE='https://fallline-whistler.cleverbarge9.chatgpt.site';
 const onAccountSite=location.origin===ACCOUNT_SITE;
 const crewState={data:null,screen:'friends',guest:false,active:false,dirty:false,pending:false,loaded:false,error:'',message:'',epoch:0};
@@ -6709,7 +6741,8 @@ function applyPreferences(p){
 }
 function clearCrew(){
   stopWatches(false);crewState.deleteConfirm=null;
-  if(crewState.data?.profile){
+  if(skiLibrary.active)skiLibrary.detach();
+  else if(crewState.data?.profile){
     S.saved=new Set(localArray('saved').filter(Number.isSafeInteger));
     Object.assign(S,{maxGrade:1,goal:'fast',pace:1,groom:false,downloads:true,planWait:5,planStart:540});
     flags.difficulty=false;
@@ -6752,7 +6785,9 @@ function receiveCrew(data,apply=false){
   if(data.login)ffAccess.login=data.login;
   if(state.data?.profile&&data.profile?.key!==state.data.profile.key)clearCrew();
   state.data=data;state.active=true;
-  if(data.profile&&(apply||!state.loaded)){
+  if(skiLibrary.connectedProfile(data.profile)){
+    state.loaded=true;state.dirty=false;
+  }else if(data.profile&&(apply||!state.loaded)){
     state.loaded=true;state.dirty=false;applyPreferences(data.profile.prefs);
   }
   for(const [id,s] of sharing){
@@ -6778,8 +6813,8 @@ async function loadCrew(show=false){
   }
   if(crewVisible()&&(show||crewState.guest||['friends','account','privacy'].includes(crewState.screen)&&!document.querySelector('#crewView input:focus')))paintCrew();
 }
-function preferencesChanged(){
-  if(!crewState.data?.profile)return;
+function preferencesChanged(key){
+  if(skiLibrary.active||!crewState.data?.profile){skiLibrary.settingsChanged(key);return}
   crewState.dirty=true;clearTimeout(profileSaveTimer);
   profileSaveTimer=setTimeout(()=>saveProfilePrefs().catch(e=>{crewState.error=e.message;toast('Account preferences not saved. Open Friends to retry.')}),450);
 }
@@ -6906,15 +6941,19 @@ function friendsView(data){
     ${list.map(friendCard).join('')||'<p>Give a friend a one-time code, then approve their request here. Your friend can open Fallline on their own phone.</p>'}`;
 }
 function dayView(data){
+  if(skiLibrary.active&&!skiLibrary.panel)return journalHTML();
+  if(skiLibrary.panel&&!skiLibrary.enabled)return '<p>Sync is off. Previous ski days are still saved in your account.</p>'+skiLibrary.statusRow();
   const t=currentDay();
   const card=d=>`<div class="summaryStats"><b>${km(d.m)}<small>Distance</small></b><b>${d.down==null?'—':met(d.down)}<small>Vertical</small></b><b>${d.runs??'—'}<small>Runs</small></b></div>
     <small>${d.seconds?elapsed(d.seconds)+' · ':''}Avg ${speedText(d.avg)} · Top ${speedText(d.best)} km/h</small>`;
-  return `<p>Private to your account. Save distance, time, runs, vertical and speed. Your GPS route stays on this device.</p>
+  return `<p>Private to your account. ${skiLibrary.panel?'Open Saved days on the map to replay synced routes.':'Save distance, time, runs, vertical and speed. Your GPS route stays on this device.'}</p>
     ${t?`<div class="inviteBand"><b>Current session</b>${card(t.metrics)}${data.days.some(d=>d.id===t.id)?'<p>Saved to this account</p>':crewBtn('day','Save private summary','','btn primary wide topgap')}</div>`:''}
-    <h3>Saved ski days</h3>${data.days.map(d=>`<section class="person"><div class="line between"><b>${shortDate(d.t)} · ${shortTime(d.t)} PT</b>${crewBtn('removeDay','Delete',d.id,'textlink')}</div>${card(d)}</section>`).join('')||'<p>Finish a recording or import a GPX in My day, then choose Save day summary.</p>'}
-    ${crewBtn('myDay','Go to My day')}`;
+    <h3>Saved ski days</h3>${data.days.map(d=>`<section class="person"><div class="line between"><b>${shortDate(d.t)} · ${shortTime(d.t)} PT</b>${crewBtn('removeDay','Delete',d.id,'textlink')}</div>${card(d)}</section>`).join('')||'<p>Open My day to record a ski day or save an imported GPX.</p>'}
+    ${skiLibrary.panel?'':crewBtn('myDay','Go to My day')}`;
 }
 function profileView(profile){
+  if(skiLibrary.active)return `<div class="line between"><h3>${esc(profile.name)}</h3>${crewBtn('rename','Edit name','','textlink')}</div>
+    ${skiLibrary.statusRow()}${loginTools()}${deleteLink()}`;
   return `<div class="line between"><h3>${esc(profile.name)}</h3>${crewBtn('rename','Edit name','','textlink')}</div>
     <section class="inviteBand"><b>${crewState.dirty?'Changes waiting to sync':'Preferences saved'}</b>
     <p>${S.saved.size} favorites · ${levels[S.maxGrade]} maximum · ${S.pace===.7?'Easy':S.pace===1?'Steady':'Brisk'} pace</p>
@@ -6934,9 +6973,9 @@ const privacyLink=()=>accountLink('privacy','Data & privacy','Sharing, feedback 
 function accountHome(d){
   const requests=d.friends.filter(f=>!f.approved&&f.received).length;
   const active=d.friends.some(f=>f.approved&&f.until>Date.now())||sharing.size;
-  return accountLink('profile','Profile',d.profile.name)+privacyLink()+
+  return accountLink('profile','Profile',d.profile.name)+skiLibrary.statusRow()+privacyLink()+
     accountLink('friends','Friends',active?'Location sharing on':requests?requests+' pending':'Invitations and shared runs')+
-    accountLink('days','Ski days','Private summaries');
+    accountLink('days','Ski days',skiLibrary.active?'Private history':'Private summaries');
 }
 function privacyView(d){
   const member=!!d?.profile;
@@ -6956,21 +6995,23 @@ function privacyView(d){
       <p>You can share for up to an hour. Hiding the sharing tab stops updates. The last pin disappears within two minutes if the connection drops.</p>
       <div class="accountSetting"><b>Favorite runs</b>${favorites.length?'':'<span>Off</span>'}</div>
       ${favorites.map(f=>permission(f,false)).join('')}
-      <p>Friends you choose can see your saved runs and future changes. Saved lifts and ski day summaries stay private.</p>
+      <p>Friends you choose can see your saved runs and future changes. Saved lifts, ski days and GPS routes stay private.</p>
       ${accountLink('friends','Manage friends and sharing')}`;
   }
   return `${accountBack()}
+    ${skiLibrary.statusRow()}
+    ${skiLibrary.github&&skiLibrary.active?`<a class="accountLink" href="${ACCOUNT_SITE}/#privacy" target="_blank" rel="noopener">Sharing &amp; account privacy${icon('nextCam',17)}</a>`:''}
     ${accountLink('feedback','Feedback & training','Training is off by default. Review each export.')}
     ${sharingRows}
     <h3>On this device</h3>
     <div class="accountSetting"><b>Locate me</b>${selfGPS.on?crewBtn('locateOff','Turn off','','accountText'):'<span>Off</span>'}</div>
-    <p>The blue dot, sharing and recording work separately. Export a track before closing this tab.</p>
-    ${crewBtn('myDay','<span>My day<small>Recording and GPX files</small></span>'+icon('nextCam',17),'','accountLink')}
+    <p>The blue dot, sharing and recording work separately. ${skiLibrary.active?'You can export a GPX for an extra copy.':'Export a track before closing this tab.'}</p>
+    ${skiLibrary.panel?'':crewBtn('myDay','<span>My day<small>Recording and GPX files</small></span>'+icon('nextCam',17),'','accountLink')}
     ${member?`<h3>Saved to your account</h3>
-      ${accountLink('days','Ski day summaries','Review or delete private statistics')}
+      ${accountLink('days','Ski days','Review or remove private history and GPS routes')}
       ${accountLink('profile','Profile & preferences','Name, favorites and route settings')}
       ${deleteLink()}`:
-      '<p>Sign in to manage friends and private ski day summaries.</p>'}`;
+      skiLibrary.active?'':'<p>Sign in to manage friends and private ski day summaries.</p>'}`;
 }
 
 function accountFeedbackView(){
@@ -7080,7 +7121,7 @@ function accessForm(view){
   const options=normal||view==='signup'?providers.map(p=>crewBtn('provider','Continue with '+providerName(p),p,'ffProvider')).join(''):'';
   const intro=ffAccess.deleteAfterLogin?'Sign in to review and confirm profile deletion.':
     preferred&&!offered.includes(preferred)?providerName(preferred)+' sign-in is unavailable. Try another option.':
-    'Save your runs, ski days and preferences.';
+    'Finished days, exact GPS routes, runs and settings sync privately. Turn sync off in Account.';
   const forms=`<form id="ffAccess" data-mode="${screen}" method="post">
     ${normal?`<p class="ffWelcome">${intro}</p>`:''}
     ${view==='upgrade'?'<p>Keep this device’s existing profile, friends and ski days with a new Fallline login.</p>':''}
@@ -7227,6 +7268,8 @@ function paintCrew(){
     title='Data & privacy';html=privacyView(d);
   }else if(tab==='feedback'){
     title='Feedback & training';html=accountFeedbackView();
+  }else if(skiLibrary.github){
+    html=skiLibrary.mapAccount();
   }else if(!onAccountSite){
     html=welcome+`<p>Sign in or create a username on Fallline. The map is free to use as a guest.</p>
       <a class="btn primary wide" href="${ACCOUNT_SITE}/#account" target="_blank" rel="noopener">Open Fallline accounts</a><a class="ffText wide" href="${ACCOUNT_SITE}/#signup" target="_blank" rel="noopener">Create account</a>
@@ -7239,30 +7282,30 @@ function paintCrew(){
     title=d.profile?'Delete profile?':'Delete account?';
     const who=d.profile?`<bdi class="ffDeleteName">${esc(d.profile.name)}</bdi>`:'';
     html=who+(d.profile?
-      '<p>This permanently deletes your Fallline profile, friends, shared locations, preferences and ski day summaries.</p>':
+      '<p>This permanently deletes your Fallline profile, friends, shared locations, settings, saved plans, ski days and synced GPS routes.</p>':
       '<p>This permanently deletes the Fallline account you started setting up.</p>')+
       '<p>You’ll be signed out on all devices. Recordings on your device and exported files stay with you.</p>'+
       crewBtn('tab','Cancel',st.deleteConfirm.from,'btn wide')+
       crewBtn('deleteAccount','Permanently delete account','','btn danger wide topgap');
   }else if(!d.profile||tab==='rename'){
     html=`<div class="crewForm"><label for="crewNick">Your display name</label><input id="crewNick" maxlength="28" autocomplete="nickname" placeholder="Ski nickname" value="${esc(d.profile?.name||'')}">
-    <p>${d.profile?'Your friends will see this name.':'Create a Fallline profile to sync your favorites and planner preferences on this site. Your ski days are private. Location sharing starts off.'}</p>
+    <p>${d.profile?'Your friends will see this name.':'Days and GPS routes sync privately with your Fallline account. You can turn sync off. Friend sharing starts off.'}</p>
     ${crewBtn(d.profile?'renameSave':'register',d.profile?'Save name':'Create profile','','btn primary wide')}</div>`;
   }else{
-    title=tab==='join'?'Join a friend':tab==='ask'?'Share my location?':tab==='public'?'Share favorite runs?':tab==='removeDay'?'Delete summary?':'My Fallline';
+    title=tab==='join'?'Join a friend':tab==='ask'?'Share my location?':tab==='public'?'Share favorite runs?':tab==='removeDay'?'Delete ski day?':'My Fallline';
     title=({account:'Account',friends:'Friends',days:'Ski days',profile:'Profile'})[tab]||title;
     const id=st.target,other=d.friends.find(f=>f.id===id);
     const cancel=crewBtn('tab','Cancel',tab==='removeDay'?'days':'friends','btn wide topgap');
     const transfer=pendingCopy?`<section class="inviteBand"><b>From the GitHub map</b><p>Merge ${pendingCopy.prefs.saved.length} favorites, use these planner preferences${pendingCopy.day?' and save one private summary':''}? Existing shared favorite lists will update.</p><div class="two">${crewBtn('import','Accept')}${crewBtn('discard','Discard')}</div></section>`:'';
     if(tab==='join')html=`<div class="crewForm"><label for="crewCode">One-time invitation code</label><input id="crewCode" maxlength="24" placeholder="XXXX XXXX XXXX XXXX" autocomplete="off" autocorrect="off" spellcheck="false"><p>Your friend will see your display name and can approve the request. Sharing stays off.</p>${crewBtn('request','Request to join','','btn primary wide')}</div>`+cancel;
     else if(tab==='ask'&&other)html=`<p>Send your latest GPS position near Whistler Blackcomb to <b>${esc(other.name)}</b> for up to one hour while this tab is visible. This works independently of recording.</p><p>The latest pin replaces the previous one. Hiding the tab stops updates. A pin expires within two minutes if connectivity drops.</p>${crewBtn('start','Start sharing for 1 hour',id,'btn primary wide')}`+cancel;
-    else if(tab==='public'&&other)html=`<p>Let <b>${esc(other.name)}</b> see your saved runs, including future changes? Lift favorites and day summaries stay private.</p>${crewBtn('allow','Share favorite runs',id,'btn primary wide')}`+cancel;
-    else if(tab==='removeDay')html=`<p>Delete this private summary from your account? Your original GPX is unaffected.</p>${crewBtn('forgetDay','Delete summary',id,'btn danger wide')}`+cancel;
-    else if(tab==='account')html=accountHome(d)+transfer;
+    else if(tab==='public'&&other)html=`<p>Let <b>${esc(other.name)}</b> see your saved runs, including future changes? Lift favorites, ski days and GPS routes stay private.</p>${crewBtn('allow','Share favorite runs',id,'btn primary wide')}`+cancel;
+    else if(tab==='removeDay')html=`<p>Delete this private day and any synced GPS route? Exported files are kept.</p>${crewBtn('forgetDay','Delete day',id,'btn danger wide')}`+cancel;
+    else if(tab==='account')html=skiLibrary.linkView()||accountHome(d)+transfer;
     else html=accountBack()+transfer+(tab==='days'?dayView(d):tab==='profile'?profileView(d.profile):friendsView(d));
   }
-  if(tab==='account')html+=btn('emailFeedback','Email feedback'+icon('nextCam',17),'','accountLink');
-  if(!d?.profile&&!['privacy','feedback','confirmDelete'].includes(tab)){
+  if(tab==='account'&&!skiLibrary.linkView())html+=btn('emailFeedback','Email feedback'+icon('nextCam',17),'','accountLink');
+  if(!d?.profile&&!(skiLibrary.github&&skiLibrary.active)&&!['privacy','feedback','confirmDelete'].includes(tab)){
     html+=privacyLink();
     if(d&&!st.guest){
       html+=crewBtn('logout','Sign out','','ffText wide');
@@ -7405,14 +7448,16 @@ async function crewAction(name,id,button){
       if(name==='deleteAccount')stopWatches(false);
       const response=await crewRequest(body);
       if(name==='deleteAccount'){
+        skiLibrary.detach(true);
         const apple=ffAccess.login?.kind==='apple';
         dropCopy();accountGuest(response);st.screen='account';
         st.message='Your Fallline account was deleted.'+(apple?' To disconnect Apple on iPhone, open Settings → your name → Sign in with Apple → Fallline → Delete.':'');
         if(crewVisible())paintCrew();return;
       }
       receiveCrew(response);
+      if(name==='forgetDay')skiLibrary.schedule(0);
       st.screen=st.screen==='privacy'&&['stop','private'].includes(name)?'privacy':
-        ['day','forgetDay'].includes(name)?'days':name==='renameSave'?'profile':'friends';
+        ['day','forgetDay'].includes(name)?'days':name==='register'?'account':name==='renameSave'?'profile':'friends';
       st.message=({request:'Request sent. Wait for approval.',register:'Profile ready. All sharing is off.',day:'Private summary saved.',deleteAccount:'Your profile was deleted.',private:'Favorite runs are now private for this friend.',stop:'Location sharing stopped.'})[name]||'';
     }
     if(crewVisible())paintCrew();
@@ -7427,7 +7472,7 @@ function startCrew(){
   try{receiveCopy(JSON.parse(sessionStorage.getItem(copyKey)||'null'));if(!pendingCopy)dropCopy()}catch{}
   if(location.hash==='#transfer'&&window.opener)window.opener.postMessage('fallline-ready',GH_SITE);
   function openAccountLink(){
-    const hash=location.hash,failed=location.search==='?account=failed',returned=location.search==='?account=1';
+    const hash=skiLibrary.resumeLink()||location.hash,failed=location.search==='?account=failed',returned=location.search==='?account=1';
     const provider=hash.match(/^#signin-(apple|google)$/)?.[1];
     if(!['#account','#transfer','#privacy','#signup','#delete-account'].includes(hash)&&!provider&&!returned&&!failed)return false;
     ffAccess.preferred=provider||'';
@@ -7923,6 +7968,7 @@ function localSummary(d){
   return {id,t,m,seconds,avg,best,down,runs,undated:d.undated===true};
 }
 function journalEntries(){
+  if(skiLibrary.active)return skiLibrary.history();
   const seen=new Set();
   return localArray(journalKey).map(localSummary).filter(d=>d&&!seen.has(d.id)&&seen.add(d.id)).sort((a,b)=>b.t-a.t);
 }
@@ -7930,6 +7976,7 @@ function journalDate(d){
   return pt(d.t,{month:'short',day:'numeric',year:'numeric'});
 }
 function journalButton(){
+  if(skiLibrary.active)return skiLibrary.saveButton();
   const activeDay=currentDay();
   if(!activeDay)return '';
   const saved=journalEntries().some(d=>d.id===activeDay.id);
@@ -7943,19 +7990,20 @@ function journalHTML(){
   const labels=days.map(d=>journalDate(d));
   const longest=days.reduce((max,d)=>Math.max(max,d.m),1);
   const stat=(name,value)=>`<div><dt>${name}</dt><dd>${value}</dd></div>`;
-  const entries=days.map((d,i)=>`<details class="skiEntry"><summary>
+  const entries=days.map((d,i)=>`<details class="skiEntry" data-id="${esc(d.id)}"><summary>
     <span>${labels[i]}<small>${d.undated?'Imported · ':''}${shortTime(d.t)} PT</small></span>
     <span class="skiLength"><i aria-hidden="true"><i style="width:${Math.round(100*d.m/longest)}%"></i></i>${km(d.m)}</span>
     <span class="skiDrop">${d.down==null?'—':met(d.down)}<small>Vertical</small></span>${icon('chevron',17,'down')}</summary>
-    <dl>${stat('Runs',d.runs??'—')}${stat('Time',d.seconds?elapsed(d.seconds):'—')}${stat('Moving avg',d.avg==null?'—':speedText(d.avg)+' km/h')}${stat('Top speed',d.best==null?'—':speedText(d.best)+' km/h')}</dl>
-    <div class="journalDelete">${btn('journalRemove','Remove summary',d.id,'textlink','Remove summary for '+labels[i]+' at '+shortTime(d.t))}</div>
+    <dl>${stat('Runs',d.runs??'—')}${stat('Time',d.seconds?elapsed(d.seconds):'—')}${stat(d.id.startsWith('ios-')?'Average':'Moving avg',d.avg==null?'—':speedText(d.avg)+' km/h')}${stat('Top speed',d.best==null?'—':speedText(d.best)+' km/h')}</dl>
+    <div class="journalDelete">${d.route?btn('syncOpen',icon('play',16)+'Open route',d.id,'textlink syncReplay','Open route for '+labels[i]):''}
+      ${skiLibrary.active?btn('syncRemove','Remove day',d.id,'textlink','Remove day for '+labels[i]):btn('journalRemove','Remove summary',d.id,'textlink','Remove summary for '+labels[i]+' at '+shortTime(d.t))}</div>
     </details>`).join('');
-  return `<section class="skiJournal" aria-label="Ski history in this browser">
-    <div class="journalTitle"><h2>History</h2><span>${icon('shield',16)}This browser</span></div>
+  return `<section class="skiJournal" aria-label="Ski history${skiLibrary.active?'':' in this browser'}">
+    <div class="journalTitle"><h2>History</h2><span>${icon('shield',16)}${skiLibrary.active?(skiLibrary.enabled?'Private':'Sync off'):'This browser'}</span></div>
     ${days.length?`<dl class="skiTotals">${stat('Sessions',days.length)}${stat('Distance',km(sum('m')))}${stat(known.length===days.length?'Vertical':'Known vertical',known.length?met(sum('down')):'—')}</dl>${entries}`:
-      `<p>Open a GPX file or finish a recording, then save the summary to compare ski days here.</p>`}
-    <p class="journalPrivacy">${days.length?'Only stats are saved here. Keep your GPX files to replay routes. Clearing site data removes this history.':'Your GPS route stays in the open session.'}</p>
-    ${crewBtn('days',onAccountSite?'Account history':currentDay()?'Copy summary to account':'Account options','','textlink')}
+      `<p>${skiLibrary.active?'Record a day or save an imported GPX to see it here.':'Open a GPX file or finish a recording, then save the summary to compare ski days here.'}</p>`}
+    <p class="journalPrivacy">${skiLibrary.active?(skiLibrary.enabled?'Finished days and GPS routes sync privately.':'New changes stay here until you turn sync on.') : days.length?'Only stats are saved here. Keep your GPX files to replay routes. Clearing site data removes this history.':'Your GPS route stays in the open session.'}</p>
+    ${skiLibrary.active?btn('syncSettings','Account sync','','textlink'):crewBtn('days',onAccountSite?'Account history':currentDay()?'Copy summary to account':'Account options','','textlink')}
   </section>`;
 }
 function showJournal(){
@@ -7965,6 +8013,7 @@ function showJournal(){
 }
 function journalAction(a,id){
   if(a==='journalOpen'){showJournal();return}
+  if(skiLibrary.active)return;
   if(a==='journalSave'){
     const day=currentDay();
     if(!day)return;
@@ -8004,7 +8053,7 @@ function sessionStart(){
     <h2>Replay a ski day</h2>
     <p>Follow your route on the map and see your speed, vertical and runs.</p>
     <div class="journalActions">${btn('import',icon('file',18)+'Import GPX','','btn primary')}${btn('sample',icon('play',17)+'Play sample','','textlink')}</div>
-    <details><summary>From an iPhone</summary><p>Open Record, choose a saved day, then select Save GPX to Files. Import that file here.</p></details>
+    <details><summary>From an iPhone</summary><p>Sign in with the same Fallline account on your phone and here. If you prefer a file, use Save GPX to Files on your phone and import it here.</p></details>
     </div></section>`;
 }
 
@@ -8041,7 +8090,7 @@ function dayPanel(){
     const has=track.points.length>1;
     const slopeButton='<button class="btn wide" id="slopeLink" data-action="slopeOpen" title="Inspect terrain angle at this GPS point">'+icon('slope',18)+'<span id="trackSlope"></span>'+icon('back',16,'forward')+'</button>';
     const offMap='<p class="note" id="offMap">This map covers Whistler Blackcomb. Your available stats are shown here.</p>';
-    body=`${live?'':`<h2>${esc(track.name)}</h2><p class="muted">${sample?'Simulated route and times':imported?'GPX · Only on this device':'Location Services · Only on this device'}</p>`}
+    body=`${live?'':`<h2>${esc(track.name)}</h2><p class="muted">${sample?'Simulated route and times':track.syncOwner?'Private ski day':imported?'GPX · Only on this device':'Location Services · Only on this device'}</p>`}
       ${speedPanel()}
       ${!live&&!sample&&has?journalButton():''}
       ${metrics([[has?km(stats.distance):'0 km','Total distance','statDistance'],[stats.valid?met(stats.vertical):'—','Vertical down','statDrop'],[stats.valid?stats.runs:'—','Runs','statRuns'],[track.timed?elapsed(stats.seconds):'—','Track time','statTime']],'grid2')}
@@ -8053,7 +8102,7 @@ function dayPanel(){
       <input id="progress" type="range" min="0" max="${track.points.length-1}" value="${replayIndex}" aria-label="Track playback position">
       <div class="two"><button id="playback" data-action="replay" class="btn primary">${icon('play',17)}Replay</button>${btn('export',icon('file',17)+'Export GPX')}</div>
       <div class="line between topgap">${btn('clearTrack','Close session','','textlink')}${btn('statsInfo','How stats work','','textlink')}</div>`:''}
-      <p class="fine">Speed and distance include lift rides. Runs and vertical use descents of 30 m or more. Export before closing to keep your track.</p>`;
+      <p class="fine">Speed and distance include lift rides. Runs and vertical use descents of 30 m or more. ${skiLibrary.active?'Export a GPX for another copy.':'Export before closing to keep your track.'}</p>`;
   }
   const logs=Object.entries(waits).flatMap(([id,list])=>list.map(q=>({...q,id}))).filter(i=>byId[i.id]).sort((x,y)=>y.t-x.t);
   $('panel').innerHTML=`${live?liveControls():''}<div class="pad scroll${!track?' journalHome':''}"><div class="line between daytitle"><h1>My day</h1>${btn('journalOpen',icon('history',17)+'History','','textlink'+(!track?' journalSmall':''))}${btn('statsInfo',icon('info'),'','square','Tracking information')}</div>${track?body:`<div class="journalGrid">${body}${journalHTML()}<div class="journalExtras">`}
@@ -8144,11 +8193,11 @@ function finishLine(){
   if(!timing)return;
   const {id,t}=timing;
   const s=Math.max(0,Math.round((Date.now()-t)/1000));
-  timing=null;keep('timing',null);
+  timing=null;keep(skiLibrary.timerKey(),null);
   if(s>7200){refreshHeader();toast('Timer exceeded two hours. Discarded this measurement.');return}
-  waits[id]=[{t:Date.now(),s},...(waits[id]||[])].slice(0,30);keep('waits',waits);
+  waits[id]=[{t:Date.now(),s},...(waits[id]||[])].slice(0,30);skiLibrary.settingsChanged('lines');
   refreshHeader();if(S.selected)detailPanel();if(S.tab==='day')dayPanel();
-  modal('Line timed',`<p>${esc(byId[id]?.n)} · <b>${elapsed(s)}</b></p><p>Saved in My day on this device. Use ${minutes(Math.ceil(s/60))} as a what-if wait for this lift?</p>
+  modal('Line timed',`<p>${esc(byId[id]?.n)} · <b>${elapsed(s)}</b></p><p>Saved in My day${skiLibrary.active?'':' on this device'}. Use ${minutes(Math.ceil(s/60))} as a what-if wait for this lift?</p>
   <div class="two">${btn('close','Done')}${btn('useTimed','Use in plan',id,'btn primary')}</div>`);
 }
 function selectPlan(id){
@@ -8162,7 +8211,7 @@ function selectPlan(id){
   else showPlanResult();
 }
 function permitReplace(a){
-  if(track?.source!=='local')return true;
+  if(track?.source!=='local'||track.syncId&&skiLibrary.history().some(d=>d.id===track.syncId))return true;
   modal('Replace this session?',`<p>Your track is only in this window. Export it before replacing it if you want a copy.</p><div class="two">${btn('close','Cancel')}${btn(a,'Replace track','','btn danger')}</div>`);
   return false;
 }
@@ -12245,6 +12294,7 @@ const lapView=(()=>{
 })();
 
 function action(a,v,b){
+  if(a.startsWith('sync')){skiLibrary.dispatch(a,v,b);return}
   if(a.startsWith('journal')){journalAction(a,v);return}
   if(handleMapControls(a,b))return;
   if(a==='snowForecast'){guideForecast.action(v);return}
@@ -12297,7 +12347,7 @@ function action(a,v,b){
     }
     case 'fav':
       if(S.saved.has(id))S.saved.delete(id);else S.saved.add(id);
-      if(crewState.data?.profile)preferencesChanged();else keep('saved',[...S.saved]);b.outerHTML=favorite(viewItem(id));break;
+      preferencesChanged('saved');b.outerHTML=favorite(viewItem(id));break;
     case 'switchSource':
       $('modal').close();demoMode=!demoMode;chosenDemo=demoMode;report=demoMode?SNAPSHOT:latest;byId=Object.fromEntries(report.items.map(i=>[i.id,i]));reportChanged();changeTab(S.tab);break;
     case 'source':sourceInfo();break;
@@ -12322,15 +12372,15 @@ function action(a,v,b){
     case 'zoomIn':zoom(1.38);break;
     case 'zoomOut':zoom(1/1.38);break;
     case 'fit':refit();break;
-    case 'lineStart':timing={id,t:Date.now()};keep('timing',timing);refreshHeader();detailPanel();break;
+    case 'lineStart':timing={id,t:Date.now()};keep(skiLibrary.timerKey(),timing);refreshHeader();detailPanel();break;
     case 'lineStop':finishLine();break;
-    case 'cancelLine':timing=null;keep('timing',null);refreshHeader();if(S.selected)detailPanel();break;
+    case 'cancelLine':timing=null;keep(skiLibrary.timerKey(),null);refreshHeader();if(S.selected)detailPanel();break;
     case 'applyWait':{
       const n=$('mywait').valueAsNumber;
       if(!Number.isInteger(n)||n<0||n>120){toast('Use a whole number from 0 to 120 minutes.');break}
       updateScenario(id,{wait:n,skip:false});toast('What-if line saved for this plan.');break;
     }
-    case 'useTimed':$('modal').close();updateScenario(id,{wait:Math.ceil(waits[id][0].s/60),skip:false});selectPlan(id);break;
+    case 'useTimed':$('modal').close();if(!waits[id]?.length){toast('That wait time has been cleared.');break}updateScenario(id,{wait:Math.ceil(waits[id][0].s/60),skip:false});selectPlan(id);break;
     case 'exclude':updateScenario(id,{skip:!S.scenario[id]?.skip});break;
     case 'undoEdit':updateScenario(id,{skip:false,wait:null});break;
     case 'planFrom':selectPlan(id);break;
@@ -12365,18 +12415,18 @@ function action(a,v,b){
     case 'editTrip':$('planner').scrollTop=0;$('from').focus({preventScroll:true});break;
     case 'method':modal('How routes are compared',`<p>Choose a lap back to your start, a destination, or a specific trail or lift. The planner follows mapped trail junctions and lifts across both mountains. A trail target includes a representative section and continues to a station or a ride out.</p>
       <p><b>Assume all open</b> lets you plan ahead offline. All connected lifts and trails in the planner are treated as open at any time. Choose your start and assumed wait per boarding. Your maximum difficulty, avoid list and optional grooming filter still apply. The preview cannot predict openings, waits or grooming.</p>
-      <p><b>Save plan</b> remembers your selected preview on this device. <b>Use report</b> replans for the current Pacific time with the latest loaded waits. The historical demo uses its own time. Refresh the report before skiing.</p>
+      <p><b>Save plan</b> remembers your selected preview${skiLibrary.enabled?' across your devices':' on this device'}. <b>Use report</b> replans for the current Pacific time with the latest loaded waits. The historical demo uses its own time. Refresh the report before skiing.</p>
       <p><b>Resort report</b> checks current departures each minute against reported lift hours. The resort timestamp shows data freshness only. Current routes pause outside the reported lift window. Time previews reuse saved openings and waits. They cannot predict conditions. Closed, unreported and avoided sections are excluded. Sections sharing a centreline are checked together. Groomed only requires confirmed grooming.</p>
       <p>Fastest time compares the minutes shown. A plus sign means the total excludes an unknown wait, so a shorter estimate can take longer. Least waiting and vertical per hour favour options with known waits. Up to four distinct options are shown.</p>
       <p>Times combine estimated lift rides, waits, trail length and short transfers. Easy, steady and brisk estimates use 210, 300 and 360 metres per minute. Through gondola rides count only the first queue. In report mode, the planner allows two extra minutes before each lift closes. It checks for a mapped way back to a valley base under your settings. That check cannot guarantee a return. Additional exit rides are outside the trip total.</p>
       <p>Downhill gondola options appear separately marked when needed. Confirm boarding and last descent with staff. Some short links lack separate status reports. Station areas group nearby terminals. Check the ${external(OFFICIAL_MAP,'official map')}, signs and patrol instructions. This map omits some connections and cannot provide navigation.</p>`);break;
-    case 'statsInfo':modal('About tracking',`<p>Recording and friend location sharing each require a separate action. Your full track stays in memory. Use Export GPX before closing the window. GPX files contain sensitive coordinates and timestamps.</p><p>Keep this browser tab visible and the device awake while recording. Background tracking with a locked phone requires the native iPhone app. Use a phone or watch GPX recording to review a day on the mountain.</p><h3>Speed estimates</h3><p>Speed uses horizontal GPS displacement over at least two seconds. Moving average divides moving distance by moving time. Stops, motion below 5.4 km/h, missing times and gaps of 30 seconds or more are excluded. Top speed uses intervals of at least four seconds. A dash means there is no reliable reading yet. Replay shows estimates up to the cursor.</p><p>Speed and distance include lifts. GPS accuracy varies. Each descent of 30 metres or more counts as a run after a 12-metre climb or the end of a segment. Terrain heights position the track on the map. Only measured elevations count toward your vertical. Pauses, leaving this tab, and interruptions of 30 seconds or more split browser recordings. Track time excludes gaps between segments. These are approximations. Sample playback uses synthetic times.</p>`);break;
+    case 'statsInfo':modal('About tracking',`<p>Recording and friend location sharing each require a separate action. ${skiLibrary.enabled?'Finished recordings and their exact GPS routes sync with your account. Turn this off in Account.':skiLibrary.active?'New recordings stay in this browser until you resume sync.':'Your full track stays in memory. Export GPX before closing the window.'} GPX files contain sensitive coordinates and timestamps.</p><p>Keep this browser tab visible and the device awake while recording. Background tracking with a locked phone requires the native iPhone app. Use a phone or watch GPX recording to review a day on the mountain.</p><h3>Speed estimates</h3><p>${track?.syncId?.startsWith('ios-')?'The final totals come from your iPhone. Average speed includes stops between recorded points. Replay estimates may differ. ':''}Browser speed uses horizontal GPS displacement over at least two seconds. Moving average divides moving distance by moving time. Stops, motion below 5.4 km/h, missing times and gaps of 30 seconds or more are excluded. Top speed uses intervals of at least four seconds. A dash means there is no reliable reading yet. Replay shows estimates up to the cursor.</p><p>Speed and distance include lifts. GPS accuracy varies. Each descent of 30 metres or more counts as a run after a 12-metre climb or the end of a segment. Terrain heights position the track on the map. Only measured elevations count toward your vertical. Pauses, leaving this tab, and interruptions of 30 seconds or more split browser recordings. Track time excludes gaps between segments. These are approximations. Sample playback uses synthetic times.</p>`);break;
     case 'record':
       if(live){changeTab('day');break}
       if(!permitReplace('recordAgain'))break;
       // Fall through without discarding the current session.
     case 'recordAgain':
-      modal('Start tracking?',`<p>Use this device’s location while Fallline stays open. Your track stays in memory until you clear or export it. Keep this tab visible and the screen awake. Locking your phone can interrupt browser recording.</p><p>For a mountain-free test, play the sample day without sharing your location.</p><div class="two">${btn('sample','Try sample')}${btn('begin','Use location','','btn primary')}</div>`);break;
+      modal('Start tracking?',`<p>Use this device’s location while Fallline stays open. ${skiLibrary.enabled?'When you finish, your day and exact GPS route will sync privately to your account.':skiLibrary.active?'Your finished route stays in this browser until you resume sync.':'Your track stays in memory until you clear or export it.'} Keep this tab visible and the screen awake. Locking your phone can interrupt browser recording.</p><p>For a mountain-free test, play the sample day without sharing your location.</p><div class="two">${btn('sample','Try sample')}${btn('begin','Use location','','btn primary')}</div>`);break;
     case 'begin':$('modal').close();startTracking();break;
     case 'awake':if(live&&!live.paused){live.keepAwake=!live.keepAwake;syncAwake()}break;
     case 'pauseLive':togglePause();break;
@@ -12385,11 +12435,11 @@ function action(a,v,b){
     case 'replay':startReplay();break;
     case 'import':if(nativeApp)post('gpxFile');else $('gpxFile').click();break;
     case 'clearTrack':
-      if(track?.source==='local'){modal('Close recorded session?',`<p>This clears the track from memory. Export it first if you want to keep it.</p><div class="two">${btn('close','Cancel')}${btn('confirmedClear','Close session','','btn danger')}</div>`);break}
+      if(track?.source==='local'&&!(track.syncId&&skiLibrary.history().some(d=>d.id===track.syncId))){modal('Close recorded session?',`<p>This clears the track from memory. Export it first if you want to keep it.</p><div class="two">${btn('close','Cancel')}${btn('confirmedClear','Close session','','btn danger')}</div>`);break}
     case 'confirmedClear':$('modal').close();pauseReplay();activityData(null);changeTab('day');break;
     case 'export':if(track)saveText(track.source==='sample'?'Fallline-sample.gpx':'Fallline-track.gpx',writeGPX(track),'application/gpx+xml');break;
-    case 'clearTimes':modal('Clear saved line times?',`<p>This removes the line times you recorded on this device.</p><div class="two">${btn('close','Cancel')}${btn('confirmTimes','Clear history','','btn danger')}</div>`);break;
-    case 'confirmTimes':$('modal').close();for(const key in waits)delete waits[key];keep('waits',waits);dayPanel();break;
+    case 'clearTimes':modal('Clear saved line times?',`<p>${skiLibrary.enabled?'This removes saved lift wait times from your account and synced devices.':skiLibrary.active?'Wait times will also be removed from your account when you resume sync.':'This removes the line times you recorded on this device.'}</p><div class="two">${btn('close','Cancel')}${btn('confirmTimes','Clear history','','btn danger')}</div>`);break;
+    case 'confirmTimes':$('modal').close();for(const key in waits)delete waits[key];skiLibrary.settingsChanged('lines');dayPanel();break;
   }
 }
 document.addEventListener('click',e=>{
@@ -12415,13 +12465,13 @@ document.addEventListener('change',e=>{
     if(['Both','Blackcomb','Whistler'].includes(t.value))action(t.id==='sArea'?'slopeFit':'mountain',t.value);
     return;
   }
-  if(t.dataset.layer){const box=$('layerbox'),scroll=box.scrollTop;flags[t.dataset.layer]=t.checked;if(t.dataset.layer==='difficulty')preferencesChanged();refreshHeader();box.scrollTop=scroll;
+  if(t.dataset.layer){const box=$('layerbox'),scroll=box.scrollTop;flags[t.dataset.layer]=t.checked;preferencesChanged(t.dataset.layer);refreshHeader();box.scrollTop=scroll;
     Array.from(box.querySelectorAll('[data-layer]')).find(q=>q.dataset.layer===t.dataset.layer)?.focus({preventScroll:true});
     invalidate();return}
   if(['grade','sort','status'].includes(t.id)){S[t.id]=t.value;S.listY=0;filteredList();if(S.kind==='bowl')refreshHeader();return}
   if(['maxGrade','pace','from','to','goal','groom','downloads','departure','planStart','planWait'].includes(t.id)){
     S[t.id]=t.type==='checkbox'?t.checked:['maxGrade','pace','departure','planStart','planWait'].includes(t.id)?Number(t.value):t.value;
-    if(['maxGrade','goal','pace','groom','downloads','planWait','planStart'].includes(t.id))preferencesChanged();
+    if(['maxGrade','goal','pace','groom','downloads','planWait','planStart'].includes(t.id))preferencesChanged(t.id);
     leaveFollow();
     if(t.id==='from')S.manualFrom=true;
     if(S.from===S.to)S.to='lap';
@@ -12683,6 +12733,844 @@ updateDaylight();
 window.addEventListener('pageshow',()=>updateDaylight());
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateDaylight()});
 
+/* Begin library.js */
+// Shared browser + bundled map. Never run the recorder, start friend sharing,
+// or place a session cookie, password or bearer token in local storage.
+function createSkiLibrary(phone){
+  const hosted=!phone&&onAccountSite;
+  const github=!phone&&location.origin===GH_SITE&&location.pathname.startsWith('/fallline-whistler/');
+  const panel=hosted&&location.search==='?iphone=1';
+  const githubURL='https://lilyzhang183.github.io/fallline-whistler/';
+  const prefsKeys=['maxGrade','goal','pace','planWait','planStart','groom','downloads'];
+  const defaults={maxGrade:1,goal:'fast',pace:1,planWait:5,planStart:540,groom:false,downloads:true};
+  const defaultLayers={bowls:true,difficulty:false,trails:true,lifts:true,waits:true,closed:true,closedLifts:true,peaks:true};
+  const field=(obj,keys)=>Object.fromEntries(keys.map(k=>[k,obj[k]]));
+  const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+  const uniqueValues=a=>[...new Set(a)];
+  const word=v=>typeof v==='string'&&/^[\w-]{1,72}$/.test(v);
+  const code=v=>typeof v==='string'&&/^[A-Za-z0-9_-]{43}$/.test(v);
+  const dataName=key=>'library-v1-'+key;
+  const earlierText=phone?'On this iPhone':'In this browser';
+  const error=(status,message)=>Object.assign(new Error(message),{status});
+  const initial=()=>({options:{...defaults},layers:{...defaultLayers},saved:[],plans:[],lines:[]});
+  const lineID=row=>row[0]+'-'+row[1];
+  function validLines(rows){
+    const counts=new Map(),seen=new Set();
+    return (Array.isArray(rows)?rows:[]).filter(row=>Array.isArray(row)&&row.length===3&&
+      Number.isInteger(row[0])&&row[0]>0&&row[0]<=2147483647&&localTime(row[1])&&
+      Number.isInteger(row[2])&&row[2]>=0&&row[2]<=7200)
+      .sort((a,b)=>b[1]-a[1]||a[0]-b[0]).filter(row=>{
+        const id=row[0],key=lineID(row),n=counts.get(id)||0;
+        if(n>=30||seen.has(key))return false;
+        seen.add(key);counts.set(id,n+1);return true;
+      }).slice(0,3000);
+  }
+  const lineEntries=table=>validLines(Object.entries(table).flatMap(([id,items])=>items.map(x=>[Number(id),x.t,x.s])));
+  const timerKey=()=>owner?'timing-'+owner.key:'timing';
+  function restoreTimer(){
+    const x=loadLocal(timerKey(),null);
+    timing=x&&Number.isSafeInteger(x.id)&&byId[x.id]?.lift&&localTime(x.t)&&x.t<=Date.now()&&Date.now()-x.t<=7200000?x:null;
+    refreshHeader();
+  }
+  const guestSettings=()=>{
+    const p=loadLocal('device-settings-v1',{}),d=initial();
+    return clean({options:p?.options,layers:p?.layers,saved:localArray('saved'),plans:readPlans(),lines:lineEntries(cachedWaits())},d);
+  };
+  const current=()=>({options:field(S,prefsKeys),layers:field(flags,Object.keys(defaultLayers)),saved:[...S.saved],plans:aheadPlans,lines:lineEntries(waits)});
+  const planKey=p=>JSON.stringify([p.settings,p.code]);
+  function clean(raw,d=initial()){
+    const p=raw?.options;
+    if(p&&[0,1,2].includes(p.maxGrade)&&[.7,1,1.2].includes(p.pace)&&['fast','line','vertical'].includes(p.goal)&&
+      Number.isInteger(p.planWait)&&p.planWait>=0&&p.planWait<=120&&Number.isInteger(p.planStart)&&p.planStart>=0&&p.planStart<1440)
+      d.options={...field(p,prefsKeys),downloads:p.downloads!==false,groom:p.groom===true};
+    for(const k of Object.keys(defaultLayers))if(typeof raw?.layers?.[k]==='boolean')d.layers[k]=raw.layers[k];
+    if(Array.isArray(raw?.saved))d.saved=uniqueValues(raw.saved.filter(Number.isSafeInteger));
+    d.lines=validLines(raw?.lines);
+    if(Array.isArray(raw?.plans)){
+      for(const x of raw.plans){
+        const settings=planSettings(x?.settings);
+        if(settings&&typeof x.code==='string'&&/^[-.\/0-9]+$/.test(x.code)&&Number.isSafeInteger(x.time)&&x.time>=0&&typeof x.name==='string')
+          d.plans.push({settings,code:x.code,name:x.name.slice(0,240),time:x.time});
+      }
+    }
+    return d;
+  }
+  // Compare each changed switch and membership against the last shared
+  // snapshot. A stale laptop must never replace a phone's entire favorite list.
+  function merge(base,local,remote){
+    const fields=k=>Object.fromEntries(Object.keys(remote[k]).map(i=>[i,base[k][i]===local[k][i]?remote[k][i]:local[k][i]]));
+    function members(k,key){
+      const before=new Set(base[k].map(key)),after=new Set(local[k].map(key));
+      const added=local[k].filter(x=>!before.has(key(x)));
+      const keep=remote[k].filter(x=>!before.has(key(x))||after.has(key(x)));
+      return [...new Map([...added,...keep].map(x=>[key(x),x])).values()];
+    }
+    return {options:fields('options'),layers:fields('layers'),saved:members('saved',Number),plans:members('plans',planKey),lines:validLines(members('lines',lineID))};
+  }
+  function refresh(settings){
+    const changed=!same(current(),settings);
+    Object.assign(S,settings.options,{saved:new Set(settings.saved)});
+    Object.assign(flags,settings.layers);
+    aheadPlans=settings.plans;
+    for(const id of Object.keys(waits))delete waits[id];
+    for(const [id,t,s] of settings.lines)(waits[id]??=[]).push({t,s});
+    if(!changed)return;
+    if(!live&&!slopes.active()&&!snowMap.active()&&!$('lapViewer').open){
+      const active=document.activeElement;
+      const typing=['INPUT','SELECT','TEXTAREA'].includes(active?.tagName);
+      if(!typing||!$('panel').contains?.(active)){refreshHeader();refreshCurrentView()}
+    }
+    invalidate();
+  }
+  function summary(d){
+    const valid=(v,limit)=>Number.isFinite(v)&&v>=0&&v<=limit;
+    if(!d||!word(d.id)||!(d.t>0&&valid(d.t,Date.now()+300000))||!valid(d.m,2000000)||!valid(d.seconds,604800)||
+      ![d.avg,d.best].every(x=>x===null||valid(x,400))||!(d.down===null||valid(d.down,500000))||
+      !(d.runs===null||Number.isInteger(d.runs)&&valid(d.runs,10000)))return null;
+    return {...field(d,['id','t','m','seconds','avg','best','down','runs']),route:d.route===true,undated:d.undated===true};
+  }
+  const safeDays=a=>Array.isArray(a)?a.map(summary).filter(Boolean):[];
+  let owner=null,dbPromise,tabLink,sequence=0,workTimer=0,busy=null,again=false;
+  let status='',lastHistory='',failures=0,linking=null,expired=false,initializing=false;
+  const phoneRequests=new Map(),inMemory=new Map();
+  function storage(op,key,value){
+    if(typeof indexedDB==='undefined')return Promise.reject(error(0,'Storage unavailable.'));
+    if(!dbPromise)dbPromise=new Promise((resolve,reject)=>{
+      const request=indexedDB.open('FalllinePrivate',1);
+      request.onupgradeneeded=()=>request.result.createObjectStore('files');
+      request.onerror=request.onblocked=()=>reject(error(0,'Storage unavailable.'));
+      request.onsuccess=()=>{
+        request.result.onversionchange=()=>{request.result.close();dbPromise=null};
+        resolve(request.result);
+      };
+    }).catch(e=>{dbPromise=null;throw e});
+    return dbPromise.then(db=>new Promise((resolve,reject)=>{
+      const tx=db.transaction('files',op==='get'?'readonly':'readwrite');
+      const store=tx.objectStore('files');
+      const req=op==='put'?store.put(value,key):store[op](key);
+      tx.oncomplete=()=>resolve(req.result);
+      tx.onabort=tx.onerror=()=>reject(error(0,'Storage unavailable.'));
+    }));
+  }
+  const routeKey=(o,id)=>'ski:'+o.key+':'+id;
+  const routeRead=(o,id)=>inMemory.get(routeKey(o,id))||storage('get',routeKey(o,id)).catch(()=>null);
+  async function routeWrite(o,id,p,required){
+    const k=routeKey(o,id);
+    try{await storage('put',k,p);inMemory.delete(k);return true}
+    catch{if(required)inMemory.set(k,p);return false}
+  }
+  function routeClear(o,id){
+    const key=routeKey(o,id);inMemory.delete(key);
+    storage('delete',key).catch(()=>{});
+  }
+  function phoneCall(kind,data){
+    return new Promise((resolve,reject)=>{
+      const ticket=String(++sequence);
+      const timer=setTimeout(()=>{phoneRequests.delete(ticket);reject(error(0,'iPhone unavailable.'))},65000);
+      phoneRequests.set(ticket,value=>{
+        clearTimeout(timer);
+        if(value.status!==200)return reject(error(value.status,'Unable to sync.'));
+        try{resolve(JSON.parse(value.text))}catch{reject(error(0,'Unexpected reply.'))}
+      });
+      post('accountSync',{kind,ticket,data:JSON.stringify(data)});
+    });
+  }
+  const encode=bytes=>btoa(String.fromCharCode(...new Uint8Array(bytes))).replaceAll('+','-').replaceAll('/','_').replaceAll('=','');
+  const bytes=s=>new TextEncoder().encode(s);
+  async function request(data){
+    if(phone)return phoneCall('api',data);
+    if(!hosted&&!github)throw error(0,'Open the Fallline website.');
+    const headers={'X-Fallline':'1','Content-Type':'application/json'},body=JSON.stringify(data);
+    if(github&&data.action!=='exchange'){
+      const link=tabLink;
+      if(!link)throw error(401,'Please sign in.');
+      const time=String(Date.now()+link.offset);
+      const input=bytes('Fallline /api/sync\n'+link.id+'\n'+time+'\n'+body);
+      const proof=await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},link.key,input);
+      headers['X-Fallline-Proof']=[link.id,time,encode(proof)].join('.');
+    }
+    const ctl=new AbortController(),timeout=setTimeout(()=>ctl.abort(),data.points||data.action==='route'?55000:15000);
+    try{
+      const r=await fetch((hosted?'':ACCOUNT_SITE)+'/api/sync',{method:'POST',headers,body,redirect:'error',
+        credentials:hosted?'same-origin':'omit',mode:hosted?'same-origin':'cors',referrerPolicy:'strict-origin',
+        cache:'no-store',signal:ctl.signal});
+      const result=await r.json();
+      if(!r.ok)throw error(r.status,result.error||'Connection unavailable.');
+      return result;
+    }finally{clearTimeout(timeout)}
+  }
+  function persist(o=owner){
+    if(!o||panel||linking)return false;
+    const ok=keep(dataName(o.key),field(o,['base','local','days','removed','pending','deleting','epoch','enabled','toggle','last','claimed','revision','downloads']));
+    o.storageError=!ok;
+    return ok;
+  }
+  const ordered=a=>a.sort((a,b)=>b.t-a.t);
+  function history(){
+    if(!owner)return [];
+    const o=owner,missing=new Set([...o.removed,...o.deleting]);
+    return ordered([...new Map([...o.days,...o.pending].filter(d=>!missing.has(d.id)).map(d=>[d.id,d])).values()]);
+  }
+  function queue(o,d){
+    if(!d||o.removed.includes(d.id)||o.deleting.includes(d.id))return;
+    if(o.days.some(item=>item.id===d.id&&(item.route||!d.route)))return;
+    o.pending=[d,...o.pending.filter(item=>item.id!==d.id)];
+  }
+  function settingsChanged(k){
+    if(!owner){
+      if(k==='saved')return keep('saved',[...S.saved]);
+      if(k==='plans')return keep(planStorageKey,aheadPlans);
+      if(k==='lines')return keep('waits',waits);
+      return keep('device-settings-v1',{options:field(S,prefsKeys),layers:{...flags}});
+    }
+    const o=owner;
+    if(k==='saved')o.local.saved=[...S.saved];
+    else if(k==='plans')o.local.plans=aheadPlans;
+    else if(k==='lines')o.local.lines=lineEntries(waits);
+    else if(prefsKeys.includes(k))o.local.options[k]=S[k];
+    else if(Object.hasOwn(defaultLayers,k))o.local.layers[k]=flags[k];
+    const ok=persist(o);
+    if(o.enabled){status='Waiting to sync';schedule(340)}
+    if(!ok)toast('Device storage is full. Keep Fallline open until synced.');
+    return ok;
+  }
+  function bind(profile){
+    if(!profile||!word(profile.key)||typeof profile.enabled!=='boolean'||!Number.isSafeInteger(profile.epoch))return;
+    if(owner?.key===profile.key){
+      owner.name=profile.name||owner.name;
+      if(owner.toggle===null&&profile.epoch>owner.epoch){
+        owner.enabled=profile.enabled;owner.epoch=profile.epoch;owner.revision=-1;
+        status=owner.enabled?'Checking for changes…':'Sync off';persist();render();
+      }
+      return;
+    }
+    if(owner)detach();
+    const saved=loadLocal(dataName(profile.key),null);
+    const init=saved?.local?clean(saved.local):initial();
+    const array=a=>Array.isArray(a)?a.filter(word):[];
+    owner={key:profile.key,name:profile.name||'',base:saved?.base?clean(saved.base):initial(),local:init,
+      days:safeDays(saved?.days),removed:array(saved?.removed),pending:safeDays(saved?.pending),deleting:array(saved?.deleting),
+      enabled:profile.enabled,epoch:profile.epoch,toggle:null,revision:-1,
+      claimed:saved?.claimed===true,downloads:array(saved?.downloads),last:saved?.last||0,native:[],unclaimed:0};
+    // A cached login can predate a switch change while the device is offline.
+    // Never let that earlier identity discard a pending pause.
+    if(Number.isSafeInteger(saved?.epoch)&&saved.epoch>profile.epoch&&typeof saved.enabled==='boolean'){
+      owner.epoch=saved.epoch;owner.enabled=saved.enabled;
+    }
+    if(saved?.toggle===false||saved?.toggle===true&&saved.epoch===owner.epoch)owner.toggle=saved.toggle;
+    if(owner.toggle!==null)owner.enabled=false;
+    expired=false;failures=0;
+    status=owner.enabled?'Checking for changes…':'Sync off';
+    restoreTimer();refresh(owner.local);render();
+    if(!panel)schedule(0);
+  }
+  function detach(remove=false){
+    const o=owner;
+    clearTimeout(workTimer);
+    if(!o)return;
+    owner=null;again=false;status='';lastHistory='';
+    if(!phone&&document.querySelector('#modal .skiJournal'))$('modal').close();
+    if(remove){
+      for(const id of uniqueValues([...o.downloads,...o.pending.map(d=>d.id),...o.days.map(d=>d.id)]))routeClear(o,id);
+      try{localStorage.removeItem('ff-'+dataName(o.key))}catch{}
+    }
+    if(track?.syncOwner===o.key&&!live){pauseReplay();activityData(null)}
+    if(!phone&&previousTrack?.syncOwner===o.key)previousTrack=null;
+    restoreTimer();refresh(guestSettings());render();
+  }
+  function schedule(ms=100){
+    if(!owner||panel||linking)return;
+    clearTimeout(workTimer);
+    workTimer=setTimeout(()=>run(),ms);
+  }
+  function payload(o){
+    const a=o.local;
+    return {prefs:{...a.options,difficulty:a.layers.difficulty,saved:a.saved,
+      runs:a.saved.filter(id=>id>0&&byId[id]&&!byId[id].lift)},library:{layers:a.layers,plans:a.plans,lines:a.lines}};
+  }
+  function combined(o,res){
+    const p=res.prefs,lib=res.library;
+    const remote=clean({options:p,saved:p.saved,layers:{...lib.layers,difficulty:p.difficulty},plans:lib.plans,lines:lib.lines});
+    const next=merge(o.base,o.local,remote);
+    const edited=!same(next,o.local);
+    o.base=remote;o.local=next;
+    if(edited)refresh(next);
+    const old=o.days;
+    o.days=safeDays(res.days);
+    o.removed=Array.isArray(res.removed)?res.removed.filter(word):[];
+    o.revision=res.revision;
+    const gone=new Set(o.removed);
+    const known=new Map(o.days.map(d=>[d.id,d]));
+    o.pending=o.pending.filter(d=>!gone.has(d.id)&&(!known.has(d.id)||d.route&&!known.get(d.id).route));
+    o.deleting=o.deleting.filter(id=>known.has(id));
+    for(const id of o.downloads)if(gone.has(id))routeClear(o,id);
+    o.downloads=o.downloads.filter(id=>!gone.has(id));
+    if(!same(old,o.days)&&!live&&track?.syncOwner===o.key&&gone.has(track.syncId)){pauseReplay();activityData(null)}
+  }
+  function ensure(o){
+    if(o!==owner||!o.enabled||o.toggle!==null||document.hidden)throw error(-1,'Paused');
+  }
+  async function phoneScan(o){
+    if(!phone)return;
+    const index=await phoneCall('list',{key:o.key});
+    if(o!==owner)return;
+    o.native=Array.isArray(index.ids)?index.ids.filter(word):[];
+    o.unclaimed=Number.isInteger(index.unclaimed)?index.unclaimed:0;
+  }
+  async function sync(o){
+    if(o.toggle!==null){
+      const set=o.toggle;
+      const res=await request({action:'toggle',key:o.key,enabled:set,epoch:o.epoch});
+      if(owner!==o)return;
+      o.epoch=res.epoch;o.revision=-1;
+      // A second tap during this request wins. Keep data transfers paused
+      // until the server has acknowledged the user's latest choice.
+      if(o.toggle!==set){again=true;persist();return}
+      o.enabled=res.enabled;o.toggle=null;persist();
+    }
+    if(!o.enabled){
+      // While paused only check the switch. Never request or submit ski data.
+      const info=await request({action:'identify'});
+      if(owner!==o)return;
+      if(info.key!==o.key)throw error(401);
+      if(info.epoch>o.epoch&&o.toggle===null){
+        o.enabled=info.enabled;o.epoch=info.epoch;o.revision=-1;
+      }
+      if(!o.enabled){if(phone&&!o.scanned){await phoneScan(o);o.scanned=true}return}
+    }
+    ensure(o);
+    const res=await request({action:'state',key:o.key,since:o.revision,epoch:o.epoch});
+    ensure(o);
+    if(res.key!==o.key)throw error(401);
+    o.enabled=res.enabled;o.epoch=res.epoch;
+    if(!o.enabled){o.revision=-1;return}
+    if(!res.unchanged)combined(o,res);
+    if(phone){await phoneScan(o);ensure(o)}
+    const mutate=async(action,content)=>{
+      ensure(o);
+      const reply=await request({action,key:o.key,epoch:o.epoch,revision:o.revision,...content});
+      ensure(o);
+      if(!Number.isSafeInteger(reply.revision))throw error(0);
+      o.revision=reply.revision;
+    };
+    const putDay=async data=>{
+      try{await mutate('put',data);return true}
+      catch(e){
+        // A damaged recording stays on the device and must not block the
+        // rest of the queue or prevent downloads from the other device.
+        if(e.status===400||e.status===413){o.damaged=true;return false}
+        throw e;
+      }
+    };
+    if(!same(o.base,o.local)){
+      const sent=clean(o.local);
+      await mutate('settings',payload(o));
+      o.base=sent;
+      if(!same(o.local,sent))again=true;
+    }
+    for(const id of [...o.deleting]){
+      await mutate('remove',{id});
+      o.days=o.days.filter(d=>d.id!==id);
+      o.removed.push(id);
+      o.deleting=o.deleting.filter(k=>k!==id);
+      persist(o);
+    }
+    if(phone){
+      const known=new Set([...o.days.filter(d=>d.route).map(d=>d.id),...o.removed,...o.deleting]);
+      for(const id of o.native){
+        if(known.has(id))continue;
+        ensure(o);
+        const rec=await phoneCall('read',{id,key:o.key});
+        ensure(o);
+        const summaryDay=summary({...rec.metrics,id,route:true});
+        if(!summaryDay||!Array.isArray(rec.points)){o.damaged=true;continue}
+        if(!await putDay({id,metrics:rec.metrics,points:rec.points}))continue;
+        o.days=[summaryDay,...o.days.filter(d=>d.id!==id)];
+        persist(o);render();
+      }
+    }
+    for(const item of [...o.pending]){
+      const {id,route,...metrics}=item;
+      const points=route?await routeRead(o,id):null;
+      ensure(o);
+      if(!o.pending.includes(item))continue;
+      if(route&&!points){o.damaged=true;continue}
+      if(!await putDay({id,metrics,points}))continue;
+      o.days=[item,...o.days.filter(d=>d.id!==id)];
+      o.pending=o.pending.filter(d=>d!==item);
+      if(!o.deleting.includes(id)&&route&&!o.downloads.includes(id))o.downloads.push(id);
+      persist(o);render();
+    }
+    // Fetch originals one at a time so the mountain and recorder stay responsive.
+    if(again||o.deleting.length)return;
+    const have=new Set([...o.native,...o.downloads]);
+    for(const d of ordered([...o.days])){
+      if(!d.route||have.has(d.id)||o.deleting.includes(d.id))continue;
+      ensure(o);
+      const r=await request({action:'route',key:o.key,epoch:o.epoch,id:d.id});
+      ensure(o);
+      if(o.deleting.includes(d.id))continue;
+      if(await routeWrite(o,d.id,r.points,false)){o.downloads.push(d.id);persist(o)}
+      else{o.limited=true;break}
+    }
+    ensure(o);
+    o.last=Date.now();
+  }
+  async function run(){
+    clearTimeout(workTimer);
+    const o=owner;
+    if(!o||panel||linking||document.hidden)return;
+    if(busy){again=true;return busy}
+    again=false;o.damaged=false;
+    busy=(async()=>{
+      try{
+        await sync(o);
+        if(o!==owner)return;
+        failures=0;
+        status=o.toggle===false?'Turning sync off…':!o.enabled?'Sync off':
+          o.damaged?'One recording needs attention':o.limited?'Synced · limited offline storage':
+          o.pending.length||o.deleting.length||!same(o.base,o.local)?'Waiting to sync':'Synced';
+      }catch(e){
+        if(o!==owner)return;
+        if(e.status===401){
+          expired=true;
+          if(github)await forgetLink();
+          if(owner===o)detach();
+          if(hosted)loadCrew();
+          if(phone)post('checkAccount');
+          return;
+        }
+        if(e.status===409||e.status===410){
+          failures++;o.revision=-1;
+          if(o.toggle!==null){
+            try{
+              const info=await request({action:'identify'});
+              if(owner!==o||info.key!==o.key)return;
+              o.epoch=info.epoch;
+              if(info.enabled===o.toggle){o.toggle=null;o.enabled=info.enabled}
+              else if(o.toggle===true){o.toggle=null;o.enabled=false}
+            }catch{}
+          }
+          if(failures<=3)again=true;
+          status='Checking for changes…';
+        }else if(e.status!==-1){
+          failures++;
+          status=o.toggle===false?'Off here · waiting for connection':o.toggle===true?'Waiting to turn on':
+            !o.enabled?'Sync off':e.status===400||e.status===413?'Check the latest ski day or plan':'Offline · will retry';
+        }
+      }finally{
+        busy=null;
+        if(o===owner){persist();render()}
+        if(owner&&again){again=false;schedule(150)}
+        else if(owner&&failures)schedule(Math.min(60000,2500*2**Math.min(failures,5)));
+      }
+    })();
+    return busy;
+  }
+  function flip(){
+    if(!owner)return;
+    const o=owner;
+    if((panel||linking)&&o.toggle!==null)return;
+    const enable=o.toggle===true?false:!o.enabled;
+    o.toggle=enable;
+    // Stopping takes effect immediately here, even offline. Starting requires
+    // confirmation from the server before a byte of ski data can be sent.
+    o.enabled=false;
+    status=enable?'Turning sync on…':'Turning sync off…';
+    persist();render();
+    if(panel||linking){
+      request({action:'toggle',key:o.key,enabled:enable,epoch:o.epoch}).then(data=>{
+        if(owner!==o)return;
+        o.enabled=data.enabled;o.epoch=data.epoch;o.toggle=null;status=o.enabled?'Sync on':'Sync off';
+        persist();loadCrew(true);render();
+      }).catch(()=>{if(owner===o){o.toggle=null;status='Check connection and retry';loadCrew(true);render()}});
+    }else run();
+  }
+  function unclaimed(){
+    const s=guestSettings();
+    const count=(phone?owner?.unclaimed||0:localArray('journal-v1').length);
+    return {s,count,exists:!!(s.saved.length||s.plans.length||count||!same(s,initial()))};
+  }
+  async function claim(){
+    const o=owner;
+    if(!o)return;
+    const {s}=unclaimed();
+    if(phone&&o.unclaimed)await phoneCall('claim',{key:o.key});
+    if(owner!==o)return;
+    o.local=merge(initial(),s,o.local);
+    if(!phone)for(const entry of safeDays(localArray('journal-v1')))queue(o,{...entry,route:false});
+    if(!persist(o))throw error(0,'Storage is full. Originals kept.');
+    // Claim guest data once, so it cannot migrate again to the next login.
+    keep('saved',[]);keep(planStorageKey,[]);keep('device-settings-v1',null);keep('waits',{});
+    if(!phone)keep('journal-v1',[]);
+    o.claimed=true;o.unclaimed=0;
+    refresh(o.local);persist();showSettings();schedule();
+  }
+  function shareLine(){
+    const o=owner;
+    return o?.storageError?'Device storage is full':status||(o?.enabled?'Sync on':'Sync off');
+  }
+  function statusRow(){
+    if(!owner)return '';
+    const earlier=!panel&&!linking&&unclaimed().exists;
+    return `<div class="syncRow"><button class="syncAbout" data-action="syncSettings">
+      <span>Account sync</span><small class="syncState" role="status">${esc(shareLine())}</small></button>
+      ${switchButton()}</div>${earlier?btn('syncSettings',phone?'Review earlier iPhone data':'Review earlier browser data','','textlink syncEarlier'):''}`;
+  }
+  function switchButton(){
+    const on=owner?.enabled||owner?.toggle===true;
+    return `<button type="button" class="syncToggle" data-action="syncToggle" role="switch" aria-label="Sync ski data across devices" aria-checked="${!!on}"><span></span></button>`;
+  }
+  function settingsBody(){
+    const o=owner;
+    const when=o.last?new Date(o.last).toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'';
+    const earlier=unclaimed();
+    return `<section id="syncSheet">
+      <div class="syncRow"><div class="syncAbout"><strong>Automatic sync</strong><small class="syncState" role="status">${esc(shareLine())}</small></div>${switchButton()}</div>
+      <p>Your ski days, exact GPS routes, lift wait history, favorites, saved plans and settings follow this account.</p>
+      <p>Turn off to pause on all devices. Existing copies stay saved. New changes sync when you turn it back on.</p>
+      <p>GPS routes stay private. Friend sharing has its own controls.</p>
+      ${!panel?`<div class="syncFacts"><span>${history().length} ski days · ${o.local.saved.length} favorites</span>${when?`<small>Last sync ${esc(when)}</small>`:''}</div>
+        ${o.enabled||o.toggle!==null?btn('syncNow','Sync now','','btn wide'):''}
+        ${earlier.exists?`<h3>${earlierText}</h3><p>${earlier.count} earlier ski days · ${earlier.s.saved.length} favorites · ${earlier.s.plans.length} plans${earlier.s.lines.length?' · '+earlier.s.lines.length+' lift waits':''}. Add these and local preferences only if they belong to you.${phone?' This includes exact GPS routes.':''}</p>
+        ${btn('syncClaim','Add earlier data to my account','','btn wide')}`:''}`:''}
+      ${btn('syncBack','Back to account','','textlink wide')}
+    </section>`;
+  }
+  function showSettings(){
+    if(owner)modal('Account sync',settingsBody());
+    else back();
+  }
+  const back=()=>phone?phoneSettings():openCrew();
+  function render(){
+    document.querySelectorAll('.syncState').forEach(el=>{if(el.textContent!==shareLine())el.textContent=shareLine()});
+    document.querySelectorAll('.syncToggle').forEach(el=>el.setAttribute('aria-checked',String(!!(owner?.enabled||owner?.toggle===true))));
+    if($('modal').open&&document.querySelector('#syncSheet')){
+      const top=$('modal').scrollTop,a=document.activeElement?.dataset?.action;
+      const html=owner?settingsBody():'';
+      if(!owner)$('modal').close();
+      else if($('syncSheet')._syncText!==html){
+        $('syncSheet').outerHTML=html;
+        if($('syncSheet'))$('syncSheet')._syncText=html;
+        $('modal').scrollTop=top;
+        if(a)document.querySelector('#syncSheet [data-action="'+a+'"]')?.focus({preventScroll:true});
+      }
+    }
+    const days=history();
+    if(phone){
+      if(nativeApp)post('syncHistory',{key:owner?.key||'',enabled:!!owner?.enabled,
+        status:owner?shareLine():'',earlier:owner?.unclaimed||0,days:days.map(d=>({...d,pending:owner.pending.some(p=>p.id===d.id)}))});
+      if($('modal').open&&document.querySelector('#phoneAccount')&&!!owner!==!!document.querySelector('#phoneAccount .syncRow'))phoneSettings();
+    }else if(github){
+      $('crewButton').classList.toggle('connected',!!owner);
+      $('crewButton').setAttribute('aria-label',owner?'Account and friends, signed in':'Account and friends');
+      if(crewVisible()&&crewState.screen==='account')paintCrew();
+    }
+    const signature=JSON.stringify([owner?.key,!!owner?.enabled,owner?.unclaimed,days,owner?.pending.map(d=>d.id)]);
+    if(signature===lastHistory)return;
+    lastHistory=signature;
+    if(!phone)refreshJournal();
+    if(!live&&S.tab==='day'&&!S.selected){
+      const top=$('panel').querySelector('.scroll')?.scrollTop||0;
+      if(!track||track.syncOwner||!document.querySelector('#progress'))dayPanel();
+      const scroll=$('panel').querySelector('.scroll');if(scroll)scroll.scrollTop=top;
+    }
+  }
+  function refreshJournal(){
+    for(const el of document.querySelectorAll('.skiJournal')){
+      const expanded=new Set([...el.querySelectorAll('.skiEntry[open]')].map(x=>x.dataset.id));
+      const body=el.parentElement,pos=body.scrollTop;
+      const focus=document.activeElement,action=focus?.dataset?.action,value=focus?.dataset?.v;
+      el.outerHTML=journalHTML();
+      for(const child of body.querySelectorAll('.skiEntry'))if(expanded.has(child.dataset.id))child.open=true;
+      body.scrollTop=pos;
+      if(action)Array.from(body.querySelectorAll('button')).find(x=>x.dataset.action===action&&x.dataset.v===value)?.focus({preventScroll:true});
+    }
+  }
+  function dayFromTrack(t,analysis){
+    const stamp=t.points.find(p=>Number.isFinite(p[3])&&p[3]>0)?.[3],time=stamp||Date.now();
+    return summary({id:t.syncId||Math.floor(time)+'-'+t.points.length+'-'+Math.round(analysis.distance),
+      t:time,m:Math.round(analysis.distance),down:analysis.valid?Math.round(analysis.vertical):null,runs:analysis.valid?analysis.runs:null,
+      seconds:Math.round(analysis.seconds)||0,avg:analysis.avgSpeed??null,best:analysis.topSpeed??null,route:true,undated:!stamp});
+  }
+  async function saveTrack(t=track,analysis=stats){
+    const o=owner;
+    if(!o||!t||t.recordOwner&&t.recordOwner!==o.key||t===live||t.source==='sample'||t.source==='recording'||t.points.length<2||t.syncOwner&&t.syncOwner!==o.key)return;
+    const item=dayFromTrack(t,analysis);
+    if(!item||!t.points.every(p=>p[3]==null||p[3]>0&&p[3]<=Date.now()+300000)){toast('Check the date and measurements in this track.');return}
+    if(o.removed.includes(item.id)||o.deleting.includes(item.id)){toast('This recording was removed from your account.');return}
+    // Opening a previously exported phone GPX must not add a second ski day.
+    const original=history().find(d=>d.route&&Math.abs(d.t-item.t)<=1&&Math.abs(d.m-item.m)<2);
+    if(original&&original.id!==item.id){
+      const previous=await routeRead(o,original.id);
+      if(o!==owner)return;
+      if(previous?.length===t.points.length&&previous.every((p,i)=>Math.abs(p[0]-t.points[i][0])<1e-6&&Math.abs(p[1]-t.points[i][1])<1e-6)){
+        t.syncId=original.id;t.syncOwner=o.key;
+        if(track===t)dayPanel();
+        toast('This ski day is already saved.');return;
+      }
+    }
+    const points=t.points.map(([lat,lon,z,ms,split])=>[lat,lon,z??null,ms??null,!!split]);
+    t.syncId=item.id;t.syncOwner=o.key;
+    const saved=await routeWrite(o,item.id,points,true);
+    if(!saved&&!o.enabled){
+      inMemory.delete(routeKey(o,item.id));t.syncId=null;
+      toast('Storage unavailable. Export a GPX to keep your route.');return;
+    }
+    if(o!==owner)return;
+    if(saved&&!o.downloads.includes(item.id))o.downloads.push(item.id);
+    queue(o,item);persist();render();
+    if(!saved)toast('Keep Fallline open until synced, or export your GPX.');
+    if(o.enabled)schedule(30);
+  }
+  function saveButton(){
+    if(!owner||live||!track||track.source==='sample'||track.source==='recording'||track.points.length<2)return '';
+    const d=history().find(x=>x.id===track.syncId);
+    if(d?.route){
+      const pending=owner.pending.some(x=>x.id===d.id);
+      return `<p class="journalSave journalSaved">${icon('check',17)}${pending?(owner.enabled?'Waiting to sync':earlierText):'Saved to your account'}</p>`;
+    }
+    return btn('syncSave',icon('plus',17)+(owner.enabled?'Save day &amp; GPS route':'Save day on this device'),'','btn wide journalSave');
+  }
+  async function openDay(id){
+    const o=owner,d=history().find(x=>x.id===id);
+    if(!o||!d?.route)return;
+    if(live){toast('Finish recording before opening another day.');return}
+    if(track?.source==='local'&&!track.syncId){toast('Export or close the current session first.');return}
+    let points=await routeRead(o,id);
+    if(!points&&o.enabled){
+      const r=await request({action:'route',key:o.key,epoch:o.epoch,id});
+      points=r.points;
+      if(o===owner&&o.enabled&&await routeWrite(o,id,points,false)){
+        if(!o.downloads.includes(id))o.downloads.push(id);persist();
+      }
+    }
+    if(o!==owner||live||!history().some(x=>x.id===id))return;
+    if(!points){toast(o.enabled?'Connect to download this route.':'Turn on sync to download this route.');return}
+    pauseReplay();
+    if($('modal').open)$('modal').close();
+    const day={name:pt(d.t,{month:'long',day:'numeric',year:'numeric'}),source:'history',timed:points.every(p=>Number.isFinite(p[3])),
+      syncOwner:o.key,syncId:id,points};
+    activityData(day);
+    // Preserve the original recorder's totals, including its speed estimator.
+    const totals={distance:d.m,seconds:d.seconds,avgSpeed:d.avg,topSpeed:d.best,vertical:d.down??0,runs:d.runs??0};
+    Object.assign(stats,totals);Object.assign(stats.timeline.at(-1),totals);
+    changeTab('day');
+  }
+  function remove(id,confirmed=false){
+    const o=owner,d=history().find(x=>x.id===id);
+    if(!o||!d)return;
+    if(!confirmed){
+      modal('Remove this ski day?',`<p>${esc(pt(d.t,{month:'long',day:'numeric',year:'numeric'}))} · ${km(d.m)}</p>
+        <p>${o.enabled?'The saved day and its GPS route will be removed from your account and synced history.':'This removes the local copy. The account copy will be removed when you resume sync.'} Exported files are kept.</p>
+        <div class="two">${btn('syncCancelRemove','Cancel')}${btn('syncRemoveDay','Remove',id,'btn danger')}</div>`);
+      return;
+    }
+    o.pending=o.pending.filter(x=>x.id!==id);
+    if(!o.deleting.includes(id))o.deleting.push(id);
+    o.downloads=o.downloads.filter(k=>k!==id);
+    if(!persist()){toast('Check device storage and try again.');return}
+    routeClear(o,id);
+    if(!live&&track?.syncId===id){pauseReplay();activityData(null)}
+    render();schedule(20);
+    if(!phone&&$('modal').open)showJournal();
+  }
+  // Use first-party sign-in (including Apple), then return to the original
+  // GitHub page. Only a one-use, verifier-bound code appears in the fragment.
+  const flowKey='ff-map-auth-v1',linkKey='ff-map-link-v1';
+  function rememberFlow(value){
+    if(value)sessionStorage.setItem(flowKey,JSON.stringify({...value,expires:Date.now()+900000}));
+    else sessionStorage.removeItem(flowKey);
+  }
+  function flow(){
+    try{
+      const x=JSON.parse(sessionStorage.getItem(flowKey));
+      if(x?.expires>Date.now())return x;
+      rememberFlow(null);
+    }catch{}
+    return null;
+  }
+  async function startLink(signup=false){
+    if(!github)return;
+    if(live||track&&!track.syncId&&track.source!=='sample'){
+      toast('Save or close your open session before signing in.');return;
+    }
+    const verifier=encode(crypto.getRandomValues(new Uint8Array(32)));
+    const challenge=encode(await crypto.subtle.digest('SHA-256',bytes(verifier)));
+    rememberFlow({verifier,page:S.tab});
+    location.assign(ACCOUNT_SITE+'/#'+(signup?'joinMap':'linkMap')+'-'+challenge);
+  }
+  function resumeLink(){
+    if(!hosted||panel)return '';
+    const intent=location.hash.match(/^#(linkMap|joinMap)-([\w-]{43})$/);
+    if(intent){
+      try{rememberFlow({challenge:intent[2]})}catch{}
+      linking=intent[2];
+      return intent[1]==='joinMap'?'#signup':'#account';
+    }
+    if(location.search==='?account=1'||location.search==='?account=failed')linking=flow()?.challenge;
+    return '';
+  }
+  function linkView(){
+    if(!linking||!hosted||!owner)return '';
+    return `<div class="syncConnect"><h3>Continue as ${esc(owner.name)}</h3>
+      <p>Connect this browser to your private Fallline history on the GitHub map. ${owner.enabled?'Days, exact GPS routes, saved runs and settings will sync automatically.':'Sync is off. You can turn it on later.'}</p>
+      ${switchButtonLine()}${btn('syncAuthorize','Return to the map','','btn primary wide')}
+      ${btn('syncCancel','Stay here','','textlink wide')}</div>`;
+  }
+  function switchButtonLine(){return `<div class="syncRow"><strong>Automatic sync</strong>${switchButton()}</div>`}
+  async function approve(){
+    if(!linking||!hosted||!owner||owner.toggle!==null)return;
+    const o=owner,challenge=linking;
+    const res=await request({action:'link',key:o.key,challenge});
+    if(o!==owner||!code(res.code)||linking!==challenge)return;
+    linking=null;rememberFlow(null);
+    location.replace(githubURL+'#connected-'+res.code);
+  }
+  async function forgetLink(){
+    const old=tabLink;tabLink=null;
+    try{
+      const saved=await storage('get',linkKey);
+      if(!saved||saved.id===old?.id){
+        await storage('delete',linkKey);
+        localStorage.removeItem('ff-map-session');
+      }
+    }catch{}
+  }
+  async function finishLink(){
+    if(!github)return;
+    let dest='';
+    const match=location.hash.match(/^#connected-([\w-]{43})$/);
+    if(match){
+      historyReplace();
+      const v=flow();
+      rememberFlow(null);
+      if(!code(v?.verifier))throw error(401,'Open Account and sign in again.');
+      const pair=await crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},false,['sign','verify']);
+      const publicKey=encode(await crypto.subtle.exportKey('raw',pair.publicKey));
+      const grant=await request({action:'exchange',code:match[1],verifier:v.verifier,publicKey});
+      tabLink={key:pair.privateKey,id:grant.link,offset:grant.now-Date.now(),deadline:grant.deadline};
+      try{await storage('put',linkKey,tabLink);localStorage.setItem('ff-map-session',tabLink.id)}
+      catch{toast('Signed in for this tab. Allow site storage to stay signed in.')}
+      dest=v.page;
+    }else{
+      tabLink=await storage('get',linkKey).catch(()=>null);
+    }
+    if(!tabLink)return;
+    if(tabLink.deadline<=Date.now()+tabLink.offset)throw error(401);
+    const active=tabLink;
+    let info;
+    try{info=await request({action:'identify'})}
+    catch(e){
+      if(e.status!==401&&active.profile&&active===tabLink){bind(active.profile);status='Offline · will retry';render()}
+      throw e;
+    }
+    if(active!==tabLink)return;
+    active.profile={...field(info,['name','key','epoch','enabled'])};
+    try{await storage('put',linkKey,active)}catch{}
+    bind(info);
+    if(match){
+      if(['day','plan','map'].includes(dest))changeTab(dest);
+      toast(info.enabled?'Signed in · Sync is on':'Signed in · Sync is off');
+    }
+  }
+  function historyReplace(){try{window.history.replaceState(null,'',location.pathname)}catch{}}
+  function mapAccount(){
+    if(!github)return '';
+    if(owner){
+      return `<section class="mapIdentity"><h3>${esc(owner.name)}</h3>${statusRow()}
+        ${btn('syncHistory','Ski history'+icon('nextCam',17),'','accountLink')}
+        <a class="accountLink" href="${ACCOUNT_SITE}/#account" target="_blank" rel="noopener">Profile &amp; friends${icon('nextCam',17)}</a>
+        ${privacyLink()}${btn('syncLogout','Sign out','','accountLink')}</section>`;
+    }
+    return `<div class="syncConnect"><h3>Take your ski days with you</h3>
+      <p>${expired?'Sign in again to reconnect. ':''}Sync favorites, plans, settings and private history, including exact GPS routes. You can turn this off.</p>
+      ${btn('syncLogin','Sign in','','btn primary wide')}
+      ${btn('syncSignup','Create account','','ffText wide')}
+      <p class="fine">Use the same Apple account or Fallline username on both devices.</p></div>`;
+  }
+  function connectedProfile(profile){
+    if(!hosted||!profile?.sync)return false;
+    bind({...profile.sync,name:profile.name,key:profile.key});
+    return true;
+  }
+  function nativeEvent(name,payload){
+    if(name==='syncReply'){
+      const f=phoneRequests.get(payload.ticket);
+      phoneRequests.delete(payload.ticket);if(f)f(payload);
+    }else if(name==='syncIdentity'){
+      if(payload?.key){bind(payload);schedule(10)}
+      else detach(!!payload?.deleted);
+    }else if(name==='syncChanged')schedule(50);
+    else if(name==='syncHistoryOpen')act('syncOpen',payload).catch(()=>toast('Connect to open this route.'));
+    else if(name==='syncDeleted')remove(payload,true);
+    else if(name==='syncSettings')showSettings();
+  }
+  async function act(a,v){
+    switch(a){
+      case 'syncSettings':showSettings();break;
+      case 'syncBack':back();break;
+      case 'syncToggle':flip();break;
+      case 'syncNow':if(owner)status='Checking for changes…';render();await run();break;
+      case 'syncLogin':case 'syncSignup':await startLink(a==='syncSignup');break;
+      case 'syncAuthorize':await approve();break;
+      case 'syncCancel':linking=null;rememberFlow(null);schedule(0);back();break;
+      case 'syncLogout':
+        if(!github)return;
+        try{await request({action:'logout'})}catch(e){if(e.status!==401)throw e}
+        await forgetLink();detach();back();break;
+      case 'syncClaim':await claim();break;
+      case 'syncOpen':await openDay(v);break;
+      case 'syncSave':await saveTrack();break;
+      case 'syncHistory':if(!phone)showJournal();break;
+      case 'syncRemove':remove(v);break;
+      case 'syncRemoveDay':remove(v,true);break;
+      case 'syncCancelRemove':if(!phone)showJournal();break;
+    }
+  }
+  function dispatch(a,v,b){
+    if(b)b.disabled=true;
+    act(a,v).catch(e=>{
+      if(e.status===401){expired=true;if(github)forgetLink();detach()}
+      toast(a==='syncOpen'?'Connect to open this route.':a==='syncLogout'?'Still signed in. Reconnect to sign out.':
+        a==='syncClaim'?'Couldn’t add earlier data. Originals kept.':'Check your connection and try again.');
+    }).finally(()=>{if(b)b.disabled=false});
+  }
+  function start(){
+    if(github){
+      const reconnect=()=>{
+        if(initializing)return;
+        initializing=true;
+        finishLink().catch(async e=>{
+          if(e.status===401){await forgetLink();expired=true;detach()}
+          else if(tabLink)status='Offline · will retry';
+          if(location.hash.startsWith('#connected-')||expired)toast('Open Account to reconnect.');
+        }).finally(()=>{initializing=false});
+      };
+      reconnect();
+      window.addEventListener('storage',e=>{
+        if(e.key==='ff-map-session'&&e.newValue!==tabLink?.id){
+          tabLink=null;detach();if(e.newValue)reconnect();
+        }
+      });
+      window.addEventListener('online',()=>{if(!owner)reconnect()});
+      window.addEventListener('pageshow',e=>{if(e.persisted&&!owner)reconnect()});
+      window.addEventListener('hashchange',()=>{if(location.hash.startsWith('#connected-'))reconnect()});
+    }
+    if(!panel&&!owner)refresh(guestSettings());
+    // Foreground only. Neither live fixes nor a track in progress are uploaded.
+    window.addEventListener('online',()=>schedule(0));
+    window.addEventListener('pageshow',()=>schedule(40));
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden)schedule(40)});
+    setInterval(()=>{if(owner&&!document.hidden&&!busy)schedule(80)},30000);
+  }
+  return {start,bind,detach,timerKey,connectedProfile,nativeEvent,run,schedule,dispatch,settingsChanged,history,saveTrack,
+    saveButton,statusRow,mapAccount,resumeLink,linkView,openDay,refreshJournal,
+    get account(){return owner},get hosted(){return hosted},get github(){return github},get panel(){return panel},
+    get active(){return !!owner},get enabled(){return !!owner?.enabled},get key(){return owner?.key||''}};
+}
+/* End library.js */
+const skiLibrary=createSkiLibrary(false);
 for(const n of document.querySelectorAll('[data-icon]'))n.outerHTML=icon(n.dataset.icon);
 window.falllineNative=(name,payload)=>{
   if(name==='snow'||name==='snowError'){snowMap.receive(name==='snow'?payload:null);return}
@@ -12692,13 +13580,14 @@ window.falllineNative=(name,payload)=>{
   const fn={plans:importPlans,report:applyReport,reportError,track:importTrack,position:locationFix,failed:locationError,notice:toast}[name];
   if(fn)fn(payload);
 };
-if(timing&&(!Number.isSafeInteger(timing.id)||!byId[timing.id]?.lift||!localTime(timing.t)||timing.t>Date.now()||Date.now()-timing.t>7200000)){timing=null;keep('timing',null)}
+if(timing&&(!Number.isSafeInteger(timing.id)||!byId[timing.id]?.lift||!localTime(timing.t)||timing.t>Date.now()||Date.now()-timing.t>7200000)){timing=null;keep(skiLibrary.timerKey(),null)}
 relief.onload=()=>{resizeMap();draw()};relief.src=RELIEF;
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){resizeMap();draw();updateClocks()}});
 matchMedia('(min-width:736px)').addEventListener('change',()=>{setExpanded(false);resizeMap()});
 new ResizeObserver(resizeMap).observe(canvas);
 setInterval(updateClocks,500);
 changeTab('map');resizeMap();
+skiLibrary.start();
 if(location.hash==='#history'||location.hash==='#day'){
   changeTab('day');
   if(location.hash==='#history'&&!matchMedia('(min-width:901px) and (min-height:526px)').matches)showJournal();

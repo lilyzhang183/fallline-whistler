@@ -104,15 +104,24 @@ If you're outside the mapped area, the bar explains the coverage limit. If acces
 
 ## Data and privacy
 
-Open [Account → Data & privacy](https://fallline-whistler.cleverbarge9.chatgpt.site/#privacy) to see who can currently see your location and favorites. Stop individual shares or all location sharing. The blue dot, recording and sharing are separate. Use **Profile** to manage your account and **Ski days** for saved summaries.
+Open [Account → Data & privacy](https://fallline-whistler.cleverbarge9.chatgpt.site/#privacy) to see who can currently see your location and favorites. Stop individual shares or all location sharing. The blue dot, recording and sharing are separate. Use **Profile** to manage your account and **Ski days** for your private history.
 
 **Feedback & training** prepares a message and an optional training permission on this device. Permission starts off for each export. Preview the two fields before sharing or downloading. Fallline attaches no profile, GPS or activity data. Leave personal details out of your message. Only the recipient you choose receives your feedback. The app has no automatic feedback upload or training service.
 
 ## Account and friends
 
-Open [Fallline accounts](https://fallline-whistler.cleverbarge9.chatgpt.site/#account) or use the account icon on the GitHub map. The hosted app has the same terrain and live reports. Sign in with a Fallline username and password or [create an account](https://fallline-whistler.cleverbarge9.chatgpt.site/#signup). Choose a unique username, including short names or non-Latin characters. Capitalization and leading or trailing spaces don’t distinguish names. Passwords take 6–128 characters. Six digits work, including a leading zero. A longer, unique password is safer. Friends initially see your username or “Skier” for email-like, long or unsupported display names. You can change the display name in **Profile**. Preferences and favorites sync on the account site. The GitHub copy keeps its data in that browser. **Bring my data to Fallline** lets you review a copy of favorites, settings and a completed day summary before saving it on the account site.
+Open [Fallline accounts](https://fallline-whistler.cleverbarge9.chatgpt.site/#account) or use the account icon on the GitHub map. The hosted app has the same terrain and live reports. Sign in with a Fallline username and password or [create an account](https://fallline-whistler.cleverbarge9.chatgpt.site/#signup). Choose a unique username, including short names or non-Latin characters. Capitalization and leading or trailing spaces don’t distinguish names. Passwords take 6–128 characters. Six digits work, including a leading zero. A longer, unique password is safer. Friends initially see your username or “Skier” for email-like, long or unsupported display names. You can change the display name in **Profile**. Use the same sign-in method and account each time. Apple and a separately created username are distinct identities.
 
-[Delete Fallline profile](https://fallline-whistler.cleverbarge9.chatgpt.site/#delete-account) opens a confirmation screen after sign-in. Deleting your account removes your login, sessions, profile, friendships, saved preferences, shared locations and online day summaries. It keeps local recordings and exported files. You can reuse a deleted username. Apple and Google buttons appear on the hosted sign-in and registration screens when the corresponding [provider setup](service/PROVIDERS.md) is active.
+### Sync between iPhone and the web
+
+1. Sign in to Fallline on iPhone. On the [web map](https://lilyzhang183.github.io/fallline-whistler/), choose **Account → Sign in**, use the same Apple Account or Fallline username, then choose **Return to the map**.
+2. Sync starts automatically for signed-in accounts. Finished ski days, exact GPS tracks and times, lift wait history, saved runs and lifts, saved plans, map layers and planning preferences follow your account. Running timers and recordings in progress stay on the original device.
+3. Open **Account → Account sync** to see the status, check for changes or turn off **Automatic sync** across the account. Turning it off keeps existing copies. If offline, this device pauses immediately and sends the request when it reconnects. Turning it back on includes changes saved while paused.
+4. Older recordings, favorites and guest data may predate sign-in. On each original device, use **Add earlier data to my account** once if the data belongs to you. This includes the exact GPS routes saved by the iPhone. An older browser summary has no stored GPS coordinates.
+
+Sync checks for changes when Fallline opens, reconnects or returns to the foreground, and about every 30 seconds while visible. Keep Fallline open until **Synced** appears before switching devices or clearing storage. Finished GPS routes stay private. The location dot and friend sharing have separate controls.
+
+[Delete Fallline profile](https://fallline-whistler.cleverbarge9.chatgpt.site/#delete-account) opens a confirmation screen after sign-in. Deleting your account removes your login, sessions, profile, friendships, saved preferences, shared locations, saved plans, lift wait history, online ski days and GPS routes. Export any recordings you need before deleting the account. Copies in Files are kept. You can reuse a deleted username. Apple and Google buttons appear on the hosted sign-in and registration screens when the corresponding [provider setup](service/PROVIDERS.md) is active.
 
 Save your one-time recovery code privately when you create your account. Use **Forgot password?** with that code and your username to set a new password. A change or reset replaces the recovery code, ends location sharing and signs out other devices. There is no email reset. If your original profile is still signed in on this device, use **Keep my existing profile** to attach a username and password. New registrations do not inherit your previous profile.
 
@@ -121,7 +130,7 @@ Save your one-time recovery code privately when you create your account. Use **F
 3. Each person chooses whether to share their favorite runs and whether to share their position. Both start off. Lift favorites, preferences, raw routes and private day summaries are excluded from friend views.
 4. **Share for 1 hr** sends a temporary GPS pin near Whistler Blackcomb while the browser is visible. Hiding the page or tapping Stop ends updates. The latest fix replaces the previous one. Pins expire after at most two minutes without an update. The server clears stale coordinates on later account access. The app checks friends about every 15 seconds. A pin may be inaccurate or out of date.
 
-Use **Profile** to rename, sign out or delete your Fallline data. The map sends no GPS data to the conditions service. Full recordings stay local. Choose **My day → History** during a completed session to access the separate account copy option. Review the transfer before confirming. Account sync requires network access.
+Use **Profile** to rename, sign out or delete your account. The public conditions service receives no GPS coordinates from Fallline. Sharing a location or favorite runs with a friend requires a separate choice.
 
 ## Checking conditions
 
@@ -163,13 +172,13 @@ Keep the app in the foreground for guidance. It pauses when the route match, rep
 
 **Plan a lap → Resort report** checks current departures against Pacific time each minute and recalculates when conditions change. The planner uses reported lift hours as an estimated operating window, checks last exits and warns when it cannot find a mapped return to the valley under your settings. Check the status and timestamp before relying on a preview. For a planning example, choose **Assume all open** and go from Roundhouse Lodge to 7th Heaven summit. This mode ignores closures, operating hours and reported waits.
 
-Saved plans stay in the browser. **Plan a lap → Saved → Export plans** exports all saved plans together. The browser needs the screen awake and the tab visible for GPS recording. A hidden tab or a gap of 30 seconds without reliable GPS starts a new segment so the missing section does not count as a run. Export your GPX before closing the tab. A GPX can include private location data.
+Guest plans stay in this browser. Signed-in plans follow your sync setting. **Plan a lap → Saved → Export plans** exports all saved plans together. The browser needs the screen awake and the tab visible for GPS recording. A hidden tab or a gap of 30 seconds without reliable GPS starts a new segment so the missing section does not count as a run. Export your GPX before closing the tab. A GPX can include private location data.
 
 ## Ski history
 
-[My day](https://lilyzhang183.github.io/fallline-whistler/#day) puts GPX import and [History](https://lilyzhang183.github.io/fallline-whistler/#history) together on a computer. On a phone, tap **History**. In the iPhone app, open **My day → Saved days**, select a recording, and choose **Save GPX to Files**. Import that file on the web to replay it.
+Open [My day → History](https://lilyzhang183.github.io/fallline-whistler/#history) on the website or **My day → Saved days** on iPhone. Expand a day to see distance, vertical, runs, time and speed. Choose **Open route** to replay a saved track. A summary without points can only show statistics. If you kept the original GPX, open **My day → Import GPX** and choose **Save day & GPS route**. Imported files remain local until you choose to save them.
 
-Choose **Save summary in this browser** to keep a completed session’s stats. There is no automatic sync. The summary excludes coordinates. Expand a row for time and speed, or choose **Remove summary**. Times are Pacific. For undated files, the displayed date is the import date. Clearing site data removes this history. Keep your original GPX files to replay the routes.
+As a guest, use **Save summary in this browser** for stats only. Times are Pacific. An undated file uses the import date. Clearing browser data removes guest history and unsynced changes. Keep your original GPX files.
 
 ## Speed and locked-screen recording
 
