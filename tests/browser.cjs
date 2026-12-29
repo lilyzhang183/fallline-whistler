@@ -48,7 +48,7 @@ function readApp(path) {
   return {script, snapshot};
 }
 
-function boot(app, {cache = new Map(), now = app.snapshot.time + 20*3600000, hash = '', local = false, hidden = false} = {}) {
+function boot(app, {cache = new Map(), now = app.snapshot.time + 20*3600000, hash = '', local = false, hidden = false, hosted = false} = {}) {
   const clock = {now}, timers = new Map(), requests = [], elements = new Map();
   let seq = 0;
   const addTimer = (fn, delay = 0, repeat = false) => {
@@ -81,7 +81,7 @@ function boot(app, {cache = new Map(), now = app.snapshot.time + 20*3600000, has
   });
   const context = vm.createContext(Object.assign(events(), {
     document, navigator: {maxTouchPoints: 0, onLine: true}, devicePixelRatio: 1, innerWidth: 1250, innerHeight: 800,
-    location: new URL((local ? 'file:///Fallline.html' : 'https://test.invalid/Fallline/') + hash),
+    location: new URL((local ? 'file:///Fallline.html' : hosted ? 'https://fallline-whistler.cleverbarge9.chatgpt.site/' : 'https://test.invalid/Fallline/') + hash),
     localStorage: {
       getItem: k => cache.get(k) ?? null, removeItem: k => cache.delete(k),
       setItem: (k, v) => cache.set(k, String(v))

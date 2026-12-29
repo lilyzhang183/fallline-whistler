@@ -2,7 +2,18 @@
 
 **[Open Fallline](https://lilyzhang183.github.io/fallline-whistler/)** · [Plan with everything open](https://lilyzhang183.github.io/fallline-whistler/#plan) · [Explore slope angles](https://lilyzhang183.github.io/fallline-whistler/#slopes)
 
-An independent ski planner for Whistler and Blackcomb. Open the link in Safari on iPhone or in a desktop browser. No sign-in is required.
+An independent ski planner for Whistler and Blackcomb. Open the link in Safari on iPhone or in a desktop browser. The public map and planner work without signing in.
+
+## Account and friends
+
+Open [Fallline accounts](https://fallline-whistler.cleverbarge9.chatgpt.site/#account) or use the people icon on the GitHub map. The hosted app has the same terrain and live reports. Sign in with ChatGPT and choose a display name. Preferences and favorites sync on the account site. The GitHub copy keeps its data in that browser. **Bring my data to Fallline** lets you review a copy of favorites, settings and a completed day summary before saving it on the account site.
+
+1. Open **Friends → Invite a friend**. Send the one-use code privately. It expires in 15 minutes.
+2. Your friend signs in, creates a profile and chooses **Enter a code**. Check the name and approve their request.
+3. Each person chooses whether to share their favorite runs and whether to share their position. Both start off. Lift favorites, preferences, raw routes and private day summaries are excluded from friend views.
+4. **Share for 1 hr** sends a temporary GPS pin near Whistler Blackcomb while the browser is visible. Hiding the page or tapping Stop ends updates. The latest fix replaces the previous one. Pins expire after at most two minutes without an update. The server clears stale coordinates on later account access. The app checks friends about every 15 seconds. A pin may be inaccurate or out of date.
+
+Use **Profile** to rename, sign out or delete your Fallline data. The map sends no GPS data to the conditions service. Full recordings stay local. **My day → Save day summary** saves only time, distance, descent, runs and speed stats to your account. Account sync requires network access.
 
 ## Checking conditions
 
@@ -20,7 +31,7 @@ The report covers lift operations, available wait times, trail status and groomi
 
 ## Reading the map
 
-Open runs have a continuous light blue line with a dark edge. Groomed open runs have a striped teal line. Closed runs use dashed red lines. Closed areas use red hatching. **Map layers → Difficulty colors** switches the trails back to difficulty colors. A closure takes priority over grooming.
+Open runs have a continuous light blue line with a dark edge. Groomed open runs have a striped teal line. Closed runs use dashed red lines. Closed lifts have solid orange cables with × markers. Map layers can hide either separately. Closed areas use red hatching. **Map layers → Difficulty colors** switches the trails back to difficulty colors. A closure takes priority over grooming.
 
 **Explore → Bowls** groups reports by bowl. Tap an outline to see median slope, the slope reached by the steepest 10% of samples and the sampled elevation range. Tap again within the area, or use **Inspect bowl slopes**, to check an individual spot. The 25 m terrain grid can miss abrupt changes. Estimates describe the ground, and the pitch along a particular ski line may differ.
 
@@ -32,8 +43,14 @@ The map includes 16 bowls linked to the resort report and six more under **No re
 
 Saved plans stay in the browser. **Plan a lap → Saved → Export plans** exports all saved plans together. The browser needs the screen awake and the tab visible for GPS recording. A hidden tab or a gap of 30 seconds without reliable GPS starts a new segment so the missing section does not count as a run. Export your GPX before closing the tab. A GPX can include private location data.
 
+## Speed and locked-screen recording
+
+**My day** shows horizontal GPS speed, moving average and a sustained top speed from intervals of at least four seconds. Speed and distance can include lift rides. The browser offers **Keep screen awake** on supported devices while you record. A locked phone can suspend a browser tab.
+
+For a locked screen, install the [native iPhone project](https://github.com/lilyzhang183/fallline-whistler/tree/main/ios) from Xcode, start recording in the app and allow location access. See the [setup and walk test](https://github.com/lilyzhang183/fallline-whistler/blob/main/ios/README.md). This is source code for a personal build. The native recorder keeps GPX on the phone and uses its own speed estimates. Export to Files and import in the hosted app to save a private summary. Friend pins are a foreground browser feature.
+
 ## Hosting
 
 GitHub Pages serves the map and planner from `index.html` on the `gh-pages` branch. A separate Fallline service reads the resort's public status page and returns just the report data. The browser requests the same URL for everyone, without including GPS tracks, saved plans or cookies. The service may reuse a response for up to a minute. See the app for terrain and map credits.
 
-The `main` branch also includes the conditions adapter and the offline tests. The hosted worker calls `conditions(request)` from `service/conditions.mjs` at `/api/conditions`. It accepts no user-configured upstream URL. To run the tests with Node.js 20 or newer, use `node --test tests/*test.cjs` from the repository root.
+The `main` branch also includes the conditions adapter and the offline tests. The hosted worker calls `conditions(request)` from `service/conditions.mjs` at `/api/conditions`. It accepts no user-configured upstream URL. The account worker calls `accountAPI(request,env)` in `service/social.mjs` only on the hosted origin. It relies on Sites authentication and its D1 binding. A standalone server must authenticate visitors and strip incoming client identity headers before using this handler. The schema is in `service/0000_skiers.sql`. Run the offline tests on Node.js 24 or newer with `node --test tests/*test.cjs service/server-tests.mjs`.
