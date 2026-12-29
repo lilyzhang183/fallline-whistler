@@ -4,9 +4,17 @@
 
 An independent ski planner for Whistler and Blackcomb. Open the link in Safari on iPhone or in a desktop browser. The public map and planner work without signing in.
 
+## Switch map views
+
+The top row keeps **Trails**, **Snow**, **Weather**, **Cams** and **Slopes** in the same order. The dark blue button shows the active view. **Plan** and **My day** stay beside the map controls.
+
+Select a run in **Trails**, tap **Snow** and choose **Lower** where available. Switch to **Weather** to see hourly readings for that section. In **Cams**, open the nearby camera and choose **Back to pin**. The tilted map keeps your zoom and location. **Slopes** uses an overhead map and carries the same terrain point. Selecting a new point replaces the old pin.
+
+Open **Snow report** for resort totals and the forecast freezing level. In **Weather**, the Whistler list shows resort stations. Teal pins with ~ show Blackcomb model estimates when recent data is available. A camera image loads when you select a camera.
+
 ## Snow quality estimates
 
-Open [Snow feel](https://lilyzhang183.github.io/fallline-whistler/#quality) or choose **Snow & cams → Snow feel**. Compare Whistler Peak, Roundhouse, Pig Alley, Whistler Village, Rendezvous, Glacier Creek and Blackcomb Base. Tap the terrain for a local estimate, including off marked runs. From a run, open **Snow & cams** to switch between **Upper**, **Middle** and **Lower** where available. These sample 10%, 50% and 90% of the longest mapped section. It must span at least 180 m with at least 75 m of fall between the samples.
+Open [Snow](https://lilyzhang183.github.io/fallline-whistler/#quality) or tap **Snow** above the map. Compare Whistler Peak, Roundhouse, Pig Alley, Whistler Village, Rendezvous, Glacier Creek and Blackcomb Base. Tap the terrain for a local estimate, including off marked runs. From a run, open **Snow here** to switch between **Upper**, **Middle** and **Lower** where available. These sample 10%, 50% and 90% of the longest mapped section. It must span at least 180 m with at least 75 m of fall between the samples.
 
 Expand **How we estimated this** to see which observations support the estimate and what is uncertain. Blackcomb combines Whistler station temperatures with local model estimates when available. Local wind, tree cover, crowds, clouds and overnight freezing can change how snow skis. The estimates have not been verified against on-slope texture observations. Check posted signs and closures separately.
 
@@ -19,11 +27,11 @@ The model uses these rules of thumb on your device.
 
 ## Hourly weather and observations
 
-Tap a location in **Snow feel**, then choose **Hourly weather**. Drag the slider to check an hour in the past day. The snow estimate and closures stay on the latest report. Under **Weather**, open **Check the model** to compare recorded and modelled valley temperatures. Each series has its own timestamps. Hourly totals cover the preceding hour.
+Tap a location in **Snow**, then choose **Hourly weather**. Drag the slider to check an hour in the past day. The snow estimate and closures stay on the latest report. Under **Weather**, open **Check the model** to compare recorded and modelled valley temperatures. Each series has its own timestamps. Hourly totals cover the preceding hour.
 
 - **Observed** comes from [Whistler Nesters, 662 m](https://api.weather.gc.ca/collections/swob-realtime). These valley readings include air temperature, relative humidity, wet bulb, rain, precipitation and snow depth as available. The precipitation and rain gauges are independent. Contains information licenced under the [Data Server End-use Licence of Environment and Climate Change Canada](https://eccc-msc.github.io/open-data/en/licence/).
 - **Model** uses the experimental 1 km GEM HRDPS West model through [Open-Meteo](https://open-meteo.com/en/docs/gem-api), adapted under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Twenty fixed locations cover both mountains and the valley. Model values are hourly, with new model runs typically twice daily. They can miss local wind, precipitation phase and cloud. The public app uses the [free non-commercial API](https://open-meteo.com/en/terms). If the service returns readings without the model, the app can query Open-Meteo directly with the same fixed points. The provider sees the connecting IP address. No selected location, account, cookies or GPS track is sent.
-- **Snow feel** is a conditional estimate wherever there is snow. Matching air temperature at a station does not establish the accuracy of a snow texture estimate. The app has no direct measurements of surface hardness or liquid water on each slope.
+- **Snow quality** is a conditional estimate wherever there is snow. Matching air temperature at a station does not establish the accuracy of a snow texture estimate. The app has no direct measurements of surface hardness or liquid water on each slope.
 
 ### How the checks work
 
@@ -34,7 +42,7 @@ Tap a location in **Snow feel**, then choose **Hourly weather**. Drag the slider
 
 ## Mountain cameras and snow
 
-Open [Snow & cams](https://lilyzhang183.github.io/fallline-whistler/#snow) from Explore or from a lift, run or bowl. Use **All**, **Cameras**, **Weather** or **Snow feel** above the map. Seven [resort camera views](https://www.whistlerblackcomb.com/the-mountain/mountain-conditions/mountain-cams.aspx) share six approximate camera pins. Select Creekside to switch between the village and lift queue. Tap an image to enlarge it. Preview images can lag or be dark at night. The web app shows an image update time when the host provides one, which may differ from the capture time.
+Open [Cams](https://lilyzhang183.github.io/fallline-whistler/#cams), [Weather](https://lilyzhang183.github.io/fallline-whistler/#weather) or the [Snow report](https://lilyzhang183.github.io/fallline-whistler/#snow) directly. Seven [resort camera views](https://www.whistlerblackcomb.com/the-mountain/mountain-conditions/mountain-cams.aspx) share six approximate camera pins. Select Creekside to switch between the village and lift queue. Tap an image to enlarge it. Preview images can lag or be dark at night. The web app shows an image update time when the host provides one, which may differ from the capture time.
 
 **Tap terrain** or choose **Snow here** from Slopes to compare the selected elevation with the forecast freezing level. The amber line traces that elevation across the terrain model. Check the nearest station and camera, along with the latest available grooming report for a mapped run. Conditions at a point can differ from the closest observation. This line doesn't predict snow quality, indicate an open route or establish safety.
 
@@ -44,7 +52,7 @@ The layer checks every five minutes while visible. Its read-only service at `/ap
 
 ## Finding yourself on the map
 
-On **Explore**, tap **Locate me** beside **Mountain status**, or use the crosshair on either map. Allow location access when prompted. The dot shows your position, and the bar shows estimated accuracy in metres. Tap the dot or **Slopes** to inspect the terrain at that position. Slope angles are estimates from a terrain grid, and accuracy depends on your GPS signal.
+On **Trails**, tap **Locate me** beside **Mountain status**, or use the crosshair on either map. Allow location access when prompted. The dot shows your position, and the bar shows estimated accuracy in metres. Tap the dot or **Slopes** to inspect the terrain at that position. Slope angles are estimates from a terrain grid, and accuracy depends on your GPS signal.
 
 Pan to explore, tap **Recenter** to follow again, or tap **Stop** to remove your dot. The locator runs while the map is open in the foreground. It does not start a recording, save your position or share it with friends. Recording and sharing have separate controls.
 
@@ -79,7 +87,7 @@ The report covers lift operations, available wait times, trail status and groomi
 
 Open runs have a continuous light blue line with a dark edge. Groomed open runs have a striped teal line. Closed runs use dashed red lines. Closed lifts have solid orange cables with × markers. Map layers can hide either separately. Closed areas use red hatching. **Map layers → Difficulty colors** switches the trails back to difficulty colors. A closure takes priority over grooming.
 
-**Explore → Bowls** groups reports by bowl. Tap an outline to see median slope, the slope reached by the steepest 10% of samples and the sampled elevation range. Tap again within the area, or use **Inspect bowl slopes**, to check an individual spot. The 25 m terrain grid can miss abrupt changes. Estimates describe the ground, and the pitch along a particular ski line may differ.
+**Trails → Bowls** groups reports by bowl. Tap an outline to see median slope, the slope reached by the steepest 10% of samples and the sampled elevation range. Tap again within the area, or use **Inspect bowl slopes**, to check an individual spot. The 25 m terrain grid can miss abrupt changes. Estimates describe the ground, and the pitch along a particular ski line may differ.
 
 The map includes 16 bowls linked to the resort report and six more under **No report**. These six have geographic outlines only and do not count toward reported totals or routing. Ego and Lakeside have location pins only. Bean and T-Bar have report entries without reliable map locations. Outlines from [OpenSkiData](https://www.openskidata.org/) and [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) are approximate. They do not establish access or an official boundary. A route through a bowl is one example. The credits menu includes an adapted map data download.
 
