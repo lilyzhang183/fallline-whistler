@@ -16,7 +16,7 @@ This Xcode project for iOS 17 and later uses the iPhone’s built-in GPS to reco
 
 ## Switch map views
 
-In portrait on a phone, the five map buttons are under your thumb at the bottom of the screen. **Trails**, **Snow**, **Weather**, **Cams** and **Slopes** stay in the same order. The light blue highlight marks the active view. On wide screens the controls sit at the top.
+In portrait on a phone, the five map buttons are under your thumb at the bottom of the screen. **Trails**, **Snow**, **Weather**, **Cams** and **Slopes** stay in the same order. The active view has a midnight blue background. On wide screens the controls sit at the top.
 
 - Tap **Locate me** once. While the map is following you, tap **Snow**, **Weather** or **Cams** to check your area. Pan to browse elsewhere. Tap **Recenter** to follow again or **Stop** to clear the location. Recording and sharing have separate controls.
 - In **Trails**, search or tap the heart for saved items. Tap the sliders to filter by status, sort lifts or choose a difficulty. Tap them again to collapse the filters. The number on the button counts active choices. **Clear filters** resets them.
@@ -24,7 +24,7 @@ In portrait on a phone, the five map buttons are under your thumb at the bottom 
 
 Select a run in **Trails**, tap **Snow** and choose **Lower** where available. Switch to **Weather** to see hourly readings for that section. In **Cams**, open the nearby camera and choose **Back to pin**. The tilted map keeps your zoom and location. **Slopes** uses an overhead map and carries the same terrain point. Selecting a new point replaces the old pin.
 
-Open **Snow report** for resort totals and the forecast freezing level. In **Weather**, the Whistler list shows resort stations. Teal pins with ~ show Blackcomb model estimates when recent data is available. A camera image loads when you select a camera.
+Open **Snow report** for resort totals and the forecast freezing level. In **Weather**, the Whistler list shows resort stations. Pins marked with ~ show Blackcomb model estimates when recent data is available. A camera image loads when you select a camera.
 
 ## Snow quality estimates
 

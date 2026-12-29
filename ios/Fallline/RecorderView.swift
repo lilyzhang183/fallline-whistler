@@ -30,10 +30,21 @@ private struct GPXShare: Transferable {
     }
 }
 
-private let ink = Color(red: 0.057, green: 0.152, blue: 0.255)
-private let glacier = Color(red: 0.09, green: 0.355, blue: 0.895)
-private let snow = Color(red: 0.937, green: 0.959, blue: 0.987)
-private let muted = Color(red: 0.29, green: 0.39, blue: 0.50)
+// Match the map's sRGB palette, including when the recorder opens offline.
+private func recorderColor(_ rgb: UInt32) -> Color {
+    Color(.sRGB, red: Double((rgb >> 16) & 0xff) / 255,
+          green: Double((rgb >> 8) & 0xff) / 255, blue: Double(rgb & 0xff) / 255)
+}
+
+private let ink = recorderColor(0x243A5E)
+private let hydrangea = recorderColor(0x284B69)
+private let muted = recorderColor(0x3E4D62)
+private let snow = recorderColor(0xEDF4FA)
+private let ice = recorderColor(0xCFE3F1)
+private let glacier = recorderColor(0x8FB6D8)
+private let denim = recorderColor(0x5F86A6)
+private let cream = recorderColor(0xF3F0E9)
+private let taupe = recorderColor(0xC7B7AA)
 
 private func clockString(_ seconds: TimeInterval) -> String {
     let t = max(0, Int(seconds))
@@ -41,7 +52,7 @@ private func clockString(_ seconds: TimeInterval) -> String {
 }
 
 private struct ActionStyle: ButtonStyle {
-    var fill = glacier
+    var fill = ink
     var foreground = Color.white
     func makeBody(configuration: Configuration) -> some View {
         configuration.label.font(.headline)
@@ -49,7 +60,7 @@ private struct ActionStyle: ButtonStyle {
             .padding(.horizontal, 3)
             .background(fill, in: RoundedRectangle(cornerRadius: 15, style: .continuous))
             .foregroundStyle(foreground)
-            .opacity(configuration.isPressed ? 0.70 : 1)
+            .opacity(configuration.isPressed ? 0.90 : 1)
             .contentShape(Rectangle())
     }
 }
@@ -102,7 +113,7 @@ private struct AlpineSkyline: View {
                 for (x,y) in peaks { line.addLine(to: CGPoint(x: x*size.width, y: y*size.height)) }
                 line.addLine(to: CGPoint(x: size.width, y: size.height))
                 line.closeSubpath()
-                context.fill(line, with: .color([Color.cyan.opacity(0.18), .blue.opacity(0.37), ink.opacity(0.32)][i]))
+                context.fill(line, with: .color([glacier.opacity(0.18), denim.opacity(0.37), ink.opacity(0.32)][i]))
             }
         }.allowsHitTesting(false).accessibilityHidden(true)
     }
@@ -126,7 +137,7 @@ private struct StatusCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             Label(badge.1, systemImage: badge.0)
-                .foregroundStyle(Color(red: 0.73, green: 0.94, blue: 1))
+                .foregroundStyle(ice)
                 .font(.subheadline.weight(.semibold))
             if recorder.phase == .idle {
                 Text("Track your ski day").font(.title.bold())
@@ -145,7 +156,7 @@ private struct StatusCard: View {
             }
         }
         .foregroundStyle(.white).frame(maxWidth: .infinity, alignment: .leading).padding(21)
-        .background { ZStack { LinearGradient(colors: [ink, Color(red: 0.07, green: 0.28, blue: 0.57)], startPoint: .topLeading, endPoint: .bottomTrailing); AlpineSkyline() } }
+        .background { ZStack { LinearGradient(colors: [ink, hydrangea], startPoint: .topLeading, endPoint: .bottomTrailing); AlpineSkyline() } }
         .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
     }
 }
@@ -195,7 +206,7 @@ struct RecorderView: View {
                                 Button("Open Settings", action: openSettings).font(.headline)
                             }
                         }.padding(16).frame(maxWidth: .infinity, alignment: .leading)
-                            .background(.white, in: RoundedRectangle(cornerRadius: 16))
+                            .background(cream, in: RoundedRectangle(cornerRadius: 16))
                     }
                     controls
                     if let readError { Text(readError).font(.callout).foregroundStyle(.red) }
@@ -208,7 +219,7 @@ struct RecorderView: View {
                             ForEach(recorder.days) { day in
                                 NavigationLink(value: day) {
                                     HStack(spacing: 15) {
-                                        Image(systemName: "figure.skiing.downhill").font(.title3).foregroundStyle(glacier)
+                                        Image(systemName: "figure.skiing.downhill").font(.title3).foregroundStyle(hydrangea)
                                         VStack(alignment: .leading, spacing: 3) {
                                             Text(day.start.formatted(date: .abbreviated, time: .omitted)).font(.headline)
                                             Text(day.start.formatted(date: .omitted, time: .shortened)).font(.subheadline).foregroundStyle(muted)
@@ -246,7 +257,7 @@ struct RecorderView: View {
             } message: {
                 Text(recorder.totals.count == 0 ? "No points yet. Stopping now will leave no track." : "Your route will appear in Saved days.")
             }
-        }.tint(glacier).preferredColorScheme(.light)
+        }.tint(hydrangea).preferredColorScheme(.light)
     }
 
     @ViewBuilder private var controls: some View {
@@ -257,14 +268,14 @@ struct RecorderView: View {
             Text("Allow location while using the app. Recording can continue with the screen locked. Keep Fallline running.")
                 .font(.footnote).foregroundStyle(muted)
         case .requesting:
-            Button("Cancel", action: recorder.pause).buttonStyle(ActionStyle(fill: .white, foreground: glacier))
+            Button("Cancel", action: recorder.pause).buttonStyle(ActionStyle(fill: .white, foreground: hydrangea))
         case .recording, .paused:
             TimelineView(.periodic(from: .now, by: 1)) { context in
                 Readings(totals: recorder.totals, live: true, speed: recorder.speed(at: context.date))
             }
             if recorder.totals.count > 1 {
                 Button(action: preview) { Label(preparing ? "Loading…" : "View route so far", systemImage: "map") }
-                    .buttonStyle(ActionStyle(fill: .white, foreground: glacier)).disabled(preparing)
+                    .buttonStyle(ActionStyle(fill: .white, foreground: hydrangea)).disabled(preparing)
             }
             Text(recorder.phase == .paused
                  ? "GPS is off. Resume to start a new segment of the same day."
@@ -277,13 +288,13 @@ struct RecorderView: View {
         HStack(spacing: 12) {
             if recorder.phase == .recording {
                 Button(action: recorder.pause) { Label("Pause", systemImage: "pause.fill") }
-                    .buttonStyle(ActionStyle(fill: .white, foreground: glacier))
+                    .buttonStyle(ActionStyle(fill: .white, foreground: hydrangea))
             } else {
                 Button(action: recorder.begin) { Label("Resume", systemImage: "play.fill") }
                     .buttonStyle(ActionStyle())
             }
             Button { confirmStop = true } label: { Label("Finish", systemImage: "stop.fill") }
-                .buttonStyle(ActionStyle(fill: ink))
+                .buttonStyle(ActionStyle(fill: taupe, foreground: ink))
         }
     }
 
@@ -328,13 +339,13 @@ private struct RouteSketch: View {
                 grid.move(to: CGPoint(x: 0, y: row))
                 grid.addLine(to: CGPoint(x: size.width, y: row))
             }
-            context.stroke(grid, with: .color(.white.opacity(0.07)), lineWidth: 1)
+            context.stroke(grid, with: .color(ice.opacity(0.12)), lineWidth: 1)
             var route = Path()
             for (i, point) in points.enumerated() {
                 if point.split || i == 0 { route.move(to: position(point)) }
                 else { route.addLine(to: position(point)) }
             }
-            context.stroke(route, with: .color(.cyan), style: StrokeStyle(lineWidth: 3.5, lineCap: .round, lineJoin: .round))
+            context.stroke(route, with: .color(glacier), style: StrokeStyle(lineWidth: 3.5, lineCap: .round, lineJoin: .round))
             for (point, color) in [(first, Color.green), (last, Color.orange)] {
                 let p = position(point)
                 let circle = Path(ellipseIn: CGRect(x: p.x - 5, y: p.y - 5, width: 10, height: 10))
@@ -364,7 +375,7 @@ private struct DayReview: View {
             VStack(alignment: .leading, spacing: 15) {
                 if let track {
                     Label("Saved on this iPhone", systemImage: "checkmark.circle.fill")
-                        .font(.headline).foregroundStyle(glacier)
+                        .font(.headline).foregroundStyle(hydrangea)
                     Text(day.start.formatted(date: .abbreviated, time: .shortened)).font(.subheadline).foregroundStyle(muted)
                     RouteSketch(points: track.points)
                     HStack {
@@ -382,9 +393,9 @@ private struct DayReview: View {
                     }
                     ShareLink(item: GPXShare(data: Data(xml.utf8), name: day.filename), preview: SharePreview(day.filename)) {
                         Label("Share GPX", systemImage: "square.and.arrow.up")
-                    }.buttonStyle(ActionStyle(fill: .white, foreground: glacier))
+                    }.buttonStyle(ActionStyle(fill: .white, foreground: hydrangea))
                     Button { showSave = true } label: { Label("Save GPX to Files", systemImage: "folder") }
-                        .buttonStyle(ActionStyle(fill: .white, foreground: glacier))
+                        .buttonStyle(ActionStyle(fill: .white, foreground: hydrangea))
                     if let message { Text(message).font(.callout) }
                     Text("GPX contains precise places and times. To review your day on the web, save to Files, then choose My day → Import GPX in your browser. Nothing syncs automatically.")
                         .font(.footnote).foregroundStyle(muted)
