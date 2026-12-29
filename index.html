@@ -3667,7 +3667,7 @@ function modal(title,html){
 }
 const SYNC_MS=5*60*1000;
 const CONDITIONS_URL='https://fallline-whistler.cleverbarge9.chatgpt.site/api/conditions';
-let verifiedReport=null, lastAttempt=0, checkFailed=false, chosenDemo=false, interruptedCheck=false;
+let verifiedReport=null, olderResponse=false, lastAttempt=0, checkFailed=false, chosenDemo=false, interruptedCheck=false;
 let pendingPaint=false, paintTimer=null, syncTimer=null, inFlight=null, controller=null;
 let paintedStatus='', isRefreshingView=false;
 function conditionState(){
@@ -3715,6 +3715,8 @@ function paintReportInfo(){
   const state=conditionState();
   const desc=state==='Demo'?'Daytime example only. These openings and waits are historical.':
     state==='Offline'?'Update unavailable. You are viewing a saved report. Check the resort for changes.':
+    olderResponse&&state==='Saved'?'The resort sent an older report. The newer saved report is shown until it can be verified.':
+    state==='Stale'&&olderResponse?'The resort sent an older report. Even the newer saved report is over 15 minutes old. Check directly for changes.':
     state==='Stale'?'The resort timestamp is over 15 minutes old. Check directly for changes.':
     state==='Live'?'Verified against the resort feed within the last 15 minutes. Conditions can change between reports.':
     state==='Checking'?'Checking the resort. The saved report is shown while you wait.':
@@ -3830,7 +3832,16 @@ function acceptConditions(data){
     throw Error('Incomplete report');
   const r=parseReport(JSON.stringify(data));
   readNewerReport();
-  if(r.time<latest.time)throw Error('Older report');
+  // A healthy resort endpoint may alternate between differently aged copies.
+  // Preserve the newest closures without treating this response as live or a lost connection.
+  if(r.time<latest.time){
+    olderResponse=true;verifiedReport=null;checkFailed=navigator.onLine===false;
+    if(!chosenDemo&&demoMode&&latest!==SNAPSHOT){
+      report=latest;demoMode=false;byId=Object.fromEntries(report.items.map(i=>[i.id,i]));pendingPaint=true;
+    }
+    return false;
+  }
+  olderResponse=false;
   const same=latest!==SNAPSHOT&&r.time===latest.time&&JSON.stringify(r.items)===JSON.stringify(latest.items);
   const changed=!same||(!chosenDemo&&demoMode);
   if(!same){
@@ -3868,10 +3879,11 @@ function refreshConditions(manual=false){
       if(!response.ok||!response.headers.get('content-type')?.includes('application/json'))throw Error('Report unavailable');
       const data=await response.json();
       const changed=acceptConditions(data);
-      message=changed?'Updated · '+sourceText():'No newer report · '+sourceText();
+      message=olderResponse?(demoMode?'Older report received · Showing historical demo':'Older report received · Kept '+sourceText()):
+        changed?'Updated · '+sourceText():'No newer report · '+sourceText();
     }catch{
       readNewerReport();
-      checkFailed=true;
+      olderResponse=false;checkFailed=true;
       message=demoMode?'Report unavailable · Showing historical demo':'Could not update · Last report kept';
     }finally{
       busy=false;controller=null;clearTimeout(cancel);scheduleConditions();
@@ -4815,7 +4827,7 @@ function applyReport(str){
     if(r.time<latest.time)throw Error('That report is older. The current snapshot was kept.');
     const newer=r.time>latest.time;
     if(newer){
-      chosenDemo=false;pendingPaint=false;checkFailed=false;verifiedReport=null;
+      chosenDemo=false;pendingPaint=false;checkFailed=false;olderResponse=false;verifiedReport=null;
       saveObservation(r);latest=r;demoMode=false;report=r;byId=Object.fromEntries(report.items.map(i=>[i.id,i]));
       reportChanged();
       keep('report',r);

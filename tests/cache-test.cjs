@@ -21,7 +21,7 @@ test('slower tab cannot overwrite a newer closure even before storage notificati
   const saved=cache.get('ff-report');
   await answer(b,now-minute);
   assert.equal(cache.get('ff-report'),saved);
-  assert.deepEqual(read(b),[now,'Closed','Offline']);
+  assert.deepEqual(read(b),[now,'Closed','Saved']);
   const c=boot(app,{cache,now:now+minute});
   c.requests[0].fail();await c.settle();
   assert.deepEqual(read(c),[now,'Closed','Offline']);
@@ -157,4 +157,31 @@ test('reconnect retries wait for the tab to become visible',async()=>{
   assert.equal(h.requests.length,2);
   await answer(h);
   assert.equal(read(h)[2],'Live');
+});
+
+test('out-of-order resort responses retain closures and show Saved or Stale, never a false outage',async()=>{
+  const h=boot(app,{now});
+  await answer(h,now,'Closed');
+  const original=h.cache.get('ff-report');
+  await h.advance(5*minute);
+  await answer(h,now-minute,'Open');
+  assert.deepEqual(read(h),[now,'Closed','Saved']);
+  assert.equal(h.cache.get('ff-report'),original);
+  assert.equal(h.run('lastChecked'),now);
+  assert.equal(h.run('checkFailed'),false);
+  h.document.querySelector=id=>id==='#reportDetails'?h.get('reportDetails'):null;
+  h.run('paintReportInfo()');
+  assert.match(h.get('reportDetails').innerHTML,/sent an older report/);
+  h.clock.now+=11*minute;
+  assert.deepEqual(read(h),[now,'Closed','Stale']);
+  h.run('refreshConditions(true)');
+  await answer(h,now-minute,'Open');
+  assert.match(h.get('snack').textContent,/Older report received/);
+  h.run('refreshConditions()');
+  h.requests.at(-1).fail();await h.settle();
+  assert.deepEqual(read(h),[now,'Closed','Offline']);
+  await h.advance(5*minute);
+  await answer(h,h.clock.now,'Open');
+  assert.deepEqual(read(h),[h.clock.now,'Open','Live']);
+  assert.equal(h.run('olderResponse'),false);
 });

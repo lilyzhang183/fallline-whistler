@@ -32,7 +32,7 @@ Fallline checks the [Whistler Blackcomb terrain and lift report](https://www.whi
 | Live | The resort report has been verified this session and its timestamp is at most 15 minutes old. |
 | Stale | The resort timestamp is more than 15 minutes old. A successful download alone cannot make it fresh. |
 | Offline | The latest check failed or the device lost connectivity. The last available report stays on screen. |
-| Saved | A cached or imported report awaits verification. |
+| Saved | A cached or imported report awaits verification. If the resort returns an older report, Fallline keeps the newer copy and explains why in the report details. |
 | Demo | Historical example only. Use it to explore the app. |
 
 The report covers lift operations, available wait times, trail status and grooming. A dash means a wait is unknown. Check the [snow and weather report](https://www.whistlerblackcomb.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx) separately. Always follow posted signs, closures and patrol instructions.
