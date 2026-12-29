@@ -4,6 +4,14 @@
 
 An independent ski planner for Whistler and Blackcomb. Open the link in Safari on iPhone or in a desktop browser. The public map and planner work without signing in.
 
+## Finding yourself on the map
+
+On **Explore**, tap **Locate me** beside **Mountain status**, or use the crosshair on either map. Allow location access when prompted. The dot shows your position, and the bar shows estimated accuracy in metres. Tap the dot or **Slopes** to inspect the terrain at that position. Slope angles are estimates from a terrain grid, and accuracy depends on your GPS signal.
+
+Pan to explore, tap **Recenter** to follow again, or tap **Stop** to remove your dot. The locator runs while the map is open in the foreground. It does not start a recording, save your position or share it with friends. Recording and sharing have separate controls.
+
+If you're outside the mapped area, the bar explains the coverage limit. If access is blocked, tap **Help** to check location permissions for the site you opened, then tap the crosshair to retry.
+
 ## Account and friends
 
 Open [Fallline accounts](https://fallline-whistler.cleverbarge9.chatgpt.site/#account) or use the people icon on the GitHub map. The hosted app has the same terrain and live reports. Sign in with ChatGPT and choose a display name. Preferences and favorites sync on the account site. The GitHub copy keeps its data in that browser. **Bring my data to Fallline** lets you review a copy of favorites, settings and a completed day summary before saving it on the account site.
