@@ -14,9 +14,17 @@ This Xcode project for iOS 17 and later uses the iPhone’s built-in GPS to reco
 
 **Before your trip** check that Fallline opens. [Free Personal Team signing expires after seven days](https://developer.apple.com/help/account/basics/about-your-developer-account/). Rebuild and install again with the same team and identifier. Export important days before deleting the app or changing its identity.
 
-## Snow feel
+## Switch map views
 
-In **Explore → Snow & cams**, select **Snow feel**. Compare Whistler Peak, Roundhouse, Pig Alley, Whistler Village, Rendezvous, Glacier Creek and Blackcomb Base. Tap the terrain for a local estimate, including off marked runs. From a run, open **Snow & cams** to switch between **Upper**, **Middle** and **Lower** where available. These sample 10%, 50% and 90% of the longest mapped section. It must span at least 180 m with at least 75 m of fall between the samples.
+The top row keeps **Trails**, **Snow**, **Weather**, **Cams** and **Slopes** in the same order. The dark blue button shows the active view. **Plan** and **My day** stay beside the map controls.
+
+Select a run in **Trails**, tap **Snow** and choose **Lower** where available. Switch to **Weather** to see hourly readings for that section. In **Cams**, open the nearby camera and choose **Back to pin**. The tilted map keeps your zoom and location. **Slopes** uses an overhead map and carries the same terrain point. Selecting a new point replaces the old pin.
+
+Open **Snow report** for resort totals and the forecast freezing level. In **Weather**, the Whistler list shows resort stations. Teal pins with ~ show Blackcomb model estimates when recent data is available. A camera image loads when you select a camera.
+
+## Snow quality estimates
+
+Tap **Snow** in the top row. Compare Whistler Peak, Roundhouse, Pig Alley, Whistler Village, Rendezvous, Glacier Creek and Blackcomb Base. Tap the terrain for a local estimate, including off marked runs. From a run, open **Snow here** to switch between **Upper**, **Middle** and **Lower** where available. These sample 10%, 50% and 90% of the longest mapped section. It must span at least 180 m with at least 75 m of fall between the samples.
 
 Expand **How we estimated this** to see which observations support the estimate and what is uncertain. Blackcomb combines Whistler station temperatures with local model estimates when available. Local wind, tree cover, crowds, clouds and overnight freezing can change how snow skis. The estimates have not been verified against on-slope texture observations. Check posted signs and closures separately.
 
@@ -24,21 +32,21 @@ The estimate is calculated on the phone. It uses the resort surface and snowfall
 
 ## Hourly weather and observations
 
-Tap a location in **Snow feel**, then choose **Hourly weather**. Drag the slider to check an hour in the past day. The snow estimate and closures stay on the latest report. Under **Weather**, open **Check the model** to compare recorded and modelled valley temperatures. Each series has its own timestamps. Hourly totals cover the preceding hour.
+Tap a location in **Snow**, then choose **Hourly weather**. Drag the slider to check an hour in the past day. The snow estimate and closures stay on the latest report. Under **Weather**, open **Check the model** to compare recorded and modelled valley temperatures. Each series has its own timestamps. Hourly totals cover the preceding hour.
 
 - **Observed** comes from [Whistler Nesters, 662 m](https://api.weather.gc.ca/collections/swob-realtime). These valley readings include air temperature, relative humidity, wet bulb, rain, precipitation and snow depth as available. The precipitation and rain gauges are independent. Contains information licenced under the [Data Server End-use Licence of Environment and Climate Change Canada](https://eccc-msc.github.io/open-data/en/licence/).
 - **Model** uses the experimental 1 km GEM HRDPS West model through [Open-Meteo](https://open-meteo.com/en/docs/gem-api), adapted under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Twenty fixed locations cover both mountains and the valley. Model values are hourly, with new model runs typically twice daily. They can miss local wind, precipitation phase and cloud. The public app uses the [free non-commercial API](https://open-meteo.com/en/terms). If the service returns readings without the model, the app can query Open-Meteo directly with the same fixed points. The provider sees the connecting IP address. No selected location, account, cookies or GPS track is sent.
-- **Snow feel** is a conditional estimate wherever there is snow. Matching air temperature at a station does not establish the accuracy of a snow texture estimate. The app has no direct measurements of surface hardness or liquid water on each slope.
+- **Snow quality** is a conditional estimate wherever there is snow. Matching air temperature at a station does not establish the accuracy of a snow texture estimate. The app has no direct measurements of surface hardness or liquid water on each slope.
 
 ## Check snow and cameras
 
-On the **Explore** map, open **Snow & cams**. Select a temperature pin for the reading at that station or a camera pin for a mountain view. Check the report and image timestamps. Cameras may update less often than the report.
+Open **Weather** or **Cams** above the map. Select a temperature pin for the reading at that station or a camera pin for a mountain view. Check the report and image timestamps. Cameras may update less often than the report.
 
 The panel requests public conditions when you open it and checks again every five minutes while open. Snow updates and camera images need internet access. Neither requires location permission. If a camera is unavailable, check the [resort’s camera page](https://www.whistlerblackcomb.com/the-mountain/mountain-conditions/mountain-cams.aspx).
 
 ## Find yourself without recording
 
-Open **Explore** or **Slopes** and tap **Locate me**. When iOS asks, allow location while using the app. Precise Location gives a better estimate. If permission was denied, check **Settings → Privacy & Security → Location Services → Fallline**. Try this outdoors while stopped. The map only covers Whistler Blackcomb.
+Open **Trails** or **Slopes** and tap **Locate me**. When iOS asks, allow location while using the app. Precise Location gives a better estimate. If permission was denied, check **Settings → Privacy & Security → Location Services → Fallline**. Try this outdoors while stopped. The map only covers Whistler Blackcomb.
 
 Your live map position stays on the phone. This action creates no recording, sends no location to the resort, and stops requesting position while Fallline is in the background. Returning to the app can resume the map locator. A separate recording that you started with **Record** can continue while locked.
 
@@ -66,13 +74,13 @@ Choose **Record → Saved days**. Pick a day and use **Open in My day** for loca
 
 To review your recording in the web app, choose **Save GPX to Files**. Open Fallline in your browser, choose **My day → Import GPX**, then select the file. Review the day before saving any account summary. There is no automatic upload or account sync from the native recorder. The GPX contains your precise route and times.
 
-**Explore → Refresh** requests the public resort report when you have internet. Check its timestamp. **Demo** is historical data. **Plan a lap** supports time previews and an all-open scenario. Preview routes can include closed terrain. The [resort report](https://www.whistlerblackcomb.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx), official signs and patrol instructions take precedence.
+**Trails → Refresh** requests the public resort report when you have internet. Check its timestamp. **Demo** is historical data. **Plan a lap** supports time previews and an all-open scenario. Preview routes can include closed terrain. The [resort report](https://www.whistlerblackcomb.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx), official signs and patrol instructions take precedence.
 
 ## Privacy and limits
 
 The recorder uses [Apple’s background location API](https://developer.apple.com/documentation/corelocation/cllocationmanager/allowsbackgroundlocationupdates) only after you start or resume in the foreground. iOS may show a location indicator. A locked screen is fine. Force-quitting, restarting, running out of battery or iOS terminating the app stops recording. Start a new recording manually after an interruption. A partial recording with saved points can be found under Saved days. There is a 60,000-point limit per recording.
 
-Points are written to a local app folder excluded from device backups. The file protection setting allows writes while the phone is locked after the first unlock. No location is sent to the resort. There is no automatic Mac sync. Opening Snow & cams contacts the Fallline snow service and camera image hosts. The snow request uses a fixed public address with no credentials, GPS coordinates or recording data. Resort report refreshes and external links also use the internet. Reports, favourites and line times may persist locally. Use **Delete recording** to remove the app’s saved copy. Close any open replay in My day separately. Exported copies remain where you put them.
+Points are written to a local app folder excluded from device backups. The file protection setting allows writes while the phone is locked after the first unlock. No location is sent to the resort. There is no automatic Mac sync. Opening Snow, Weather or Cams contacts the Fallline snow service. Selecting a camera requests the image from its host. The snow request uses a fixed public address with no credentials, GPS coordinates or recording data. Resort report refreshes and external links also use the internet. Reports, favourites and line times may persist locally. Use **Delete recording** to remove the app’s saved copy. Close any open replay in My day separately. Exported copies remain where you put them.
 
 ## Offline verification
 

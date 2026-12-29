@@ -790,10 +790,7 @@ body:has(#gpsBar:not([hidden])):has(#sharingNow:not([hidden])) main{height:calc(
 .wxBetween,.wxEntry,.wxSummaryLine{justify-content:space-between}
 .wxEntry{gap:5px;min-height:34px}
 .wxEntry .stamp{margin:0;white-space:nowrap;text-align:left;gap:4px}
-.wxEntry>button.wxLink,#wxQuick,.wxMiniLink{font-weight:650;gap:5px;background:#e2f1ff;color:#064d94;border-radius:9px;white-space:nowrap;font-size:.82rem;min-height:31px;padding:0 9px}
 .wxEntry>button.wxLink:hover,.wxMiniLink:hover{background:#cfe6ff}
-#wxQuick{display:none;position:absolute;left:12px;top:60px;box-shadow:var(--shadow);background:#0e365e;color:white}
-body.expanded:not(.wxOn) #wxQuick{display:flex}
 .wxMiniLink{margin-top:10px}
 .wxCoords{display:flex;gap:4px;align-items:center;justify-content:space-between}
 .wxCoords button{font-size:.78rem;color:#0957a2;gap:4px;min-height:24px}
@@ -851,9 +848,6 @@ body.wxOn.expanded #wxPanel{display:none}
 .wxLinks,.wxLinks .wxText{font-size:.855rem}
 .wxFull{width:100%;max-height:72vh;object-fit:contain;margin-top:14px}
 #modal:has(.wxFull){width:min(1080px,97vw);padding:16px}
-#wxModes{position:absolute;left:50%;transform:translateX(-50%);top:15px;display:flex;align-items:center;gap:2px;padding:4px;white-space:nowrap}
-#wxModes button{padding:0 15px;height:34px;border-radius:9px;font-size:.87rem;gap:6px}
-#wxModes [aria-pressed=true]{background:#11365a;color:white}
 #wxPins{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .wxPin{position:absolute;pointer-events:auto;transform:translate(-50%,-50%);min-height:36px;min-width:38px;white-space:nowrap;gap:6px;padding:0 10px;color:white;background:#11375c;border:2px solid #fff;border-radius:12px;box-shadow:0 2px 7px #0b355345;font-size:.84rem}
 .wxPin b{color:#143a5b;background:#caeaff;border-radius:6px;padding:3px 5px;font-size:.83rem}
@@ -869,8 +863,6 @@ body.wxOn.expanded #wxPanel{display:none}
 }
 @media(max-width:735px){
  #wxPanel{flex:1;box-shadow:0 -2px 10px #1322330d}
- #wxModes{top:7px;left:8px;transform:none;max-width:calc(100% - 63px);width:321px}
- #wxModes button{padding:0 7px;height:30px;flex-grow:1;font-size:.815rem;gap:5px}
  #wxLevel{left:7px;bottom:25px;padding:6px 9px;font-size:.74rem}
  .wxPin{font-size:.785rem;min-height:32px;padding:0 6px;gap:4px;border-radius:10px}
  .wxPin b{font-size:.78rem;padding:2px 4px}
@@ -887,7 +879,6 @@ body.wxOn.expanded #wxPanel{display:none}
 @media(max-width:365px){
  .wxEntry>button.wxLink svg,.wxWind svg,.wxCoords button svg,.wxKicker svg{display:none}
  .wxEntry .stamp{font-size:.72rem}
- #wxModes button svg{display:none}
  .wxValues strong{font-size:1.22rem}
  .wxValues small{font-size:.69rem}
  .wxKicker span,.wxBetween small{font-size:.7rem}
@@ -951,20 +942,13 @@ body.wxOn.expanded #wxPanel{display:none}
  .wxPin.qPin[aria-pressed=true]{padding:0 3px 0 7px}
  .wxPin.qPin b{font-size:.735rem;padding:4px 6px}
 }
-@media(max-width:1060px){
- #wxModes button{padding:0 9px;gap:4px}
- #wxModes{max-width:calc(100% - 72px)}
- #wxModes button svg{display:none}
-}
+
 @media(max-width:735px){
- #wxModes{width:370px;max-width:calc(100% - 61px)}
- #wxModes button{padding:0 5px;font-size:.8rem}
  .qCard,.qIntro{padding:12px}
  .qArea{margin:13px 0}.qRow{min-height:51px;padding:6px 0}
  .qCard>strong{font-size:1.12rem}
 }
 @media(max-width:355px){
- #wxModes button{padding:0 3px;font-size:.74rem}
  .qRow{gap:6px}.qTag{font-size:.75rem;padding:5px 6px}
  .qKicker span,.qKicker small{font-size:.72rem}
 }
@@ -1006,13 +990,210 @@ body.wxOn.expanded #wxPanel{display:none}
 .metJump{margin-top:8px;padding:6px 10px;font-size:.86rem;font-weight:660;border-radius:8px;min-height:34px;color:#114a7d;background:#ffffffde}
 .metJump:hover{background:#fff}
 
+/* The map picker stays above the canvases, outside the scrolling reports. */
+:root{--head:76px;--navink:#163b60;--navsky:#e6f1fc}
+header{gap:16px;padding:0 24px;box-shadow:0 1px 9px #173c6812;border-color:#d6e5f2}
+header .identity{display:flex;gap:1px;flex-direction:column;align-items:flex-start;flex:none}
+header .brand{gap:7px;font-size:1.45rem;letter-spacing:-.9px}
+header .brand svg{width:34px;height:28px}
+header .resort{display:flex;gap:0;border:0;height:auto;padding:0;font-size:.76rem;color:#506985;font-weight:550}
+header .resort span{display:none}
+header #wxModes{position:static;transform:none;display:flex;align-items:stretch;flex:0 1 600px;gap:3px;max-width:none;width:auto;box-shadow:none;border:1px solid #dce9f5;background:#f0f6fc;padding:4px;border-radius:17px;margin-left:auto}
+header #wxModes button{transition:none;white-space:nowrap;display:flex;align-items:center;justify-content:center;flex:1 0 auto;gap:7px;min-height:43px;height:auto;color:#365777;padding:0 13px;font-size:.91rem;line-height:1.1;font-weight:610;letter-spacing:-.15px;border-radius:12px}
+header #wxModes span{display:inline-flex}
+header #wxModes svg{display:block;width:20px;height:20px;stroke-width:1.85}
+header #wxModes button[aria-pressed=true]{color:white;background:#103d68;box-shadow:0 2px 5px #0e3a6422;font-weight:690}
+header #wxModes button[aria-pressed=true] svg{color:#c4e6ff}
+header nav{gap:13px;margin-right:auto}
+header nav button{font-size:.91rem;gap:6px;color:#264b70;font-weight:620;padding:0 4px}
+header nav .lapLabel{margin-left:-.16em}
+header nav button.active:after{height:3px;border-radius:4px}
+header nav button.active{color:#005dcc}
+header #record{min-height:41px;border-radius:12px;gap:6px}
+header #crewButton{border-radius:12px}
+#returnPin{position:absolute;left:15px;bottom:72px;display:flex;padding:8px 11px;color:#084f90;font-size:.86rem;min-height:35px}
+#returnPin svg:last-child{margin-left:5px}
+#mapbuttons .float,#mapbuttons button.float{border-radius:13px}
+.wxBar{padding-block:16px;border-bottom:1px solid #e2ecf5}
+.wxBar .wxText{max-width:100%;text-align:left;line-height:1.14}
+.wxBar .wxAction{display:inline-flex;background:#e9f4ff;color:#085494;padding:8px 11px;min-height:36px;font-size:.85rem;border-radius:10px;white-space:nowrap}
+.wxBar .wxAction svg{width:16px}
+.wxBar .wxCircle{min-width:36px;height:36px}
+.wxContent>.wxSection:first-child{margin-top:0;padding-top:0;border-top:0}
+.wxContent .wxSection h3,.wxContent .qArea h3,.wxContent .wxLocal>h3{font-size:1rem;letter-spacing:-.18px;color:#1e3957}
+.wxContent .wxLocal>h2,.wxContent .wxFocus>h2{font-size:1.39rem;letter-spacing:-.51px}
+.wxContent .qIntro{background:none;border:none;padding:0}
+.wxContent .qIntro p{margin-top:0}
+.wxContent .qIntro h2{font-size:1rem;margin-bottom:6px}
+.wxContent .qArea{margin:16px 0}
+.wxContent .qArea+.qArea{margin-top:19px}
+.wxContent .qTag{font-size:.82rem;border-radius:8px;padding:6px 9px}
+.wxContent .qRow{min-height:58px}
+.wxContent .wxGrow b{font-size:.94rem}
+.wxContent .wxGrow small{font-size:.81rem}
+.wxContent .wxRow{min-height:56px}
+.wxContent .wxRow:hover{background:#f3f8ff}
+.wxContent .wxOverviewHint{line-height:1.45}
+.wxContent .wxJump{display:flex;justify-content:space-between;gap:8px;width:100%;padding:12px;background:#eef6ff;color:#0a548e;border-radius:12px;font-size:.89rem;text-align:left;min-height:44px;margin:14px 0}
+.wxJump span{flex:1}
+.wxStationList .wxRow:last-child{border:none}
+.wxSection.wxStationList{margin-top:0;padding-top:0}
+.wxContent .qCard strong{letter-spacing:-.2px}
+.wxKicker.compact{padding:2px 0}
+@media(hover:hover){
+  header #wxModes button[aria-pressed=false]:hover{color:#053f76;background:#dcecfb}
+  .wxBar .wxAction:hover,.wxContent .wxJump:hover{background:#deefff}
+}
+@media(max-width:1300px){
+ header{padding:0 17px;gap:13px}
+ header #wxModes{flex-basis:524px}
+ header #wxModes button{padding:0 9px;gap:5px;font-size:.87rem}
+ header nav{gap:8px}
+ header nav .lapLabel{display:none}
+}
+@media(max-width:1140px){
+ :root{--head:68px}
+ header #crewLabel,header .resort{display:none}
+ header #crewButton{min-width:39px;width:39px;padding:0}
+ header #wxModes{flex-basis:495px}
+ header #wxModes button{padding:0 7px}
+ header nav button{padding:0 2px;gap:4px;font-size:.87rem}
+ header #record{padding:0 11px}
+}
+@media(min-width:901px) and (max-width:1025px){
+ header .brand{font-size:0;gap:0;min-width:30px}
+ header #wxModes{flex-basis:481px}
+ header .brand svg{width:32px}
+ header{gap:9px;padding:0 12px}
+ header nav{gap:8px}
+ header nav button{font-size:.84rem}
+ header #wxModes button{font-size:.84rem}
+}
+@media(max-width:900px){
+ :root{--head:110px}
+ header{display:grid;align-items:center;grid-template-columns:minmax(0,1fr) auto auto;grid-template-rows:50px 54px;gap:0 16px;padding:0 14px 6px}
+ header .identity{display:flex;flex-direction:row;gap:13px;align-items:center}
+ header .brand{font-size:1.23rem;gap:5px}
+ header .brand svg{width:28px;height:25px}
+ header .resort{display:none}
+ header nav{grid-column:2;grid-row:1;gap:14px;margin:0}
+ header nav button{gap:6px;font-size:.9rem;line-height:1.1}
+ header nav button.active:after{bottom:4px}
+ header nav button svg{display:block;width:18px;height:18px}
+ header .crewActions,header>#record{grid-row:1;grid-column:3}
+ header #record,header #crewButton{min-height:37px}
+ header #crewButton{width:36px;min-width:36px}
+ header #wxModes{width:100%;height:100%;min-width:0;border-radius:15px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:3px;gap:2px;grid-row:2;grid-column:1/-1}
+ header #wxModes button{min-width:0;gap:6px;border-radius:11px;font-size:.9rem;padding:0}
+}
+@media(min-width:640px) and (max-width:900px){header .resort{display:flex;font-size:.84rem}}
+@media(max-width:735px){
+ header{padding:0 10px 6px;gap:0 12px}
+ header nav{gap:10px}
+ header #wxModes button{flex-direction:column;gap:3px;font-size:.78rem;letter-spacing:0;min-height:44px}
+ header #wxModes button svg{display:block;width:20px;height:20px}
+ header .brand svg{width:27px}
+ body:not(.expanded) main #map,body.wxOn:not(.expanded) main #map{height:40%;min-height:0}
+ .wxBar{padding-block:9px}
+ .wxBar h1{font-size:1.28rem}
+ .wxContent{padding-top:13px}
+ .wxContent .wxRow{min-height:55px}
+ .wxContent .wxGrow b{font-size:.92rem}
+ #returnPin{left:8px;bottom:68px;font-size:.78rem;min-height:32px;padding:6px 9px}
+}
+@media(max-width:495px){
+ header .brand{font-size:1.16rem;gap:4px}
+ header .brand svg{width:25px}
+ header nav button{padding:0;gap:4px;font-size:.86rem}
+ header nav button svg{display:none}
+ header #record{padding:0 10px}
+}
+@media(max-width:374px){
+ header{padding-inline:6px;gap:0 8px}
+ header .brand{font-size:1.06rem;letter-spacing:-.7px}
+ header .brand svg{width:22px;height:22px}
+ header nav button{font-size:.78rem}
+ header #wxModes button{font-size:.74rem}
+ header #record{padding:0 7px}
+ header #crewButton{min-width:33px;width:33px}
+}
+@media(max-height:669px) and (max-width:900px){
+ :root{--head:100px}
+ header{grid-template-rows:46px 49px;padding-bottom:5px}
+ header #wxModes button{gap:2px;min-height:40px}
+ header #wxModes button svg{width:17px;height:17px}
+ .wxContent .wxRow{min-height:50px}
+}
+@media(max-height:525px) and (max-width:900px){
+ :root{--head:54px}
+ header{display:flex;height:54px;padding:4px 8px;gap:7px}
+ header .identity{display:none}
+ header #wxModes{flex:1;display:flex;height:46px}
+ header #wxModes button{min-height:35px;font-size:.76rem;flex-direction:row;gap:3px}
+ header #wxModes button svg{width:16px}
+ header nav{height:46px;gap:9px}
+ header nav button{font-size:.8rem}
+ header nav button svg{display:none}
+}
+@media(max-width:682px) and (max-height:525px){header #wxModes button svg{display:none}}
+@media(max-width:560px) and (max-height:525px){
+ :root{--head:90px}
+ header{height:90px;display:grid;grid-template-rows:43px 43px;padding:0 7px 4px;gap:0 8px}
+ header .identity{display:flex}
+ header #wxModes{height:43px}
+ header nav{height:42px}
+}
+
+
+.wxContent>.wxTip:first-child{margin:0 0 15px}
+.wxModel,.wxPin.wxModelPin b{color:#075f68;background:#def6f6}
+.wxPin.wxModelPin{background:#135864}
+.wxPin.wxModelPin[aria-pressed=true]{background:#0866e1}
+.wxSection.wxStationList{margin-bottom:15px}
+.wxLocal>.wxSection{margin-top:18px}
+.wxContent .wxBar .wxText{white-space:normal}
+.wxContent .wxReading{margin:12px 0}
+.wxBar h1{line-height:1.1}
+.wxContent .wxNote{line-height:1.48}
+@media (max-width:390px){
+ .wxBar{gap:6px}
+ .wxBar .wxText{font-size:.84rem;gap:3px}
+ .wxBar .wxAction{font-size:.8rem;padding:7px 9px}
+}
+
+.wxContext{background:#fff5e5;color:#754619;font-size:.79rem;padding:6px 9px;line-height:1.35;margin-bottom:13px;border-radius:8px}
+.wxBar .wxCircle{min-height:39px;min-width:39px}
+.wxBar .wxText{min-height:39px}
+.wxContent .wxGauge.wxModel{color:#075662;background:#def6f6;white-space:nowrap}
+.wxContent .wxTip{color:#244f77}
+@container(min-width:358px) and (max-width:670px){
+ #wxPins .qPin:not(.wxMini){flex-direction:column;padding:3px;gap:2px;color:var(--deep);background:var(--wash);border-color:white;min-width:75px;box-shadow:0 1px 6px #0b355344,0 0 0 1.4px var(--accent)}
+ #wxPins .qPin:not(.wxMini) span{display:block;font-size:.67rem;letter-spacing:-.1px;font-weight:540}
+ #wxPins .qPin:not(.wxMini) b{font-size:.79rem;padding:0 2px;background:transparent}
+ #wxPins .qPin[aria-pressed=true]{outline:3px solid #0a55c5}
+}
+
+@media(max-width:735px){
+ #returnPin{bottom:auto;top:51px;box-shadow:0 1px 6px #11376621;border:1px solid #b9d9f5}
+}
+@media(max-height:640px) and (max-width:735px){
+ #returnPin{top:45px;min-height:30px}
+}
+
 </style>
 </head>
 <body>
 <header>
   <div class="identity"><button class="brand" data-action="home" aria-label="Fallline home"><svg width="41" height="34" viewBox="0 0 50 38" fill="currentColor" aria-hidden="true"><path d="M0 34 18.8 2.5h9.5L9.4 34zm14 0L30.7 6.6 50 34H38.7l-8-12.2L23.5 34z"/></svg>Fallline</button>
   <div class="resort"><span data-icon="pin"></span>Whistler Blackcomb</div></div>
-  <nav aria-label="Workspace"><button data-action="tab" data-v="map"><span data-icon="map"></span>Explore</button><button data-action="slopeOpen" data-v="slopes"><span data-icon="slope"></span>Slopes</button><button data-action="tab" data-v="plan"><span data-icon="route"></span>Plan a lap</button><button data-action="tab" data-v="day"><span data-icon="activity"></span>My day</button></nav>
+  <div id="wxModes" role="group" aria-label="Map views">
+    <button data-action="mapMode" data-v="trails" title="Trails, lifts and bowls"><span data-icon="map"></span>Trails</button>
+    <button data-action="mapMode" data-v="feel" title="Snow quality and snowfall"><span data-icon="snow"></span>Snow</button>
+    <button data-action="mapMode" data-v="weather" title="Weather and hourly history"><span data-icon="sky"></span>Weather</button>
+    <button data-action="mapMode" data-v="cameras" title="Mountain cameras"><span data-icon="camera"></span>Cams</button>
+    <button data-action="mapMode" data-v="slopes" title="Slope angles and profiles"><span data-icon="slope"></span>Slopes</button>
+  </div>
+  <nav aria-label="Workspace"><button data-action="tab" data-v="plan"><span data-icon="route"></span>Plan<span class="lapLabel"> a lap</span></button><button data-action="tab" data-v="day"><span data-icon="activity"></span>My day</button></nav>
   <div class="crewActions"><button id="crewButton" data-action="crew-open" aria-label="Account and friends" title="Account and friends"><span id="crewIcon"></span><span id="crewLabel">Friends</span></button>
   <button class="btn primary record-button" data-action="record" id="record" aria-label="Record with this browser"></button>
   </div>
@@ -1029,14 +1210,8 @@ body.wxOn.expanded #wxPanel{display:none}
   <section id="map" aria-label="Interactive Whistler Blackcomb terrain map">
     <canvas id="canvas" tabindex="0" aria-label="Schematic map. Drag to pan. Pinch or use plus and minus to zoom. Use the list for all entries."></canvas>
     <div id="wxPins" hidden></div>
-    <div id="wxModes" hidden class="float" role="group" aria-label="Snow map layers">
-      <button data-action="wx" data-v="all">All</button>
-      <button data-action="wx" data-v="cameras"><span data-icon="camera"></span>Cameras</button>
-      <button data-action="wx" data-v="weather"><span data-icon="snow"></span>Weather</button>
-      <button data-action="wx" data-v="feel">Snow feel</button>
-    </div>
     <div id="wxLevel" class="float" hidden></div>
-    <button id="wxQuick" data-action="wx" data-v="open"><span data-icon="camera"></span>Snow &amp; cams</button>
+    <button id="returnPin" class="float" data-action="dropPin" hidden></button>
     <div id="hover" hidden></div>
     <div id="mountain" class="float"></div>
     <div id="mapbuttons">
@@ -1876,6 +2051,7 @@ const icons={
  mt:'<path d="m2 20 8-16 5 10 3-5 5 11H2ZM7 10l3 2 3-2"/>',
  vertical:'<path d="M5 3v18m-3-3 3 3 3-3M2 6l3-3 3 3m3 18 7-14 5 14z"/>',
  slope:'<path d="m3 20 18-16v16H3Zm7 0a8 8 0 0 0-2-5"/>',
+ sky:'<path d="M8.6 10.7a4.3 4.3 0 1 1 6.9-4.3M11 1v1M4 4l.9.9M18 4l-.9.9M2 10h1.3M5 20a3.5 3.5 0 0 1 .7-7A5.8 5.8 0 0 1 17 12a4 4 0 1 1 1 8Z"/>',
  camera:'<rect x="2" y="6" width="20" height="15" rx="3"/><path d="M7 6l2-3h6l2 3"/><circle cx="12" cy="13.5" r="4"/>',
  nextCam:'<path d="m9 5 7 7-7 7"/>',
  breeze:'<path d="M3 8h10a3 3 0 1 0-3-3M2 12h17a2.5 2.5 0 1 0-2.5-2.5M4 16h10a3 3 0 1 1-3 3"/>',
@@ -2447,7 +2623,7 @@ function draw(){
   if(focus){ctx.fillStyle='rgba(237,246,255,.32)';ctx.fillRect(0,0,w,h)}
   const rel=z/base,marked=new Set(geoFocus);
   const rows=[];segments=[];pins=[];
-  const lookup=mapRows();
+  const lookup=snowMap.active()?byId:mapRows();
   drawAreas(lookup,rel,focus);
   const all=unique([...Object.keys(shapeOwners).map(Number),...geoFocus]);
   for(const g of all){
@@ -2503,6 +2679,7 @@ function draw(){
   }
   ctx.globalAlpha=1;
   if(snowMap.active())snowMap.paint();else paintPins(rows,rel,focus);
+  snowMap.pinOnTrails();
   drawFriends();
   if(activeRoute?.path.length){
     const first=activeRoute.path[0],last=activeRoute.path.at(-1);
@@ -2624,6 +2801,7 @@ canvas.onpointerup=e=>{
   $('layerbox').hidden=true;
 };
 canvas.onkeydown=e=>{
+  if(e.key==='Enter'&&snowMap.active()){e.preventDefault();snowMap.tap({offsetX:view.w/2,offsetY:view.h/2});return}
   if(e.key==='+'||e.key==='=')zoom(1.35);
   else if(e.key==='-')zoom(.74);
   else if(e.key==='0'){leaveFollow();refit()}
@@ -3341,7 +3519,7 @@ const slopes=(()=>{
     page.hidden=true;$('panel').inert=false;$('map').inert=false;if(selfGPS.on){locatorUI();if(selfGPS.following)centerGPS(true)}setTimeout(flushConditions,0);
     twoFingers.clear();gesture=mouse=null;drawing=false;
     refreshHeader();invalidate();
-    document.querySelector('nav button.active')?.focus({preventScroll:true});
+    snowMap.layerFocus();
   }
   function open(fix=null){
     snowMap.close();
@@ -3350,6 +3528,7 @@ const slopes=(()=>{
     pauseReplay();unhover();$('layerbox').hidden=true;
     clearTimeout(snackTimer);$('snack').hidden=true;
     page.hidden=false;$('panel').inert=true;$('map').inert=true;
+    snowMap.updateModes();
     if(!art.src)art.src=SLOPE_ART;
     for(const b of document.querySelectorAll('nav button')){
       const on=b.dataset.action==='slopeOpen';
@@ -3534,7 +3713,7 @@ const slopes=(()=>{
     if(selected?.gpsSample){locked=false;intent='';selected=point([cam.x,cam.y]);render()}
     invalidateSlope();
   }
-  return {active,open,close,action,readings,gpsUpdate,gpsClear,selectedPoint:()=>selected,gpsDraw:invalidateSlope};
+  return {active,open,close,action,readings,gpsUpdate,gpsClear,selectedPoint:()=>selected,pinned:()=>locked?selected:null,gpsDraw:invalidateSlope};
 })();
 
 // Inline terrain readout for the tilted Explore map. Preserve status details and object selection.
@@ -4585,7 +4764,7 @@ function refreshHeader(){
   for(const b of document.querySelectorAll('nav button')){b.classList.toggle('active',(slopes.active()?'slopes':S.tab)===b.dataset.v);b.setAttribute('aria-pressed',(slopes.active()?'slopes':S.tab)===b.dataset.v)}
   updateRecordingStatus();
   $('mountain').hidden=S.tab!=='map'||!!S.selected;
-  $('wxQuick').hidden=S.tab!=='map';
+  snowMap.updateModes();
   $('mountain').innerHTML=['Both','Blackcomb','Whistler'].map(m=>btn('mountain',m==='Both'?'Both mountains':m,m,cls(S.mountain===m))).join('');
   $('mapcaption').hidden=true;
   if(S.tab==='plan')plannerCaption();
@@ -4669,7 +4848,7 @@ function explorePanel(){
   if(S.kind==='bowl')status.push(['unreported','No report']);
   $('panel').innerHTML=`<div class="filters">
     <div class="line between locatorHead"><h1>Mountain status</h1><button id="locateText" data-action="locate"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="7.6"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/><circle cx="12" cy="12" r="2.7" fill="currentColor" stroke="none"/></svg><span>Locate me</span></button>${btn('refresh',icon('refresh',19,'rotate'),'','square border '+cls(busy,'spinning'),'Refresh resort report')}</div>
-    <div class="wxEntry">${reportStamp()}${btn('wx',icon('camera',16)+'Snow &amp; cams','open','wxLink')}</div>
+    <div class="wxEntry">${reportStamp()}${btn('wx',icon('snow',16)+'Snow report','open','wxLink')}</div>
     <div class="switch" role="group" aria-label="Open and total counts">${tabs}</div>
     <div class="line"><div class="search">${icon('search',19)}<input id="query" type="search" aria-label="Search ${lift?'lifts':S.kind==='bowl'?'bowls':'trails'}" placeholder="Search ${lift?'lifts':S.kind==='bowl'?'bowls':'trails'}" autocomplete="off" value="${esc(S.q)}"><button id="clearQuery" data-action="clearQuery" aria-label="Clear search">${icon('x',17)}</button></div><button id="saveFilter" data-action="saved" class="square border" title="Show saved only" aria-label="Show saved only"></button></div>
     <div class="two filtersRow">${choose('status','Operating status',status,S.status)}${lift?choose('sort','Sort lifts',[['key','Key lifts first'],['wait','Shortest wait'],['name','Name A–Z']],S.sort):choose('grade','Trail difficulty',[['all','All levels'],...levels.map((g,i)=>[i,g])],S.grade)}</div>
@@ -4721,7 +4900,7 @@ function detailPanel(){
     $('panel').innerHTML='<div class="pad scroll"><div class="line between">'+btn('back',icon('back',17)+'Bowls','','textlink back')+favorite(i)+'</div>'+
       '<div class="itemtitle">'+badge(i)+'<h1>'+esc(i.n)+'</h1></div><div class="meta">'+statusTag(i)+' <span>'+esc(i.m)+'</span></div>'+
       '<p class="note">There’s no matching resort status for this bowl. The outline shows terrain only. Access and grooming are unknown.</p>'+
-      btn('wx',icon('camera',16)+'Snow &amp; cams','item','wxMiniLink')+areaDetails(terrain,i)+'</div>'+defaultFoot();
+      btn('wx',icon('snow',16)+'Snow here','item','wxMiniLink')+areaDetails(terrain,i)+'</div>'+defaultFoot();
     return;
   }
   const p=terrain?null:mainProfile(i.id);
@@ -4734,7 +4913,7 @@ function detailPanel(){
   $('panel').innerHTML=`<div class="pad scroll"><div class="line between">${btn('back',icon('back',17)+(S.returnTab==='plan'?'Plan a lap':S.returnTab==='day'?'My day':S.kind==='lift'?'Lifts':S.kind==='bowl'?'Bowls':'Trails'),'','textlink back')}${favorite(i)}</div>
   <div class="itemtitle">${badge(i)}<h1>${esc(i.n)}</h1></div>
   <div class="meta">${statusTag(i)} <span>${mountainName(i)} · ${esc(area)}</span></div>
-  <div class="stampWrap wxEntry">${reportStamp()}${btn('wx',icon('camera',16)+'Snow &amp; cams','item','wxLink')}</div>
+  <div class="stampWrap wxEntry">${reportStamp()}${btn('wx',icon('snow',16)+'Snow here','item','wxLink')}</div>
   ${ahead&&S.returnTab==='plan'?'<div class="aheadInfo">'+icon('sun',17)+'<span>Actual report status above. Your all-open preview ignores closure times and reported waits.</span></div>':''}
   ${i.lift?`<p class="subline">${icon('clock',17)} ${hourText(i.from)} – ${hourText(i.to)} PT</p>`:`<p class="muted">${esc(i.zone)}</p><p class="subline">${icon('snow',17)} ${i.groom===true?'Reported groomed':i.groom===false?'Not groomed':'Grooming unreported'}</p>`}
   ${terrain?areaDetails(terrain,i):first}
@@ -5036,7 +5215,7 @@ function updateClocks(){
   if(live&&$('accuracy')&&$('accuracy').textContent!==recordingAccuracy())$('accuracy').textContent=recordingAccuracy();
 }
 function changeTab(t){
-  snowMap.close();
+  snowMap.close();snowMap.forget();
   if(t!=='map')leaveFollow();
   if(slopes.active())slopes.close();
   setExpanded(false);pauseReplay();S.tab=t;S.selected=0;S.returnTab=t;
@@ -5045,7 +5224,7 @@ function changeTab(t){
   if(t==='map')explorePanel();else if(t==='plan')planPanel();else dayPanel();
 }
 function openItem(id){
-  snowMap.close();
+  snowMap.close();snowMap.forget();
   leaveFollow();
   if(typeof id==='string'&&id.startsWith('friend:')){openCrew();return}
   if(slopes.active())slopes.close();
@@ -6055,12 +6234,12 @@ async function gemWeather(now=Date.now()){
   function overviewQuality(){
     const rows=qualityGroup(),models=[...estimates.values()].filter(r=>finite(r.air));
     const message=models.length?
-      (models.some(r=>r.issues.includes('Station times unavailable'))?'Resort station times are missing. Snow estimates have low confidence.':'Temperature comes from Whistler stations. Blackcomb estimates are less certain.'):
+      (models.some(r=>r.issues.includes('Station times unavailable'))?'Low confidence · Station times are missing.':'Temperature comes from Whistler stations. Blackcomb estimates are less certain.'):
       pending?'Checking station readings…':'There isn’t enough current evidence for a local estimate.';
     return `<section class="qIntro">
       <h2>Estimated snow quality</h2>
-      <p>Tap the terrain to check local weather. ${message}</p></section>
-      ${data&&!error&&!isOld()?'<p class="metByline">'+(data.model?'Hourly weather · 1 km model from '+external('https://open-meteo.com/en/docs/gem-api','Open-Meteo ↗'):modelWaiting?'Checking hourly weather…':'Hourly model unavailable. Using available reports.')+'</p>':''}${rows}
+      <p>Tap anywhere to check snow. ${message}</p></section>${rows}
+      ${data&&!error&&!isOld()?'<p class="metByline">'+(data.model?'Hourly weather · 1 km model from '+external('https://open-meteo.com/en/docs/gem-api','Open-Meteo ↗'):modelWaiting?'Checking hourly weather…':'Hourly model unavailable. Using available reports.')+'</p>':''}
       <p class="wxNote">Estimates describe possible snow texture where snow is present. Check trail status separately. These areas are approximate.</p>`;
   }
   function qualityDetails(p,trail,spot=null){
@@ -6092,7 +6271,7 @@ async function gemWeather(now=Date.now()){
       ${q.pair?`<div class="qConditions">Resort air ${airLabel(q.air)} · ${sun[q.solar]}</div>`:''}
       <p>${pending&&!data&&q.kind==='unknown'?'Waiting for a fresh weather report.':q.why}</p>
       ${q.issues?.length?`<div class="qIssues">${q.issues.map(esc).join(' · ')}</div>`:''}
-      ${available?action('hourly','Hourly weather ↓','metJump'):''}
+      ${available?action('hourly','Hourly weather →','metJump'):''}
       ${lines.length?`<details id="qWhy"><summary>How we estimated this</summary>${lines.map(t=>`<p>${t}</p>`).join('')}
       <p>These are rules of thumb. We treat air within about 2°C of freezing as variable, widening that range when the station check disagrees. Wind effects are flagged from 25 km/h with recent snow. Texture has not been verified on the slope. Check signs and closures separately.</p></details>`:''}
       </section>${pointHistory(p,q)}`;
@@ -6122,7 +6301,8 @@ async function gemWeather(now=Date.now()){
     if(!sectionSamples.length)return '';
     return `<div class="qProfile"><div class="qTracks">${sectionSamples.map((p,i)=>{
       const q=estimate(p,qualityTrail(p,item));
-      return `<button data-action="wx" data-v="part-${i}" aria-pressed="${sectionIndex===i}"><span>${['Upper','Middle','Lower'][i]}</span><b>${metres(p.height)}</b><small>${q.brief}</small></button>`;
+      const summary=mode==='weather'?(finite(q.air)?airLabel(q.air):'—'):q.brief;
+      return `<button data-action="wx" data-v="part-${i}" aria-pressed="${sectionIndex===i}"><span>${['Upper','Middle','Lower'][i]}</span><b>${metres(p.height)}</b><small>${summary}</small></button>`;
     }).join('')}</div><small>Three points along the longest mapped section</small></div>`;
   }
   function resetSelection(){
@@ -6149,18 +6329,78 @@ async function gemWeather(now=Date.now()){
   function stationRow(s,detail=false){
     const id=Object.keys(stationKeys).find(k=>stationKeys[k]===s.name);
     const wind=finite(s.wind)?s.wind+' km/h':'—';
-    return action('pick-'+id,`<span class="wxGauge ${s.temp===null?'missing':s.temp>0?'warm':''}">${temp(s.temp)}</span>
+    return action('station-'+id,`<span class="wxGauge ${s.temp===null?'missing':s.temp>0?'warm':''}">${temp(s.temp)}</span>
       <span class="wxGrow"><b>${esc(s.name)}</b><small>${metres(s.elevation)}${s.updatedAt?' · '+shortTime(s.updatedAt)+' PT':''}</small></span>
       <span class="wxWind">${badge('breeze',16)} ${wind}</span>${badge('nextCam',15)}`,'wxRow'+(detail?' wxNear':''),'Weather at '+s.name+', '+temp(s.temp)+' C, wind '+wind);
   }
-  function cameraRow(c){
-    return action('pick-'+c.id,`<span class="wxCameraIcon">${cameraIcon()}</span><span class="wxGrow"><b>${esc(c.name)}</b>
+  function cameraRow(c,preview=false){
+    return action((preview===true?'near-':'pick-')+c.id,`<span class="wxCameraIcon">${cameraIcon()}</span><span class="wxGrow"><b>${esc(c.name)}</b>
       <small>${c.mountain} · ~${metres(c.elevation)}</small></span>${badge('nextCam',17)}`,'wxRow','Open '+c.name+' camera');
   }
   function relative(h){
     const f=level();if(!finite(f)||!finite(h))return '';
     const d=h-f;
     return `<div class="wxDelta"><i class="wxDash"></i>${Math.abs(d)<50?'Near':`~${metres(Math.abs(d))} ${d>0?'above':'below'}`} the ${metres(f)} forecast freezing level</div>`;
+  }
+  const mountainNames=['Whistler','Blackcomb'];
+  function cameraList(except=null){
+    return mountainNames.map(m=>{
+      const rows=cameras.filter(c=>c.mountain===m&&c.id!==except);
+      return rows.length?`<section class="wxSection"><h3>${m}</h3>${rows.map(c=>cameraRow(c)).join('')}</section>`:'';
+    }).join('');
+  }
+  function jump(v,label,k){
+    return action(v,badge(k,19)+`<span>${label}</span>`+badge('nextCam'),'wxJump');
+  }
+  function blackcombReadings(){
+    if(error||!data?.model)return [];
+    return qualityPlaces.filter(c=>c.mountain==='Blackcomb').flatMap(c=>{
+      const cell=pointWeather(qPoint(c),data)?.cell;
+      return cell?.usable&&finite(cell.last.temp)?[{c,a:cell.last}]:[];
+    });
+  }
+  function stationList(withModel){
+    const weather=data?.stations||[];
+    const observations=`<section class="wxSection wxStationList"><h3>${withModel?'Whistler · resort stations':'Weather by elevation'}</h3>
+      ${weather.length?weather.map(s=>stationRow(s)).join(''):'<p class="wxNote">Station readings unavailable.</p>'}
+      <p class="wxNote">Air temperature in °C and wind in km/h. ${weather.some(s=>!s.updatedAt)?'Some station times are unavailable. ':''}</p></section>`;
+    if(!withModel)return observations;
+    const readings=blackcombReadings();
+    return observations+`<section class="wxSection"><h3>Blackcomb · model estimates</h3>
+      ${readings.length?readings.map(({c,a})=>{
+        const heat=temp(Math.round(a.temp)),wind=finite(a.wind)?Math.round(a.wind)+' km/h':'—';
+        return action('feel-'+c.id,`<span class="wxGauge wxModel">~${heat}</span>
+          <span class="wxGrow"><b>${esc(locationName(c))}</b><small>${metres(qPoint(c).height)} · ${shortTime(a.at)} PT</small></span>
+          <span class="wxWind">${badge('breeze',16)} ${wind}</span>${badge('nextCam',15)}`,'wxRow');
+      }).join(''):'<p class="wxNote">'+(modelWaiting||pending?'Checking hourly estimates…':'No recent model readings. The resort stations are all on Whistler.')+'</p>'}</section>`;
+  }
+  function layerContent(detail){
+    if(detail)return pick?focusHTML():localHTML();
+    if(mode==='feel')return overviewQuality();
+    if(mode==='weather')return `<p class="wxTip">${badge('pin',17)}Tap the map for hourly weather. Model estimates start with ~.</p>`+stationList(true)+valleyHTML()+reportHTML();
+    if(mode==='cameras')return cameraList();
+    return reportHTML()+`<p class="wxTip">${badge('pin',17)}Tap a pin for a view or reading. Tap the terrain to compare elevations.</p>`+valleyHTML()+stationList(false)+`<div class="wxSection"><h3>Mountain cameras</h3>${cameras.map(c=>cameraRow(c)).join('')}</div>`;
+  }
+  function layerBar(detail){
+    const title={feel:'Snow',weather:'Weather',cameras:'Mountain cameras',all:'Snow report'}[mode];
+    const back={feel:'All snow estimates',weather:'All weather',cameras:'All cameras',all:'Snow report'}[mode];
+    const link=mode==='feel'?action('all','Snow report','wxAction'):mode==='all'?action('feel','Snow quality','wxAction'):'';
+    panel.setAttribute('aria-label',title);
+    return `<div class="wxBar">${detail?action(nearby?'returnPoint':'overview',badge('back',18)+(nearby?'Back to pin':back),'wxText'):`<h1>${title}</h1>`}
+      ${detail?action('focus',badge('fit',18),'wxCircle','Center this location'):link}
+      ${action('refresh',badge('refresh',18),'wxCircle'+(pending?' spinning':''),'Refresh '+title.toLowerCase())}</div>`;
+  }
+  function pointContent(trail,cam,nearest){
+    if(mode==='cameras')return `<h3>Nearby camera · ${distance(distTo(point,cam))} away</h3>${cameraRow(cam,true)}${cameraList(cam.id)}`;
+    const stationReading=nearest?`<h3>Nearest reading · ${distance(distTo(point,nearest))} away</h3>${stationRow(station(nearest.id),true)}`:'';
+    if(mode==='weather'){
+      const s=station(areaFocus?.id);
+      const reading=s?`<div class="wxReading"><b>${temp(s.temp)}${finite(s.temp)?'C':''}</b><div>Resort station · ${metres(s.elevation)}
+        <small>${finite(s.wind)?'Wind '+s.wind+' km/h':'Wind unavailable'} · ${s.updatedAt?stamp(s.updatedAt):'Time unavailable'}</small></div></div>`:'';
+      const history=pointHistory(point,estimate(point,trail,areaFocus));
+      return reading+sectionHTML()+history+(weatherCell?'':`<p class="wxNote">${pending||modelWaiting?'Checking hourly weather…':'Hourly weather unavailable for this point.'}</p>`)+relative(point.height)+(s?'':stationReading)+jump('feel','Snow at this point','snow');
+    }
+    return sectionHTML()+qualityDetails(point,trail,areaFocus)+relative(point.height);
   }
   function localHTML(){
     if(!point)return '';
@@ -6169,21 +6409,24 @@ async function gemWeather(now=Date.now()){
     const closest=list=>list.slice().sort((a,b)=>distTo(point,a)-distTo(point,b))[0];
     const nearest=closest(places.filter(c=>station(c.id)));
     const hasMountain=['Whistler','Blackcomb'].includes(i?.m);
-    const cam=closest(places.filter(c=>c.image&&(!hasMountain||c.mountain===i.m)));
+    const cam=closest(places.filter(c=>c.image&&(!hasMountain||c.mountain===i.m)))||closest(cameras);
     const g=i&&!i.lift?trail.groom===true?'Groomed':trail.groom===false?'Not groomed':'':'';
     const heights=i?mainProfile(i.id)?.c.map(q=>q[2]).filter(finite):null;
     const range=heights?.length?[Math.min(...heights),Math.max(...heights)]:null;
     const f=level();
-    return `<div class="wxLocal"><div class="wxKicker">${badge('pin')} ${areaFocus?areaFocus.mountain:i?'Mapped terrain':'Selected point'}</div><h2>${esc(areaFocus?locationName(areaFocus):i?.n||'Snow at this elevation')}</h2>
+    const snow=mode==='feel'||mode==='all';
+    const fallback=snow?'Snow at this elevation':mode==='weather'?'Local weather':'Selected point';
+    const overview=`<div class="wxLocal"><div class="wxKicker">${badge('pin')} ${areaFocus?areaFocus.mountain:i?'Mapped terrain':'Selected point'}</div><h2>${esc(areaFocus?locationName(areaFocus):i?.n||fallback)}</h2>
       ${beyondChart()?'<p class="wxNote">This point is outside the tilted map. Showing the resort overview with readings nearest to your selected point.</p>':''}
       <p><b>~${metres(point.height)}</b> · ${point.angle.toFixed(0)}° slope · ${point.aspect==='Flat'?'Flat':point.aspect+' facing'}</p>
-      ${i?`<div class="wxRun">${conditionState()==='Live'?esc([i.status,g,'Live report'].filter(Boolean).join(' · ')):'Current status unavailable · '+esc(conditionState())}</div>`:''}
-      ${sectionHTML()}${qualityDetails(point,trail,areaFocus)}
-      ${relative(point.height)}
+      ${i&&snow?`<div class="wxRun">${conditionState()==='Live'?esc([i.status,g,'Live report'].filter(Boolean).join(' · ')):'Current status unavailable · '+esc(conditionState())}</div>`:''}
+      ${pointContent(trail,cam,nearest)}`;
+    if(!snow)return overview+'</div>';
+    return overview+`
       ${data?.snow?.surface?`<div class="wxOverviewHint">Resort surface · ${esc(data.snow.surface)} · ${stamp(data.snow.updatedAt)}</div>`:''}
       ${range&&range[1]-range[0]>100?`<p class="wxNote">Mapped section ~${metres(range[0])} to ${metres(range[1])}.${finite(f)&&range[0]<f&&range[1]>f?' The forecast freezing level falls within this range.':''}</p>`:''}
       ${nearest?`<h3>Nearest reading · ${distance(distTo(point,nearest))} away</h3>${stationRow(station(nearest.id),true)}`:''}
-      <h3>Nearby camera · ${distance(distTo(point,cam))} away</h3>${cameraRow(cam)}
+      <h3>Nearby camera · ${distance(distTo(point,cam))} away</h3>${cameraRow(cam,true)}
       <div class="wxNote">The resort doesn’t publish snow depth or texture for this point. Slope and elevation are estimates.</div>
       ${action('slope',badge('slope')+'Inspect this slope','wxOutline')}</div>`;
   }
@@ -6192,48 +6435,34 @@ async function gemWeather(now=Date.now()){
     const s=station(c.id);
     const reading=s?`<div class="wxReading"><b>${temp(s.temp)}${finite(s.temp)?'C':''}</b><div><strong>${esc(s.name)}</strong> · ${metres(s.elevation)}
       <small>${finite(s.wind)?'Wind '+s.wind+' km/h':'Wind unavailable'} · ${s.updatedAt?stamp(s.updatedAt):'Time unavailable'}</small></div></div>`:'';
-    return `<div class="wxFocus"><div class="wxBetween"><h2>${esc(c.name)}</h2>${action('focus',badge('fit',18),'wxCircle','Center this location')}</div>
+    return `<div class="wxFocus"><h2>${esc(c.name)}</h2>
       <small>${c.mountain} · ~${metres(c.elevation)}${c.id==='stake'?' · Pig Alley':''}</small>
-      ${mode==='weather'?reading:''}
+
       ${c.image?`<div id="wxPhoto"><button data-action="wx" data-v="enlarge" aria-label="Enlarge ${esc(c.name)} image" id="wxZoom"><img referrerpolicy="no-referrer" id="wxImg" hidden alt="${esc(c.name)} mountain camera"><i>${badge('expand',17)}</i></button>
       <span id="wxImageNote">Loading camera…</span></div>
       <div class="wxBetween wxPhotoLinks">${action('prev',badge('back'),'wxCircle','Previous camera')}<div id="wxFrameTime"></div>${action('next',badge('nextCam'),'wxCircle','Next camera')}</div>
       <div class="wxBetween wxLinks">${external(nativeApp?c.source:c.player,nativeApp||c.id==='maze'?'Resort cameras ↗':'Watch stream ↗')}${action('image',badge('refresh',15)+'Refresh image','wxText')}</div>`:''}
-      ${mode==='weather'?'':reading}
+      ${reading}
       ${c.id==='creek'||c.id==='maze'?action(c.id==='creek'?'pick-maze':'pick-creek',cameraIcon()+(c.id==='creek'?'See Creekside lift queue':'See Creekside village view'),'wxAlt'):''}
-      ${relative(c.elevation)}
-      ${qualityDetails(qPoint(c),{},c)}
-      ${!s&&c.mountain==='Blackcomb'?'<p class="wxNote">No Blackcomb station in the resort feed. Compare this view with the Whistler readings below.</p>':''}
+      ${jump('feel',nearby?'Snow at pin':'Snow here','snow')}${jump('weather',nearby?'Weather at pin':'Weather here','sky')}
       </div>`;
   }
-  function render(reset){
+  function render(reset,switched=false){
     if(!active)return;
     if(mode==='feel')measurePlaces();
     const scroll=panel.scrollTop,keepOpen=reset?[]:['qWhy','metMath','metCompare'].filter(id=>$(id)?.open);
-    if(reset)weatherOffset=24;
+    if(reset)weatherOffset=switched?hourAtPoint:24;
     weatherCell=null;
     const detail=!!point||!!pick;
     const errorText=error?(data?'Update failed · showing the last readings':'Snow report unavailable · try refresh'):older?'An older report arrived. Kept the newer readings.':isOld()?'Last check is over 10 minutes old':'';
-    const weather=data?.stations||[],overview=mode!=='cameras';
-    panel.innerHTML=`<div class="wxBar">${detail?action('overview',badge('back',18)+'All locations','wxText'):'<h1>Snow & cams</h1>'}
-      ${action('refresh',badge('refresh',18),'wxCircle'+(pending?' spinning':''),'Refresh snow and camera')}${action('close',badge('x',18),'wxCircle','Close snow and cameras')}</div>
-      <div class="wxContent">
+    panel.innerHTML=layerBar(detail)+`<div class="wxContent">
+      ${S.tab==='plan'&&activeRoute?`<p class="wxContext">${assumedMap()?'All-open preview · May cross closed terrain':'Planned route · Check current closures'}</p>`:''}
       ${errorText?`<div role="status" class="wxError">${errorText}</div>`:''}
       ${pending&&!data?'<div class="wxNote" role="status">Checking the resort…</div>':''}
-      ${focusHTML()}${localHTML()}
-      ${mode==='feel'&&!detail?overviewQuality():''}
-      ${!detail&&mode==='weather'?valleyHTML():''}
-      ${overview||detail?reportHTML():''}
-      ${!detail&&mode!=='weather'&&mode!=='cameras'?valleyHTML():''}
-      ${!detail&&mode!=='feel'?`<p class="wxTip">${badge('pin',17)}Tap a pin for a view or reading. Tap the terrain to compare elevations.</p>`:''}
-      ${!detail&&mode==='weather'&&data?.model&&!error&&!isOld()?'<p class="wxNote">Tap terrain for hourly estimates from the 1 km weather model.</p>':''}
-      ${overview||detail?`<div class="wxSection"><h3>Weather by elevation</h3>
-        ${weather.length?weather.map(s=>stationRow(s)).join(''):'<p class="wxNote">Station readings unavailable.</p>'}
-        <p class="wxNote">Air temperature in °C and wind in km/h. ${weather.some(s=>!s.updatedAt)?'Some station times are unavailable. ':''}These stations are on the Whistler side.</p></div>`:''}
-      ${mode!=='weather'||detail?`<div class="wxSection"><h3>Mountain cameras</h3>${cameras.map(cameraRow).join('')}</div>`:''}
-      ${!overview&&!detail?reportHTML():''}
-      <div class="wxFoot"><p class="wxNote">Snowfall and surface are resort-wide. Camera and station pins are approximate. The forecast line estimates the freezing elevation. Snow and surface conditions can change on either side.</p>
-      <p class="wxNote">${data?'Report fetched '+stamp(data.fetchedAt)+'. ':''}Checks every 5 minutes while open. Camera images may be delayed.</p>
+      ${mode==='all'&&detail&&!pick?reportHTML():''}
+      ${layerContent(detail)}
+      <div class="wxFoot"><p class="wxNote">${mode==='cameras'?'Camera pins are approximate. Images may be delayed.':'Snowfall totals are resort-wide. Conditions can change on either side of the forecast freezing level.'}</p>
+      <p class="wxNote">${data?'Report fetched '+stamp(data.fetchedAt)+'. ':''}Checks conditions every 5 minutes while open.</p>
       ${data?.nesters?`<p class="wxNote">Contains information licenced under the ${external('https://eccc-msc.github.io/open-data/en/licence/','Data Server End-use Licence of Environment and Climate Change Canada')}.</p>`:''}
       ${data?.model?`<p class="wxNote">Weather model and hourly calculations adapted from ${external('https://open-meteo.com/en/docs/gem-api','Open-Meteo')} · ${external('https://creativecommons.org/licenses/by/4.0/','CC BY 4.0')}. ${external('https://whistlerpeak.com/winds/','Compare alpine station charts ↗')}</p>`:''}
       <div class="wxBetween">${external(source,'Resort snow report')}${external(cameras[0].source,'Resort cameras')}</div></div></div>`;
@@ -6342,20 +6571,27 @@ async function gemWeather(now=Date.now()){
   function markers(){
     visible=places.filter(c=>mode==='all'||mode==='cameras'&&c.image||mode==='weather'&&stationKeys[c.id]||pick===c.id);
     if(mode==='feel')visible=qualityPlaces;
+    const models=mode==='weather'?blackcombReadings():[];
+    if(models.length)visible.push(...models.map(r=>r.c));
     if(pick==='maze'&&!visible.some(c=>c.id==='creek'))visible.push(place('creek'));
     overlay.innerHTML=visible.map(c=>{
       if(mode==='feel'){
         const q=estimates.get(c.id);
         return `<button data-action="wx" data-v="feel-${c.id}" id="wxPin-${c.id}" class="wxPin qPin ${q.kind}" aria-pressed="${areaFocus?.id===c.id}" aria-label="${esc(locationName(c))} · ${q.label}"><span>${esc(locationName(c))}</span><b>${q.brief}</b></button>`;
       }
-      const selected=c.id===pick||pick==='maze'&&c.id==='creek';
+      const model=models.find(r=>r.c===c);
+      if(model){
+        const value=temp(Math.round(model.a.temp));
+        return `<button data-action="wx" data-v="feel-${c.id}" id="wxPin-${c.id}" class="wxPin wxStation wxModelPin" aria-pressed="${areaFocus?.id===c.id}" aria-label="${esc(locationName(c))} · model estimate ${value}C"><span>${esc(locationName(c))}</span><b>~${value}</b></button>`;
+      }
+      const selected=c.id===pick||c.id===areaFocus?.id||pick==='maze'&&c.id==='creek';
       const s=mode!=='cameras'?station(c.id):null;
       const hasCam=c.image&&mode!=='weather';
       const name=mode==='weather'?stationKeys[c.id]:short[c.id];
       const t=s&&finite(s.temp)?`<b class="${s.temp>0?'wxPositive':''}">${temp(s.temp)}</b>`:'';
       return `<button data-action="wx" data-v="pick-${c.id}" id="wxPin-${c.id}" class="wxPin${mode==='weather'?' wxStation':''}" aria-pressed="${selected}" aria-label="${esc(name)}${hasCam?' camera':''}${s?' · '+temp(s.temp)+' C':''}">${hasCam?cameraIcon():t?'':badge('breeze')}<span>${esc(name)}</span>${t}</button>`;
     }).join('');
-    for(const b of $('wxModes').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.v===mode));
+    updateModes();
     const label=$('wxLevel'),f=level();
     label.hidden=mode==='cameras'||!showFreeze||!finite(f);
     label.innerHTML=label.hidden?'':`<i class="wxDash"></i>${metres(f)} · forecast freezing level`;
@@ -6364,7 +6600,7 @@ async function gemWeather(now=Date.now()){
     if(!active)return;
     drawLine();
     const {w,h}=view,compact=w<660,margin=compact?5:12;
-    const top=innerWidth<=735?51:65,bottom=innerWidth<=735?31:40;
+    const top=innerWidth<=735?10:18,bottom=innerWidth<=735?31:40;
     const used=[];
     const clear=(x,y,width,height)=>used.every(r=>Math.abs(x-r.x)>=(width+r.width)/2+4||Math.abs(y-r.y)>=(height+r.height)/2+5);
     const reserve=(x,y,width,height)=>used.push({x,y,width,height});
@@ -6414,6 +6650,130 @@ async function gemWeather(now=Date.now()){
     }
   }
 
+  // A shared map selection lives in memory only. Slopes uses a different
+  // projection, so carry the original ground sample instead of screen pixels.
+  let parked=null,nearby=null,shownCamera='',hourAtPoint=24,priorLayer='';
+  const currentLayer=()=>slopes.active()?'slopes':active?(mode==='all'?'feel':mode):S.tab==='map'?'trails':S.tab;
+  function updateModes(){
+    const layer=currentLayer();
+    for(const b of $('wxModes').querySelectorAll('button')){
+      b.setAttribute('aria-pressed',String(b.dataset.v===layer));
+    }
+    for(const b of document.querySelectorAll('nav button')){
+      b.classList.toggle('active',layer===b.dataset.v);
+      b.setAttribute('aria-pressed',String(layer===b.dataset.v));
+    }
+  }
+  function layerFocus(){
+    const layer=currentLayer();
+    document.querySelector('[data-action="mapMode"][data-v="'+layer+'"],nav button.active')?.focus({preventScroll:true});
+  }
+  function forget(){
+    parked=null;nearby=null;shownCamera='';hourAtPoint=24;priorLayer='';
+    $('returnPin').hidden=true;
+  }
+  function snapshot(){
+    if(pick&&nearby)return nearby;
+    if(pick){
+      const c=place(pick);
+      return {p:qPoint(c),name:c,id:0,sections:[],index:-1};
+    }
+    return point?{p:point,name:areaFocus,id:item,sections:sectionSamples,index:sectionIndex}:null;
+  }
+  function restore(s){
+    resetSelection();nearby=null;pick='';point=s?.p||null;areaFocus=s?.name||null;
+    item=s?.id||0;sectionSamples=s?.sections||[];sectionIndex=s?.index??-1;
+  }
+  function pinOnTrails(){
+    if(active||slopes.active()||S.tab!=='map'||!parked)return;
+    const p=parked.p;
+    if(p.gpsSample||S.selected&&parked.id!==S.selected)return;
+    const [x,y]=pos(project([p.x,p.y,p.height]));
+    circle(x,y,12,'#205ec933');circle(x,y,6,'#1159c4','#fff',2.5);
+  }
+  function parkPin(s){
+    parked=s;
+    const pin=$('returnPin');
+    pin.hidden=!s||!!s.p.gpsSample||!!S.selected;
+    if(!pin.hidden){
+      const label=s.name?locationName(s.name):metres(s.p.height);
+      pin.innerHTML=badge('pin',15)+esc(label)+badge('x',15);
+      pin.setAttribute('aria-label','Clear pinned location '+label);
+    }
+  }
+  function backFromSlopes(){
+    if(priorLayer)switchLayer(priorLayer);
+    else if(S.tab==='map')switchLayer('trails');
+    else slopes.close();
+    layerFocus();
+  }
+  function switchLayer(next){
+    if(!['trails','feel','weather','cameras','slopes','all'].includes(next))return;
+    if((active?mode:currentLayer())===next)return;
+    priorLayer=next==='slopes'&&active?mode:'';
+    $('layerbox').hidden=true;unhover();
+    let changedSlope=false;
+    let s=active?snapshot():parked;
+    if(slopes.active()){
+      const p=slopes.pinned();
+      if(!p){s=null;forget()}
+      else if(!s||p.x!==s.p.x||p.y!==s.p.y){changedSlope=true;s={p:p.gpsSample?{...p,gpsAccuracy:hereNow()?.accuracy??Infinity}:p}}
+      slopes.close();
+    }
+    if(active&&['weather','feel'].includes(mode))hourAtPoint=weatherOffset;
+    if(next==='trails'||next==='slopes'){
+      if(active)close(true);
+      if(next==='trails'&&S.tab!=='map'){
+        const {x,y,z}=view;
+        changeTab('map');
+        if(s){Object.assign(view,{x,y,z});bound()}
+      }
+      if(next==='slopes'){
+        slopes.open(s?.p||null);
+        parked=s;
+      }else{
+        parkPin(s);
+        if(s?.p&&!s.p.gpsSample){
+          const [x,y]=pos(project([s.p.x,s.p.y,s.p.height]));
+          if(x<0||x>view.w||y<0||y>view.h){
+            const [a,b]=project([s.p.x,s.p.y,s.p.height]);
+            if(Math.abs(a)<8100&&Math.abs(b+100)<6000){view.x=a;view.y=b;bound()}
+          }
+        }
+      }
+      updateModes();invalidate();return;
+    }
+    if(!active){
+      if(!s&&S.selected){
+        const id=S.selected,path=mainProfile(id)?.c;
+        const a=areaById[id]?.point||path?.[Math.floor(path.length/2)];
+        const sections=profileSamples(id),p=sections[1]||(a&&ground.sample(a[0],a[1]));
+        if(p)s={p,id,sections,index:sections.length?1:-1};
+      }
+      open(s?.p||null,0,next,true,s);
+      if(changedSlope&&point&&!beyondChart())focus();
+    }else{
+      if(pick&&mode==='cameras')shownCamera=!nearby&&camera(pick)?pick:'';
+      clearImage();restore(s);mode=next;
+      if(mode==='cameras'&&shownCamera&&s?.name?.id===shownCamera){
+        pick=shownCamera;point=null;areaFocus=null;
+      }
+      render(true,true);
+      if(pick)loadImage();
+    }
+    updateModes();
+  }
+  document.addEventListener('keydown',e=>{
+    if(e.target?.dataset?.action!=='mapMode'||e.metaKey||e.ctrlKey||e.altKey)return;
+    const keys=['ArrowRight','ArrowLeft','Home','End'];
+    if(!keys.includes(e.key))return;
+    const modes=Array.from($('wxModes').querySelectorAll('button'));
+    const i=modes.indexOf(e.target),n=modes.length;
+    if(i<0)return;
+    e.preventDefault();
+    modes[[(i+1)%n,(i+n-1)%n,0,n-1][keys.indexOf(e.key)]].click();
+  });
+
   function beyondChart(){
     if(!point)return false;
     const [x,y]=project([point.x,point.y,point.height]);
@@ -6428,48 +6788,59 @@ async function gemWeather(now=Date.now()){
       view.z=Math.max(view.z,factor);view.x=x;view.y=y;invalidate();
     }
   }
-  function select(id){
+  function select(id,preview=false){
     if(!place(id))return;
+    const context=preview&&point?snapshot():null;
+    const currentHour=weatherOffset;
+    forget();nearby=context;
+    if(nearby){mode='cameras';hourAtPoint=currentHour}
+    if(mode==='all'&&!camera(id))mode='weather';
+    if(mode==='weather'&&stationKeys[id]){selectPlace(place(id));return}
     resetSelection();clearImage();leaveFollow();unhover();
     pick=id;point=null;item=0;
-    if(mode==='feel')mode='all';
-    if(mode==='weather'&&!stationKeys[id]||mode==='cameras'&&!camera(id))mode='all';
+    if(mode==='feel')mode=camera(id)?'cameras':'weather';
+    if(mode==='weather'&&!stationKeys[id])mode='cameras';
+    if(mode==='cameras'&&!camera(id))mode='weather';
     setExpanded(false);render(true);
     const [x,y]=pos(anchor(place(id)));
-    if(x<20||x>view.w-60||y<55||y>view.h-28)focus();
+    if(!nearby&&(x<20||x>view.w-60||y<55||y>view.h-28))focus();
     if(camera(id))loadImage();
   }
   function inspect(p,id=0,c=null){
     if(!p)return;
     leaveFollow();clearImage();unhover();
     resetSelection();areaFocus=c;pick='';point=p;item=id;
-    if(mode==='cameras')mode='all';
+    forget();
     setExpanded(false);render(true);
   }
-  function open(p=null,id=0,initial='all'){
+  function open(p=null,id=0,initial='all',keep=false,context=null){
     if(active)return;
     if(slopes.active())slopes.close();
-    if(S.tab!=='map')changeTab('map');
-    leaveFollow();unhover();setExpanded(false);
+    pauseReplay();
+    if(!keep){leaveFollow();setExpanded(false)}
+    unhover();$('returnPin').hidden=true;
     previous={x:view.x,y:view.y,z:view.z,w:view.w,h:view.h};
     resetSelection();active=true;mode=initial;pick='';point=p;item=id;
-    if(p?.gpsSample)point={...p,gpsAccuracy:hereNow()?.accuracy??Infinity};
+    if(context)restore(context);
+    if(p?.gpsSample)point={...p,gpsAccuracy:p.gpsAccuracy??hereNow()?.accuracy??Infinity};
     if(id){
       sectionSamples=profileSamples(id);
       if(sectionSamples.length){point=sectionSamples[1];sectionIndex=1}
     }
     document.body.classList.add('wxOn');
-    panel.hidden=overlay.hidden=$('wxModes').hidden=false;
-    render(true);refresh(error);fitMap();
-    if(p)focus();
+    panel.hidden=overlay.hidden=false;
+    render(true,keep);refresh(error);
+    if(!keep){fitMap();if(p)focus()}else invalidate();
   }
-  function close(){
+  function close(keep=false){
     if(!active)return;
     active=false;resetSelection();clearTimeout(timer);clearImage();
     pick='';point=null;item=0;
-    panel.hidden=overlay.hidden=$('wxModes').hidden=$('wxLevel').hidden=true;
+    panel.hidden=overlay.hidden=$('wxLevel').hidden=true;
     overlay.innerHTML=panel.innerHTML='';
-    document.body.classList.remove('wxOn');
+    document.body.classList.remove('wxOn');updateModes();
+    if(keep){previous=null;invalidate();return}
+    forget();
     setExpanded(false);
     if(selfGPS.following&&hereNow()?.xy)centerGPS();
     else if(previous&&previous.w===view.w&&previous.h===view.h)Object.assign(view,previous);
@@ -6485,23 +6856,20 @@ async function gemWeather(now=Date.now()){
     return true;
   }
   function run(v){
-    if(v==='open'){open();return}
-    if(v==='here'){open(slopes.selectedPoint());return}
-    if(v==='item'){
-      const id=S.selected,path=mainProfile(id)?.c;
-      const loc=areaById[id]?.point||path?.[Math.floor(path.length/2)];
-      open(loc?ground.sample(loc[0],loc[1]):null,id);return;
-    }
+    if(v==='open'){switchLayer('all');return}
+    if(v==='here'){if(slopes.pinned())switchLayer('feel');else open(slopes.selectedPoint(),0,'feel');return}
+    if(v==='item'){switchLayer('feel');return}
     if(!active)return;
-    if(v==='close'){close();return}
+    if(v==='close'){close();layerFocus();return}
     if(v.startsWith('feel-')){selectPlace(qualityPlaces.find(c=>c.id===v.slice(5)));return}
     if(v.startsWith('part-')){
       const i=Number(v.slice(5));
       if(sectionSamples[i]){leaveFollow();weatherOffset=24;sectionIndex=i;point=sectionSamples[i];focus();render(false)}
       return;
     }
-    if(v==='slope'){const p=point;close();if(p)slopes.open(p);return}
+    if(v==='slope'){switchLayer('slopes');return}
     if(v==='hourly'){
+      if(mode!=='weather')switchLayer('weather');
       const box=$('metHourly'),bar=panel.querySelector('.wxBar');
       if(box)panel.scrollTop=Math.max(0,box.offsetTop-(bar?.offsetHeight||58)-5);
       return;
@@ -6510,23 +6878,34 @@ async function gemWeather(now=Date.now()){
     if(v==='focus'){leaveFollow();focus();return}
     if(v==='enlarge'){enlarge();return}
     if(v==='image'){loadImage();return}
+    if(v==='returnPoint'&&nearby){clearImage();restore(nearby);render(true,true);return}
+    if(v.startsWith('near-')){select(v.slice(5),true);return}
+    if(v.startsWith('station-')){mode='weather';select(v.slice(8));return}
     if(v.startsWith('pick-')){select(v.slice(5));return}
     if(v==='prev'||v==='next'){
       const i=cameras.findIndex(c=>c.id===pick);
       select(cameras[(i+(v==='prev'?-1:1)+cameras.length)%cameras.length].id);return;
     }
-    if(['all','cameras','weather','overview','feel'].includes(v)){
-      resetSelection();leaveFollow();clearImage();mode=v==='overview'?(mode==='feel'?'feel':'all'):v;
+    if(['all','cameras','weather','feel'].includes(v)){switchLayer(v);return}
+    if(v==='overview'){
+      forget();resetSelection();leaveFollow();clearImage();
       pick='';point=null;item=0;setExpanded(false);render(true);fitMap();
     }
   }
   document.addEventListener('change',e=>{
     if(e.target.id==='wxFreeze'){showFreeze=e.target.checked;markers();invalidate()}
   });
-  return {run,active:()=>active,open,close,receive,paint,tap,focus,refreshPanel:()=>{if(active&&point)render(false)}};
+  return {run,backFromSlopes,switchLayer,updateModes,layerFocus,currentLayer,forget,pinOnTrails,active:()=>active,open,close,receive,paint,tap,focus,refreshPanel:()=>{if(active&&point)render(false)}};
 })();
 function action(a,v,b){
+  if(a==='slopeBack'&&slopes.active()){snowMap.backFromSlopes();return}
+  if(a==='mapMode'){snowMap.switchLayer(v);b?.focus?.({preventScroll:true});return}
+  if(a==='dropPin'){snowMap.forget();invalidate();return}
+  if(a==='tab'&&S.tab===v&&(slopes.active()||snowMap.active())){
+    slopes.close();snowMap.close();snowMap.forget();snowMap.updateModes();return
+  }
   if(a==='wx'){snowMap.run(v);return}
+  if(['mountain','fit','kind','resetFilters','home'].includes(a))snowMap.forget();
   if(a==='fit'&&snowMap.active()){snowMap.run('overview');return}
 
   if(a==='locate'){locate(v);return}
@@ -6653,8 +7032,10 @@ document.addEventListener('change',e=>{
 });
 document.addEventListener('keydown',e=>{
   if($('modal').open)return;
-  if(slopes.active()){if(e.key==='Escape')slopes.close();return}
+  if(slopes.active()){if(e.key==='Escape')snowMap.backFromSlopes();return}
+  if(e.key==='Escape'&&snowMap.active()&&$('layerbox').hidden){snowMap.run('close');snowMap.layerFocus();return}
   if(e.key==='Escape'){if(!$('layerbox').hidden)$('layerbox').hidden=true;else if(S.selected)changeTab(S.returnTab)}
+  if(snowMap.active())return;
   if(e.key==='/'&&$('query')&&document.activeElement!==$('query')){e.preventDefault();$('query').focus()}
 });
 for(const [id,handler] of [['gpxFile',importTrack],['reportFile',applyReport],['planFile',importPlans]]){
@@ -6684,6 +7065,8 @@ changeTab('map');resizeMap();
 if(location.hash==='#slopes')slopes.open();
 if(location.hash==='#snow')snowMap.open();
 if(location.hash==='#quality')snowMap.open(null,0,'feel');
+if(location.hash==='#weather')snowMap.open(null,0,'weather');
+if(location.hash==='#cams')snowMap.open(null,0,'cameras');
 if(location.hash==='#plan'){enterMode(true);changeTab('plan')}
 startConditions();
 startCrew();
