@@ -6,7 +6,11 @@ An independent ski planner for Whistler and Blackcomb. Open the link in Safari o
 
 ## Switch map views
 
-The top row keeps **Trails**, **Snow**, **Weather**, **Cams** and **Slopes** in the same order. The dark blue button shows the active view. **Plan** and **My day** stay beside the map controls.
+In portrait on a phone, the five map buttons are under your thumb at the bottom of the screen. **Trails**, **Snow**, **Weather**, **Cams** and **Slopes** stay in the same order. The light blue highlight marks the active view. On wide screens the controls sit at the top.
+
+- Tap **Locate me** once. While the map is following you, tap **Snow**, **Weather** or **Cams** to check your area. Pan to browse elsewhere. Tap **Recenter** to follow again or **Stop** to clear the location. Recording and sharing have separate controls.
+- In **Trails**, search or tap the heart for saved items. Tap the sliders to filter by status, sort lifts or choose a difficulty. Tap them again to collapse the filters. The number on the button counts active choices. **Clear filters** resets them.
+- Tap the stacked layers to customize the map. On short screens this panel also holds the key and extra zoom controls. Use the expand button to give the map more space.
 
 Select a run in **Trails**, tap **Snow** and choose **Lower** where available. Switch to **Weather** to see hourly readings for that section. In **Cams**, open the nearby camera and choose **Back to pin**. The tilted map keeps your zoom and location. **Slopes** uses an overhead map and carries the same terrain point. Selecting a new point replaces the old pin.
 
@@ -14,7 +18,7 @@ Open **Snow report** for resort totals and the forecast freezing level. In **Wea
 
 ## Snow quality estimates
 
-Open [Snow](https://lilyzhang183.github.io/fallline-whistler/#quality) or tap **Snow** above the map. Compare Whistler Peak, Roundhouse, Pig Alley, Whistler Village, Rendezvous, Glacier Creek and Blackcomb Base. Tap the terrain for a local estimate, including off marked runs. From a run, open **Snow here** to switch between **Upper**, **Middle** and **Lower** where available. These sample 10%, 50% and 90% of the longest mapped section. It must span at least 180 m with at least 75 m of fall between the samples.
+Open [Snow](https://lilyzhang183.github.io/fallline-whistler/#quality) or tap **Snow** in the map bar. Compare Whistler Peak, Roundhouse, Pig Alley, Whistler Village, Rendezvous, Glacier Creek and Blackcomb Base. Tap the terrain for a local estimate, including off marked runs. From a run, open **Snow here** to switch between **Upper**, **Middle** and **Lower** where available. These sample 10%, 50% and 90% of the longest mapped section. It must span at least 180 m with at least 75 m of fall between the samples.
 
 Expand **How we estimated this** to see which observations support the estimate and what is uncertain. Blackcomb combines Whistler station temperatures with local model estimates when available. Local wind, tree cover, crowds, clouds and overnight freezing can change how snow skis. The estimates have not been verified against on-slope texture observations. Check posted signs and closures separately.
 
@@ -44,7 +48,7 @@ Tap a location in **Snow**, then choose **Hourly weather**. Drag the slider to c
 
 Open [Cams](https://lilyzhang183.github.io/fallline-whistler/#cams), [Weather](https://lilyzhang183.github.io/fallline-whistler/#weather) or the [Snow report](https://lilyzhang183.github.io/fallline-whistler/#snow) directly. Seven [resort camera views](https://www.whistlerblackcomb.com/the-mountain/mountain-conditions/mountain-cams.aspx) share six approximate camera pins. Select Creekside to switch between the village and lift queue. Tap an image to enlarge it. Preview images can lag or be dark at night. The web app shows an image update time when the host provides one, which may differ from the capture time.
 
-**Tap terrain** or choose **Snow here** from Slopes to compare the selected elevation with the forecast freezing level. The amber line traces that elevation across the terrain model. Check the nearest station and camera, along with the latest available grooming report for a mapped run. Conditions at a point can differ from the closest observation. This line doesn't predict snow quality, indicate an open route or establish safety.
+**Tap terrain** or choose **Snow here** from Slopes to compare the selected elevation with the forecast freezing level. The blue-violet line traces that elevation across the terrain model. Check the nearest station and camera, along with the latest available grooming report for a mapped run. Conditions at a point can differ from the closest observation. This line doesn't predict snow quality, indicate an open route or establish safety.
 
 The [Whistler Blackcomb report](https://www.whistlerblackcomb.com/the-mountain/mountain-conditions/snow-and-weather-report) gives snowfall, base depth and surface for the resort. The Whistler Peak, Roundhouse, Pig Alley and Whistler Village stations report air temperature and wind. Consult the Rendezvous and Blackcomb Base cameras for Blackcomb views. There is no separate Blackcomb station in this feed. Missing readings are marked with a dash. Report, forecast and camera times can differ.
 
@@ -52,7 +56,7 @@ The layer checks every five minutes while visible. Its read-only service at `/ap
 
 ## Finding yourself on the map
 
-On **Trails**, tap **Locate me** beside **Mountain status**, or use the crosshair on either map. Allow location access when prompted. The dot shows your position, and the bar shows estimated accuracy in metres. Tap the dot or **Slopes** to inspect the terrain at that position. Slope angles are estimates from a terrain grid, and accuracy depends on your GPS signal.
+On **Trails**, tap **Locate me**, or use the crosshair on either map. Allow location access when prompted. The dot shows your position, and the bar shows estimated accuracy in metres. Tap the dot or **Slopes** to inspect the terrain at that position. Slope angles are estimates from a terrain grid, and accuracy depends on your GPS signal.
 
 Pan to explore, tap **Recenter** to follow again, or tap **Stop** to remove your dot. The locator runs while the map is open in the foreground. It does not start a recording, save your position or share it with friends. Recording and sharing have separate controls.
 
@@ -71,7 +75,7 @@ Use **Profile** to rename, sign out or delete your Fallline data. The map sends 
 
 ## Checking conditions
 
-Fallline checks the [Whistler Blackcomb terrain and lift report](https://www.whistlerblackcomb.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx) at launch and every five minutes while the tab is visible. It checks again on return if an update is due. The resort publishes on its own schedule. Tap the timestamp beside **Mountain status** to see the last successful check, refresh now or open the official sources.
+Fallline checks the [Whistler Blackcomb terrain and lift report](https://www.whistlerblackcomb.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx) at launch and every five minutes while the tab is visible. It checks again on return if an update is due. The resort publishes on its own schedule. Tap the timestamp to see the last successful check, refresh now or open the official sources.
 
 | Status | Meaning |
 | --- | --- |
