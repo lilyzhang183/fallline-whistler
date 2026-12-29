@@ -4,9 +4,22 @@
 
 An independent ski planner for Whistler and Blackcomb. Open the link in Safari on iPhone or in a desktop browser. The public map and planner work without signing in.
 
+## Snow quality estimates
+
+Open [Snow feel](https://lilyzhang183.github.io/fallline-whistler/#quality) or choose **Snow & cams → Snow feel**. Compare Whistler Peak, Roundhouse, Pig Alley, Whistler Village, Rendezvous, Glacier Creek and Blackcomb Base. Tap the terrain for a local estimate, including off marked runs. From a run, open **Snow & cams** to switch between **Upper**, **Middle** and **Lower** where available. These sample 10%, 50% and 90% of the longest mapped section. It must span at least 180 m with at least 75 m of fall between the samples.
+
+Expand **How we estimated this** to see which observations support the estimate and what is uncertain. Blackcomb relies on Whistler weather stations. Local wind, tree cover, crowds, clouds and overnight freezing can change how snow skis. The estimates have not been verified against on-slope texture observations. Check posted signs and closures separately.
+
+The model uses these rules of thumb on your device.
+
+- Use the 25 m terrain grid and interpolate air temperature between stations bracketing the selected elevation. Where possible, withhold each intermediate station and compare its temperature with the estimate from its neighbors. A discrepancy over 2°C reduces confidence and over 4°C suppresses interpolation. This check only tests air temperature at a station. Air temperature and snow surface temperature can differ.
+- Combine the resort surface report with the last 12 hours of snowfall, using 24 hours when the shorter total is absent. [Pig Alley snowfall](https://www.whistler.com/blog/post/the-science-behind-a-whistler-snow-report/) is a reference for the resort. It can differ substantially from the amount on a specific slope. Use grooming only for a current, verified open run selected directly or with an unambiguous centerline within 12 m. The all-open planner setting has no effect on these checks.
+- Use the [NOAA solar equations](https://gml.noaa.gov/grad/solcalc/solareqns.PDF) with slope direction and the terrain horizon to identify potential sunlight. Treat temperatures within about 2°C of freezing as uncertain. Flag possible wind effects in cold conditions with recent snow and wind of at least 25 km/h at a station within 3 km and 240 vertical metres. See [how aspect affects sun and wind exposure](https://avysavvy.avalanche.ca/en-ca/slope-aspect).
+- Confidence tops out at moderate. Untimed readings always lower it. Skip observations over an hour old and withhold estimates after a failed refresh, a check older than ten minutes, a snow report older than twelve hours, or inadequate station coverage. The forecast freezing line is independent of the calculation.
+
 ## Mountain cameras and snow
 
-Open [Snow & cams](https://lilyzhang183.github.io/fallline-whistler/#snow) from Explore or from a lift, run or bowl. Use **All**, **Cameras** or **Weather** above the map. Seven [resort camera views](https://www.whistlerblackcomb.com/the-mountain/mountain-conditions/mountain-cams.aspx) share six approximate camera pins. Select Creekside to switch between the village and lift queue. Tap an image to enlarge it. Preview images can lag or be dark at night. The web app shows an image update time when the host provides one, which may differ from the capture time.
+Open [Snow & cams](https://lilyzhang183.github.io/fallline-whistler/#snow) from Explore or from a lift, run or bowl. Use **All**, **Cameras**, **Weather** or **Snow feel** above the map. Seven [resort camera views](https://www.whistlerblackcomb.com/the-mountain/mountain-conditions/mountain-cams.aspx) share six approximate camera pins. Select Creekside to switch between the village and lift queue. Tap an image to enlarge it. Preview images can lag or be dark at night. The web app shows an image update time when the host provides one, which may differ from the capture time.
 
 **Tap terrain** or choose **Snow here** from Slopes to compare the selected elevation with the forecast freezing level. The amber line traces that elevation across the terrain model. Check the nearest station and camera, along with the latest available grooming report for a mapped run. Conditions at a point can differ from the closest observation. This line doesn't predict snow quality, indicate an open route or establish safety.
 

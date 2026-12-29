@@ -14,6 +14,14 @@ This Xcode project for iOS 17 and later uses the iPhone’s built-in GPS to reco
 
 **Before your trip** check that Fallline opens. [Free Personal Team signing expires after seven days](https://developer.apple.com/help/account/basics/about-your-developer-account/). Rebuild and install again with the same team and identifier. Export important days before deleting the app or changing its identity.
 
+## Snow feel
+
+In **Explore → Snow & cams**, select **Snow feel**. Compare Whistler Peak, Roundhouse, Pig Alley, Whistler Village, Rendezvous, Glacier Creek and Blackcomb Base. Tap the terrain for a local estimate, including off marked runs. From a run, open **Snow & cams** to switch between **Upper**, **Middle** and **Lower** where available. These sample 10%, 50% and 90% of the longest mapped section. It must span at least 180 m with at least 75 m of fall between the samples.
+
+Expand **How we estimated this** to see which observations support the estimate and what is uncertain. Blackcomb relies on Whistler weather stations. Local wind, tree cover, crowds, clouds and overnight freezing can change how snow skis. The estimates have not been verified against on-slope texture observations. Check posted signs and closures separately.
+
+The estimate is calculated on the phone. It uses the resort surface and snowfall reports, air temperature by elevation, wind, potential sun and confirmed grooming where available. The weather feed checks every five minutes while this panel is visible and needs an internet connection. The phone does not send your selected points to the weather service.
+
 ## Check snow and cameras
 
 On the **Explore** map, open **Snow & cams**. Select a temperature pin for the reading at that station or a camera pin for a mountain view. Check the report and image timestamps. Cameras may update less often than the report.

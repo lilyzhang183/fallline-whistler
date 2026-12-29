@@ -846,6 +846,66 @@ body.wxOn.expanded #wxPanel{display:none}
 .wxAlt{margin:3px 0;width:100%;padding:8px;border-radius:9px;font-size:.84rem;color:#0b5496;background:#ecf5ff}
 .wxOverviewHint{color:#284d72;line-height:1.45;margin:7px 0 10px;font-size:.85rem}
 
+/* Color distinguishes texture, never trail access. */
+.qPin,.qDot,.qCard,.qTag{--accent:#52677c;--wash:#ebf1f6;--deep:#324b62}
+.qPin.packed,.qDot.packed,.qCard.packed,.qTag.packed{--accent:#2f64b0;--wash:#e5efff;--deep:#123c75}
+.qPin.fresh,.qDot.fresh,.qCard.fresh,.qTag.fresh{--accent:#087e9a;--wash:#dcf6ff;--deep:#035975}
+.qPin.mixed,.qDot.mixed,.qCard.mixed,.qTag.mixed{--accent:#7857a5;--wash:#f0eaff;--deep:#522b89}
+.qPin.soft,.qDot.soft,.qCard.soft,.qTag.soft{--accent:#bb6a1a;--wash:#fff0d8;--deep:#814009}
+.qPin.firm,.qDot.firm,.qCard.firm,.qTag.firm{--accent:#575689;--wash:#e9edff;--deep:#303161}
+.qPin.wind,.qDot.wind,.qCard.wind,.qTag.wind{--accent:#146d71;--wash:#def4f2;--deep:#094f50}
+.qIntro{background:linear-gradient(130deg,#e5f6ff,#d8ebff);color:#143d64;padding:14px 16px;border:1px solid #c3e0ff;border-radius:14px}
+.qIntro h2{font-size:1.12rem;letter-spacing:-.3px}
+.qIntro p{font-size:.87rem;color:#284e71;margin:6px 0 0;line-height:1.45}
+.qArea{margin:18px 0}
+.qArea h3{font-size:.93rem;margin-bottom:2px;color:#3a5675}
+.qDot{background:var(--accent);width:10px;height:10px;border-radius:50%;flex:none}
+.qTag,.wxPin.qPin b{background:var(--wash);color:var(--deep);font-weight:680;font-size:.795rem;white-space:nowrap;border-radius:7px;padding:5px 8px}
+.qPin{font-size:.79rem;background:#143753;min-height:34px;padding:0 4px 0 8px}
+.qPin.wxMini{padding:0 2px;background:var(--accent)}
+.qPin[aria-pressed=true]{outline:2px solid #0a55c5;z-index:1}
+.wxPin.qPin[aria-pressed=true] b{background:white}
+.qCard{border-radius:14px;margin:12px 0 14px;padding:14px;background:var(--wash);color:var(--deep)}
+.qKicker,.qKicker span{display:flex;align-items:center;gap:6px;font-size:.83rem}
+.qKicker{justify-content:space-between}
+.qKicker span{font-weight:670}
+.qKicker small,.wxFocus .qKicker small{display:inline-block;color:var(--deep);font-weight:600;background:#ffffffc7;font-size:.74rem;padding:3px 8px;border-radius:8px}
+.qCard>strong{display:block;font-size:1.18rem;letter-spacing:-.38px;line-height:1.18;margin:10px 0 5px;overflow-wrap:anywhere}
+.qConditions{font-size:.835rem;font-weight:580}
+.wxContent .qCard p{font-size:.86rem;color:#243e56;line-height:1.4;margin:8px 0 0}
+.qIssues{margin-top:9px;font-size:.78rem;color:#445368}
+.qCard details{margin-top:10px;border-top:1px solid #19385526;padding:8px 0 0}
+.qCard summary{cursor:pointer;font-weight:660;color:var(--deep);font-size:.84rem;padding:3px 0 0}
+.qProfile{margin-top:10px}
+.qTracks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.qTracks button{flex-direction:column;gap:2px;border-radius:10px;background:#f1f5f9;border:1px solid #d8e4f2;padding:7px 0;font-size:.84rem}
+.qTracks button[aria-pressed=true]{background:#173e66;border-color:#173e66;color:white}
+.qTracks span,.qTracks small,.qTracks button small{font-size:.75rem;font-weight:540;color:inherit}
+.qProfile>small{display:block;font-size:.755rem;margin-top:4px}
+@container(max-width:670px){
+ .wxPin.qPin{padding:0 2px;background:var(--accent)}
+ .wxPin.qPin[aria-pressed=true]{padding:0 3px 0 7px}
+ .wxPin.qPin b{font-size:.735rem;padding:4px 6px}
+}
+@media(max-width:1060px){
+ #wxModes button{padding:0 9px;gap:4px}
+ #wxModes{max-width:calc(100% - 72px)}
+ #wxModes button svg{display:none}
+}
+@media(max-width:735px){
+ #wxModes{width:370px;max-width:calc(100% - 61px)}
+ #wxModes button{padding:0 5px;font-size:.8rem}
+ .qCard,.qIntro{padding:12px}
+ .qArea{margin:13px 0}.qRow{min-height:51px;padding:6px 0}
+ .qCard>strong{font-size:1.12rem}
+}
+@media(max-width:355px){
+ #wxModes button{padding:0 3px;font-size:.74rem}
+ .qRow{gap:6px}.qTag{font-size:.75rem;padding:5px 6px}
+ .qKicker span,.qKicker small{font-size:.72rem}
+}
+
+
 </style>
 </head>
 <body>
@@ -870,6 +930,7 @@ body.wxOn.expanded #wxPanel{display:none}
       <button data-action="wx" data-v="all">All</button>
       <button data-action="wx" data-v="cameras"><span data-icon="camera"></span>Cameras</button>
       <button data-action="wx" data-v="weather"><span data-icon="snow"></span>Weather</button>
+      <button data-action="wx" data-v="feel">Snow feel</button>
     </div>
     <div id="wxLevel" class="float" hidden></div>
     <button id="wxQuick" data-action="wx" data-v="open"><span data-icon="camera"></span>Snow &amp; cams</button>
@@ -4210,6 +4271,182 @@ function setExpanded(value){
   $('expandMap').innerHTML=icon(value?'x':'expand',19);
   $('layerbox').hidden=true;
 }
+// Flat terrain coordinates are in metres. A hit on the tilted drawing can be
+// a lift overhead or a distant line, so only compare real trail centerlines.
+let qualityLines;
+function qualityTrail(p,explicitId=0){
+  const result={id:0,groom:null,reason:'',closed:false};
+  let id=Number.isSafeInteger(explicitId)?explicitId:0;
+  if(!id){
+    if(!Number.isFinite(p?.x)||!Number.isFinite(p.y))return result;
+    const {x,y}=p,limit=12;
+    if(p.gpsSample){
+      const fix=hereNow();
+      if(fix?.ground?.x!==x||fix.ground.y!==y||!(fix.accuracy<=limit))return result;
+    }
+    // Cache only static geometry. Shape owners omit planner connectors and
+    // synthetic route segments. Bowl lines and location markers are illustrative.
+    if(!qualityLines){
+      qualityLines=[];
+      for(const [g,ids] of Object.entries(shapeOwners)){
+        const sh=shapes[g];
+        if(!sh||sh.poly||ids.some(k=>!routeReport[k]||routeReport[k].lift||areaById[k]))continue;
+        let left=Infinity,right=-Infinity,top=Infinity,bottom=-Infinity;
+        for(const [a,b] of sh.c){
+          left=Math.min(left,a);right=Math.max(right,a);
+          top=Math.min(top,b);bottom=Math.max(bottom,b);
+        }
+        qualityLines.push({c:sh.c,ids,left,right,top,bottom});
+      }
+    }
+    for(const {c,ids,left,right,top,bottom} of qualityLines){
+      if(x<left-limit||x>right+limit||y<top-limit||y>bottom+limit)continue;
+      for(let j=1;j<c.length;j++){
+        const [a,b]=c[j-1],u=c[j][0]-a,v=c[j][1]-b,d=u*u+v*v;
+        if(!d)continue;
+        const t=clamp(((x-a)*u+(y-b)*v)/d,0,1);
+        if((a+t*u-x)**2+(b+t*v-y)**2>limit*limit)continue;
+        // Include missing and closed owners in the ambiguity check. Even when
+        // conditions agree, shared geometry cannot identify a specific section.
+        if(ids.length!==1||(id&&id!==ids[0]))return {...result,reason:'Overlapping trails'};
+        id=ids[0];
+        break;
+      }
+    }
+  }
+  if(!id)return result;
+  result.id=id;
+  if(routeReport[id]?.lift||conditionState()!=='Live')return result;
+  const row=byId[id];
+  if(row?.lift)return result;
+  if(row?.status==='Closed')return {...result,closed:true,reason:'Trail closed'};
+  if(areaById[id])return result;
+  if(row?.open!==true||row.status!=='Open')return {...result,reason:'Trail status unknown'};
+  if(typeof row.groom!=='boolean')return {...result,reason:'Grooming unreported'};
+  return {...result,groom:row.groom};
+}
+
+  // NOAA fractional-year solar approximation in UTC. Work in the terrain grid's
+  // rotated metre axes. This is illumination potential, never measured sunlight.
+  function terrainSun(p,now){
+    const {sin,cos,PI,hypot}=Math,rad=PI/180;
+    const [latitude,longitude]=worldPoint([p.x,p.y]);
+    const y=new Date(now).getUTCFullYear(),start=Date.UTC(y,0),days=(Date.UTC(y+1,0)-start)/86400000;
+    const g=2*PI*((now-start)/86400000-.5)/days;
+    const equation=229.18*(.000075+.001868*cos(g)-.032077*sin(g)-.014615*cos(2*g)-.040849*sin(2*g));
+    const dec=.006918-.399912*cos(g)+.070257*sin(g)-.006758*cos(2*g)+.000907*sin(2*g)-.002697*cos(3*g)+.00148*sin(3*g);
+    const a=(now%86400000/240000+equation/4+longitude-180)*rad,lat=latitude*rad;
+    const up=sin(lat)*sin(dec)+cos(lat)*cos(dec)*cos(a);
+    if(up<=0)return 'night';
+    const east=-cos(dec)*sin(a),north=cos(lat)*sin(dec)-sin(lat)*cos(dec)*cos(a);
+    const x=-.8*east-.6*north,yDir=-.6*east+.8*north;
+    const incidence=(up-p.gx*x-p.gy*yDir)/hypot(1,p.gx,p.gy);
+    if(incidence<=0)return 'shade';
+    const along=hypot(x,yDir);
+    for(let d=25;d<=8000;d+=d<1200?25:75){
+      const h=p.height+d*up/along;
+      if(h>2800)break;
+      const sample=ground.sample(p.x+x*d/along,p.y+yDir*d/along);
+      if(!sample)break;
+      if(sample.height>h+2)return 'shade';
+    }
+    return incidence>.4&&up>.13?'sun':'low';
+  }
+  // Surface estimates are deliberately categorical. The thresholds are
+  // conservative display rules, not measured snow temperatures or probabilities.
+  function snowFeel(p,d,trail={},options={}){
+    const now=options.now??Date.now(),minute=60000;
+    const unavailable=(why)=>({kind:'unknown',label:'No estimate',brief:'No call',why,confidence:'Insufficient data'});
+    if(!p||![p.x,p.y,p.height].every(Number.isFinite))return unavailable('Choose a point inside the terrain model.');
+    if(trail.closed)return {...unavailable('The current trail report lists this terrain as closed.'),label:'Closed terrain',brief:'Closed'};
+    if(options.coarse)return unavailable('Location accuracy is too low. Pin a point on the map instead.');
+    if(options.failed||!d||!Number.isFinite(d.fetchedAt)||now-d.fetchedAt>10*minute||d.fetchedAt>now+minute*5)
+      return unavailable('A recent weather check is needed. Refresh the report.');
+    const snow=d.snow;
+    if(!snow||!Number.isFinite(snow.updatedAt)||now-snow.updatedAt>12*60*minute||snow.updatedAt>now+minute*5)
+      return unavailable('A snow report from the past 12 hours is required.');
+    const surface=snow.surface||'';
+    const fresh=(snow.h12??snow.h24??0)>0;
+    const hasBase=snow.base>0;
+    if(snow.base===0||/grass|bare|no snow|closed/i.test(surface)||(!hasBase&&!fresh&&!/snow|powder|packed|grain|groom|granular|hard|icy|slush/i.test(surface)))
+      return unavailable('The report does not establish snow cover.');
+    const anchors=options.anchors||{};
+    const span=(s)=>anchors[s.name]?Math.hypot(p.x-anchors[s.name][0],p.y-anchors[s.name][1]):Infinity;
+    const valid=(Array.isArray(d.stations)?d.stations:[]).filter(s=>s&&Number.isFinite(s.temp)&&Number.isFinite(s.elevation)&&
+      (s.updatedAt==null||s.updatedAt>=now-60*minute&&s.updatedAt<=now+5*minute)).sort((a,b)=>a.elevation-b.elevation);
+    const below=valid.filter(s=>s.elevation<=p.height).at(-1),above=valid.find(s=>s.elevation>=p.height);
+    if(!below||!above||above.elevation-below.elevation>1100)
+      return unavailable('Recent station readings do not bracket this elevation closely enough.');
+    const pair=below===above?[below]:[below,above];
+    const gap=above.elevation-below.elevation;
+    const interpolate=(a,b,z)=>a.temp+(b.temp-a.temp)*(z-a.elevation)/(b.elevation-a.elevation);
+    const air=gap?interpolate(below,above,p.height):below.temp;
+    // Hold out each interior station used here. This checks the elevation
+    // assumption at a known air sensor, not the accuracy of snow estimates.
+    const checks=[];
+    for(const s of pair){
+      const i=valid.indexOf(s),a=valid[i-1],b=valid[i+1];
+      if(!a||!b||!(a.elevation<s.elevation&&s.elevation<b.elevation)||b.elevation-a.elevation>1250)continue;
+      if([a,b,s].some(r=>r.updatedAt==null)&&![a,b,s].every(r=>r.updatedAt==null))continue;
+      if(Math.max(...[a,b,s].map(r=>r.updatedAt))-Math.min(...[a,b,s].map(r=>r.updatedAt))>15*minute)continue;
+      const delta=Math.abs(interpolate(a,b,s.elevation)-s.temp);
+      checks.push({station:s.name,delta});
+    }
+    const mismatch=Math.max(0,...checks.map(r=>r.delta));
+    if(gap&&mismatch>4)return unavailable('The station temperatures disagree too much for an elevation estimate.');
+    const nearFreezing=Math.abs(Math.round(air))<=2||gap>0&&Math.abs(air)<=mismatch;
+    const near=Math.min(...pair.map(span));
+    if(near>6000||options.outside)return unavailable('This point is too far from the monitored terrain.');
+    const issues=[];
+    if(pair.some(s=>!s.updatedAt))issues.push('Station times unavailable');
+    if(pair.some(s=>s.updatedAt&&now-s.updatedAt>30*minute))issues.push('Older readings');
+    if(options.blackcomb)issues.push('Whistler stations only');
+    if(gap>600)issues.push('Wide elevation gap');
+    if(near>1800&&!options.blackcomb)issues.push('Distant stations');
+    if(now-snow.updatedAt>6*60*minute)issues.push('Older snow report');
+    if(trail.reason)issues.push(trail.reason);
+    if(nearFreezing)issues.push('Near freezing or uncertain');
+    if(mismatch>2)issues.push('Station cross-check differs by over 2°C');
+    if(pair.length===2&&above.updatedAt&&below.updatedAt&&Math.abs(above.updatedAt-below.updatedAt)>15*minute)issues.push('Station readings taken at different times');
+    if(above.temp>below.temp+1)issues.push('Temperature inversion');
+    const solar=terrainSun(p,now);
+    const w=pair.filter(s=>Number.isFinite(s.wind)&&span(s)<3000&&Math.abs(p.height-s.elevation)<=240)
+      .sort((a,b)=>Math.abs(p.height-a.elevation)-Math.abs(p.height-b.elevation))[0];
+    const windy=!!w&&w.wind>=25;
+    const packed=/pack|machine|groom|compac/i.test(surface),firm=/hard|icy|ice|frozen|crust|firm/i.test(surface);
+    const loose=/powder|fresh|new snow/i.test(surface)&&!packed;
+    const wet=/slush|wet|moist|spring/i.test(surface);
+    const groomed=trail.groom===true;
+    let out;
+    if(!nearFreezing&&air>0){
+      out=['soft','Softening possible','Softer','Warmer air may soften the top layer. It cannot confirm wet snow.'];
+    }else if(nearFreezing){
+      out=solar==='sun'?
+        ['soft','Softening in sun possible','Softer','The air estimate is close enough to freezing that direct sunlight could matter. Clouds or trees may limit warming.']:
+        ['mixed','Variable texture','Mixed','The estimate is too close to freezing to distinguish a firm surface from a softer one.'];
+    }else if(windy&&fresh){
+      out=['wind','Wind-affected patches possible','Wind','Nearby wind and recent snow can leave a mix of packed and softer patches on exposed slopes.'];
+    }else if(wet){
+      out=['mixed','Variable texture','Mixed','Cold air and a wetter resort surface report point in different directions.'];
+    }else if(groomed){
+      out=['packed','Compacted base likely','Packed',fresh?'Grooming is confirmed. Recent snow may cover the prepared base.':'Grooming is confirmed. Surface firmness can change with traffic.'];
+    }else if(firm){
+      out=['firm','Firmer patches possible','Firmer','The resort reports a firm surface and the local air estimate is cold.'];
+    }else if(solar==='sun'&&air>-4){
+      out=['mixed','Variable in sunlight','Mixed','Potential direct sun may soften this slope even with colder air.'];
+    }else if(fresh&&(loose||packed||trail.groom===false)){
+      out=['fresh','Softer patches possible','Soft spots',
+        packed?'The resort reports a packed surface and recent snow. Softer patches may remain away from traffic.':'Recent snow and cold air favor softer patches where snow has not been skied out.'];
+    }else if(packed){
+      out=['packed','Packed surface possible','Packed','The resort reports packed snow. Local traffic and grooming can change its texture.'];
+    }else if(loose&&trail.groom!==true){
+      out=['fresh','Softer patches possible','Soft spots','The resort reports loose snow. Distribution and skier traffic are unknown.'];
+    }else return unavailable('The local evidence is too weak to infer a texture.');
+    const [kind,label,brief,why]=out;
+    return {kind,label,brief,why,air,solar,pair,near,wind:w,checks,issues,
+      confidence:issues.length?'Low confidence':'Moderate confidence'};
+  }
+
 // Read-only resort weather and camera layer. Location selection stays on this device.
 const snowMap=(()=>{
   const cameras=[
@@ -4413,6 +4650,110 @@ const snowMap=(()=>{
   });
   window.addEventListener('online',()=>{if(active&&error)refresh(true)});
 
+  // No GPS values or user selections go to weather or image services.
+  const stationXY=Object.fromEntries(Object.entries(stationKeys).map(([id,name])=>[name,place(id).xy]));
+  const qualityPlaces=['peak','round','stake','village','rendez','glacier','blackbase'].map(id=>
+    id==='glacier'?{id,name:'Glacier Creek',xy:[-3245,123],mountain:'Blackcomb',elevation:1545}:place(id));
+  const locationName=c=>c.id==='stake'?'Pig Alley':c.name.replace(' Lodge','');
+  const qPoint=c=>ground.sample(...c.xy);
+  const airLabel=n=>finite(n)?`~${Math.round(n)}°C`:'—';
+  let areaFocus=null,sectionIndex=-1,sectionSamples=[],estimates=new Map();
+  function estimate(p,match,c=null){
+    const anchors=[...qualityPlaces,place('creek')];
+    const closest=anchors.reduce((a,b)=>distTo(p,a)<distTo(p,b)?a:b);
+    const mountain=c?.mountain||viewItem(match.id)?.m||closest.mountain;
+    return snowFeel(p,data,match,{anchors:stationXY,failed:error,blackcomb:mountain==='Blackcomb',
+      coarse:p.gpsSample&&p.gpsAccuracy>80,outside:distTo(p,closest)>3900});
+  }
+  function measurePlaces(){
+    estimates=new Map(qualityPlaces.map(c=>[c.id,estimate(qPoint(c),{},c)]));
+  }
+  function qualityGroup(){
+    return ['Whistler','Blackcomb'].map(mountain=>{
+      const rows=qualityPlaces.filter(c=>c.mountain===mountain).map(c=>{
+        const q=estimates.get(c.id);
+        return action('feel-'+c.id,`<span class="qDot ${q.kind}"></span>
+          <span class="wxGrow"><b>${locationName(c)}</b><small>${metres(qPoint(c).height)}${finite(q.air)?' · air '+airLabel(q.air):''}</small></span>
+          <span class="qTag ${q.kind}">${q.brief}</span>${badge('nextCam',15)}`,'wxRow qRow',locationName(c)+' · '+q.label);
+      }).join('');
+      return `<section class="qArea"><h3>${mountain}</h3>${rows}</section>`;
+    }).join('');
+  }
+  function overviewQuality(){
+    const rows=qualityGroup(),models=[...estimates.values()].filter(r=>finite(r.air));
+    const message=models.length?
+      (models.some(r=>r.issues.includes('Station times unavailable'))?'Station times unavailable. Treat these as low-confidence estimates.':'Temperature comes from Whistler stations. Blackcomb estimates are less certain.'):
+      pending?'Checking station readings…':'There isn’t enough current evidence for a local estimate.';
+    return `<section class="qIntro">
+      <h2>Estimated snow quality</h2>
+      <p>Tap any point or compare the areas below. ${message}</p></section>${rows}
+      <p class="wxNote">Estimates describe possible snow texture where snow is present. Check trail status separately. These areas are approximate.</p>`;
+  }
+  function qualityDetails(p,trail,spot=null){
+    const q=estimate(p,trail,spot);
+    const sun={sun:'Direct sun possible',low:'Low sun angle',shade:'Terrain shade likely',night:'Sun below horizon'};
+    const lines=[];
+    if(q.pair){
+      lines.push(`Air estimate from ${q.pair.map(s=>`${esc(s.name)} (${s.temp}°C at ${metres(s.elevation)}${s.updatedAt?', '+stamp(s.updatedAt):''})`).join(' and ')}. The nearest of these is ${distance(q.near)} away.`);
+      if(q.pair.length===2)lines.push(`Interpolated across ${metres(q.pair[1].elevation-q.pair[0].elevation)} of elevation. Air and snow temperatures can differ.`);
+      if(q.checks.length){
+        const label=r=>(r.delta<.5?'under 0.5':'~'+(Math.round(2*r.delta)/2))+'°C at '+esc(r.station);
+        lines.push('Air cross-check · Estimating from neighboring stations alone gave a difference of '+q.checks.map(label).join(' and ')+'. This checks air temperature only.');
+      }
+      const a=data.snow;
+      const recent=finite(a.h12)?cm(a.h12)+' in 12 hr':finite(a.h24)?cm(a.h24)+' in 24 hr':'no recent total';
+      lines.push(`Resort report · ${stamp(a.updatedAt)} · ${esc(a.surface||'Unspecified surface')} · ${recent}. Local amounts vary.`);
+      if(q.wind)lines.push(`${esc(q.wind.name)} wind · ${q.wind.wind} km/h. Wind direction and drift depth are unknown.`);
+      if(trail.groom!==null&&trail.groom!==undefined)lines.push(`Resort report · ${trail.groom?'groomed':'not groomed'} · ${stamp(report.time)}. Exact grooming time unavailable.`);
+      else lines.push('No verified grooming match used for this estimate.');
+      lines.push('Sun exposure uses the current sun angle, slope direction and surrounding terrain. Cloud, trees, skier traffic and overnight refreezing are unknown.');
+    }
+    return `<section class="qCard ${q.kind}">
+      <div class="qKicker"><span>${badge('snow',16)} Snow estimate</span><small>${q.confidence}</small></div>
+      <strong>${q.kind==='unknown'&&pending&&!data?'Checking conditions…':q.label}</strong>
+      ${q.pair?`<div class="qConditions">Air ${airLabel(q.air)} · ${sun[q.solar]}</div>`:''}
+      <p>${pending&&!data&&q.kind==='unknown'?'Waiting for a fresh weather report.':q.why}</p>
+      ${q.issues?.length?`<div class="qIssues">${q.issues.map(esc).join(' · ')}</div>`:''}
+      ${lines.length?`<details id="qWhy"><summary>How we estimated this</summary>${lines.map(t=>`<p>${t}</p>`).join('')}
+      <p>These are rules of thumb. We treat air within about 2°C of freezing as variable, widening that range when the station check disagrees. Wind effects are flagged from 25 km/h with recent snow. Texture has not been verified on the slope. Check signs and closures separately.</p></details>`:''}
+      </section>`;
+  }
+  function profileSamples(id){
+    const shape=id&&!areaById[id]&&mainProfile(id);
+    if(!shape||shape.d<180)return [];
+    const path=shape.c;
+    const fromHigh=path[0][2]>=path.at(-1)[2];
+    const lengths=path.map((p,i)=>i?hdist(p,path[i-1]):0);
+    const total=lengths.reduce((n,m)=>n+m,0);
+    const at=fraction=>{
+      let left=total*(fromHigh?fraction:1-fraction);
+      for(let i=1;i<path.length;i++){
+        if(lengths[i]>0&&left<=lengths[i]){
+          const r=left/lengths[i],a=path[i-1],b=path[i];
+          return ground.sample(a[0]+(b[0]-a[0])*r,a[1]+(b[1]-a[1])*r);
+        }
+        left-=lengths[i];
+      }
+    };
+    const samples=[.1,.5,.9].map(at);
+    if(samples.some(p=>!p)||samples[0].height-samples[2].height<75)return [];
+    return samples;
+  }
+  function sectionHTML(){
+    if(!sectionSamples.length)return '';
+    return `<div class="qProfile"><div class="qTracks">${sectionSamples.map((p,i)=>{
+      const q=estimate(p,qualityTrail(p,item));
+      return `<button data-action="wx" data-v="part-${i}" aria-pressed="${sectionIndex===i}"><span>${['Upper','Middle','Lower'][i]}</span><b>${metres(p.height)}</b><small>${q.brief}</small></button>`;
+    }).join('')}</div><small>Three points along the longest mapped section</small></div>`;
+  }
+  function resetSelection(){
+    areaFocus=null;sectionSamples=[];sectionIndex=-1;
+  }
+  function selectPlace(c){
+    if(!c)return;
+    inspect(qPoint(c),0,c);focus();
+  }
+
   function reportHTML(){
     const a=data?.snow,b=data?.forecast;
     const stats=a?[['24 hr',a.h24],['48 hr',a.h48],['7 days',a.d7],['Base',a.base]]:[];
@@ -4444,19 +4785,21 @@ const snowMap=(()=>{
   }
   function localHTML(){
     if(!point)return '';
-    const i=item?viewItem(item):null;
+    const trail=areaFocus?{id:0,groom:null}:qualityTrail(point,item);
+    const i=trail.id?viewItem(trail.id):null;
     const closest=list=>list.slice().sort((a,b)=>distTo(point,a)-distTo(point,b))[0];
     const nearest=closest(places.filter(c=>station(c.id)));
     const hasMountain=['Whistler','Blackcomb'].includes(i?.m);
     const cam=closest(places.filter(c=>c.image&&(!hasMountain||c.mountain===i.m)));
-    const g=i&&!i.lift?i.groom===true?'Groomed':i.groom===false?'Not groomed':'Grooming unreported':'';
+    const g=i&&!i.lift?trail.groom===true?'Groomed':trail.groom===false?'Not groomed':'':'';
     const heights=i?mainProfile(i.id)?.c.map(q=>q[2]).filter(finite):null;
     const range=heights?.length?[Math.min(...heights),Math.max(...heights)]:null;
     const f=level();
-    return `<div class="wxLocal"><div class="wxKicker">${badge('pin')} ${i?'Mapped terrain':'Selected point'}</div><h2>${esc(i?.n||'Snow at this elevation')}</h2>
+    return `<div class="wxLocal"><div class="wxKicker">${badge('pin')} ${areaFocus?areaFocus.mountain:i?'Mapped terrain':'Selected point'}</div><h2>${esc(areaFocus?locationName(areaFocus):i?.n||'Snow at this elevation')}</h2>
       ${beyondChart()?'<p class="wxNote">This point is outside the tilted map. Showing the resort overview with readings nearest to your selected point.</p>':''}
       <p><b>~${metres(point.height)}</b> · ${point.angle.toFixed(0)}° slope · ${point.aspect==='Flat'?'Flat':point.aspect+' facing'}</p>
-      ${i?`<div class="wxRun">${esc([i.status,g].filter(Boolean).join(' · '))} · ${esc(conditionState())} report</div>`:''}
+      ${i?`<div class="wxRun">${conditionState()==='Live'?esc([i.status,g,'Live report'].filter(Boolean).join(' · ')):'Current status unavailable · '+esc(conditionState())}</div>`:''}
+      ${sectionHTML()}${qualityDetails(point,trail,areaFocus)}
       ${relative(point.height)}
       ${data?.snow?.surface?`<div class="wxOverviewHint">Resort surface · ${esc(data.snow.surface)} · ${stamp(data.snow.updatedAt)}</div>`:''}
       ${range&&range[1]-range[0]>100?`<p class="wxNote">Mapped section ~${metres(range[0])} to ${metres(range[1])}.${finite(f)&&range[0]<f&&range[1]>f?' The forecast freezing level falls within this range.':''}</p>`:''}
@@ -4480,12 +4823,14 @@ const snowMap=(()=>{
       ${mode==='weather'?'':reading}
       ${c.id==='creek'||c.id==='maze'?action(c.id==='creek'?'pick-maze':'pick-creek',cameraIcon()+(c.id==='creek'?'See Creekside lift queue':'See Creekside village view'),'wxAlt'):''}
       ${relative(c.elevation)}
+      ${qualityDetails(qPoint(c),{},c)}
       ${!s&&c.mountain==='Blackcomb'?'<p class="wxNote">No Blackcomb station in the resort feed. Compare this view with the Whistler readings below.</p>':''}
       </div>`;
   }
   function render(reset){
     if(!active)return;
-    const scroll=panel.scrollTop;
+    if(mode==='feel')measurePlaces();
+    const scroll=panel.scrollTop,keepWhy=!reset&&$('qWhy')?.open;
     const detail=!!point||!!pick;
     const errorText=error?(data?'Update failed · showing the last readings':'Snow report unavailable · try refresh'):older?'An older report arrived. Kept the newer readings.':isOld()?'Last check is over 10 minutes old':'';
     const weather=data?.stations||[],overview=mode!=='cameras';
@@ -4495,8 +4840,9 @@ const snowMap=(()=>{
       ${errorText?`<div role="status" class="wxError">${errorText}</div>`:''}
       ${pending&&!data?'<div class="wxNote" role="status">Checking the resort…</div>':''}
       ${focusHTML()}${localHTML()}
+      ${mode==='feel'&&!detail?overviewQuality():''}
       ${overview||detail?reportHTML():''}
-      ${!detail?`<p class="wxTip">${badge('pin',17)}Tap a pin for a view or reading. Tap the terrain to compare elevations.</p>`:''}
+      ${!detail&&mode!=='feel'?`<p class="wxTip">${badge('pin',17)}Tap a pin for a view or reading. Tap the terrain to compare elevations.</p>`:''}
       ${overview||detail?`<div class="wxSection"><h3>Weather by elevation</h3>
         ${weather.length?weather.map(s=>stationRow(s)).join(''):'<p class="wxNote">Station readings unavailable.</p>'}
         <p class="wxNote">Air temperature in °C and wind in km/h. ${weather.some(s=>!s.updatedAt)?'Some station times are unavailable. ':''}These stations are on the Whistler side.</p></div>`:''}
@@ -4505,6 +4851,7 @@ const snowMap=(()=>{
       <div class="wxFoot"><p class="wxNote">Snowfall and surface are resort-wide. Camera and station pins are approximate. The forecast line estimates the freezing elevation. Snow and surface conditions can change on either side.</p>
       <p class="wxNote">${data?'Report fetched '+stamp(data.fetchedAt)+'. ':''}Checks every 5 minutes while open. Camera images may be delayed.</p>
       <div class="wxBetween">${external(source,'Resort snow report')}${external(cameras[0].source,'Resort cameras')}</div></div></div>`;
+    if(keepWhy&&$('qWhy'))$('qWhy').open=true;
     panel.scrollTop=reset?0:scroll;
     if(camera(pick)&&photoSrc)showImage();
     markers();invalidate();
@@ -4608,8 +4955,13 @@ const snowMap=(()=>{
   }
   function markers(){
     visible=places.filter(c=>mode==='all'||mode==='cameras'&&c.image||mode==='weather'&&stationKeys[c.id]||pick===c.id);
+    if(mode==='feel')visible=qualityPlaces;
     if(pick==='maze'&&!visible.some(c=>c.id==='creek'))visible.push(place('creek'));
     overlay.innerHTML=visible.map(c=>{
+      if(mode==='feel'){
+        const q=estimates.get(c.id);
+        return `<button data-action="wx" data-v="feel-${c.id}" id="wxPin-${c.id}" class="wxPin qPin ${q.kind}" aria-pressed="${areaFocus?.id===c.id}" aria-label="${esc(locationName(c))} · ${q.label}"><span>${esc(locationName(c))}</span><b>${q.brief}</b></button>`;
+      }
       const selected=c.id===pick||pick==='maze'&&c.id==='creek';
       const s=mode!=='cameras'?station(c.id):null;
       const hasCam=c.image&&mode!=='weather';
@@ -4637,7 +4989,7 @@ const snowMap=(()=>{
       reserve(x,y,24,24);
     }
     if(!$('wxLevel').hidden&&h>250)reserve(118,h-(innerWidth<=735?40:38),221,26);
-    const ordered=visible.slice().sort((a,b)=>Number(b.id===pick)-Number(a.id===pick)||(mode==='weather'?b.elevation-a.elevation:0));
+    const ordered=visible.slice().sort((a,b)=>Number(b.id===(areaFocus?.id||pick))-Number(a.id===(areaFocus?.id||pick))||(['weather','feel'].includes(mode)?b.elevation-a.elevation:0));
     for(const c of ordered){
       const el=$('wxPin-'+c.id);if(!el)continue;
       const [px,py]=pos(anchor(c));
@@ -4692,28 +5044,34 @@ const snowMap=(()=>{
   }
   function select(id){
     if(!place(id))return;
-    clearImage();leaveFollow();unhover();
+    resetSelection();clearImage();leaveFollow();unhover();
     pick=id;point=null;item=0;
+    if(mode==='feel')mode='all';
     if(mode==='weather'&&!stationKeys[id]||mode==='cameras'&&!camera(id))mode='all';
     setExpanded(false);render(true);
     const [x,y]=pos(anchor(place(id)));
     if(x<20||x>view.w-60||y<55||y>view.h-28)focus();
     if(camera(id))loadImage();
   }
-  function inspect(p,id=0){
+  function inspect(p,id=0,c=null){
     if(!p)return;
     leaveFollow();clearImage();unhover();
-    pick='';point=p;item=id;
+    resetSelection();areaFocus=c;pick='';point=p;item=id;
     if(mode==='cameras')mode='all';
     setExpanded(false);render(true);
   }
-  function open(p=null,id=0){
+  function open(p=null,id=0,initial='all'){
     if(active)return;
     if(slopes.active())slopes.close();
     if(S.tab!=='map')changeTab('map');
     leaveFollow();unhover();setExpanded(false);
     previous={x:view.x,y:view.y,z:view.z,w:view.w,h:view.h};
-    active=true;mode='all';pick='';point=p;item=id;
+    resetSelection();active=true;mode=initial;pick='';point=p;item=id;
+    if(p?.gpsSample)point={...p,gpsAccuracy:hereNow()?.accuracy??Infinity};
+    if(id){
+      sectionSamples=profileSamples(id);
+      if(sectionSamples.length){point=sectionSamples[1];sectionIndex=1}
+    }
     document.body.classList.add('wxOn');
     panel.hidden=overlay.hidden=$('wxModes').hidden=false;
     render(true);refresh(error);fitMap();
@@ -4721,7 +5079,7 @@ const snowMap=(()=>{
   }
   function close(){
     if(!active)return;
-    active=false;clearTimeout(timer);clearImage();
+    active=false;resetSelection();clearTimeout(timer);clearImage();
     pick='';point=null;item=0;
     panel.hidden=overlay.hidden=$('wxModes').hidden=$('wxLevel').hidden=true;
     overlay.innerHTML=panel.innerHTML='';
@@ -4736,7 +5094,7 @@ const snowMap=(()=>{
     if(!active)return false;
     if(!$('layerbox').hidden){$('layerbox').hidden=true;return true}
     const p=ground.visible(...world(e.offsetX,e.offsetY));
-    if(p)inspect(p,Number.isInteger(id)?id:0);
+    if(p)inspect(p);
     else toast('Select a point inside the terrain map.');
     return true;
   }
@@ -4750,6 +5108,12 @@ const snowMap=(()=>{
     }
     if(!active)return;
     if(v==='close'){close();return}
+    if(v.startsWith('feel-')){selectPlace(qualityPlaces.find(c=>c.id===v.slice(5)));return}
+    if(v.startsWith('part-')){
+      const i=Number(v.slice(5));
+      if(sectionSamples[i]){leaveFollow();sectionIndex=i;point=sectionSamples[i];focus();render(false)}
+      return;
+    }
     if(v==='slope'){const p=point;close();if(p)slopes.open(p);return}
     if(v==='refresh'){refresh(true);return}
     if(v==='focus'){leaveFollow();focus();return}
@@ -4760,15 +5124,15 @@ const snowMap=(()=>{
       const i=cameras.findIndex(c=>c.id===pick);
       select(cameras[(i+(v==='prev'?-1:1)+cameras.length)%cameras.length].id);return;
     }
-    if(['all','cameras','weather','overview'].includes(v)){
-      leaveFollow();clearImage();mode=v==='overview'?'all':v;
+    if(['all','cameras','weather','overview','feel'].includes(v)){
+      resetSelection();leaveFollow();clearImage();mode=v==='overview'?(mode==='feel'?'feel':'all'):v;
       pick='';point=null;item=0;setExpanded(false);render(true);fitMap();
     }
   }
   document.addEventListener('change',e=>{
     if(e.target.id==='wxFreeze'){showFreeze=e.target.checked;markers();invalidate()}
   });
-  return {run,active:()=>active,open,close,receive,paint,tap,focus,refreshPanel:()=>{if(active&&point&&item)render(false)}};
+  return {run,active:()=>active,open,close,receive,paint,tap,focus,refreshPanel:()=>{if(active&&point)render(false)}};
 })();
 function action(a,v,b){
   if(a==='wx'){snowMap.run(v);return}
@@ -4917,6 +5281,7 @@ setInterval(updateClocks,500);
 changeTab('map');resizeMap();
 if(location.hash==='#slopes')slopes.open();
 if(location.hash==='#snow')snowMap.open();
+if(location.hash==='#quality')snowMap.open(null,0,'feel');
 if(location.hash==='#plan'){enterMode(true);changeTab('plan')}
 startConditions();
 document.addEventListener('visibilitychange',scheduleTripClock);
