@@ -4,6 +4,16 @@
 
 An independent ski planner for Whistler and Blackcomb. Open the link in Safari on iPhone or in a desktop browser. The public map and planner work without signing in.
 
+## Mountain cameras and snow
+
+Open [Snow & cams](https://lilyzhang183.github.io/fallline-whistler/#snow) from Explore or from a lift, run or bowl. Use **All**, **Cameras** or **Weather** above the map. Seven [resort camera views](https://www.whistlerblackcomb.com/the-mountain/mountain-conditions/mountain-cams.aspx) share six approximate camera pins. Select Creekside to switch between the village and lift queue. Tap an image to enlarge it. Preview images can lag or be dark at night. The web app shows an image update time when the host provides one, which may differ from the capture time.
+
+**Tap terrain** or choose **Snow here** from Slopes to compare the selected elevation with the forecast freezing level. The amber line traces that elevation across the terrain model. Check the nearest station and camera, along with the latest available grooming report for a mapped run. Conditions at a point can differ from the closest observation. This line doesn't predict snow quality, indicate an open route or establish safety.
+
+The [Whistler Blackcomb report](https://www.whistlerblackcomb.com/the-mountain/mountain-conditions/snow-and-weather-report) gives snowfall, base depth and surface for the resort. The Whistler Peak, Roundhouse, Pig Alley and Whistler Village stations report air temperature and wind. Consult the Rendezvous and Blackcomb Base cameras for Blackcomb views. There is no separate Blackcomb station in this feed. Missing readings are marked with a dash. Report, forecast and camera times can differ.
+
+The layer checks every five minutes while visible. Its read-only service at `/api/snow` contacts a fixed resort URL. Selecting a camera loads its image directly from the provider. These requests do not include GPS points, tracks or account details. Camera images are not bundled with the app. Run `node --test tests/*test.cjs service/*test*.mjs` to check the web app and services.
+
 ## Finding yourself on the map
 
 On **Explore**, tap **Locate me** beside **Mountain status**, or use the crosshair on either map. Allow location access when prompted. The dot shows your position, and the bar shows estimated accuracy in metres. Tap the dot or **Slopes** to inspect the terrain at that position. Slope angles are estimates from a terrain grid, and accuracy depends on your GPS signal.

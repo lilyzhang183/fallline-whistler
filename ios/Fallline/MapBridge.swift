@@ -33,6 +33,7 @@ final class MapBridge: NSObject, ObservableObject, WKScriptMessageHandler, WKNav
     private var ready = false
     private var pending: [(String,String)] = []
     private var fetching = false
+    private let snow = SnowLookup()
     private lazy var locator = MapLocator { [weak self] event, data in
         // Unlike imported GPX files, a live fix is never queued across reloads.
         guard let self, self.ready, let web = self.web else { return }
@@ -59,6 +60,7 @@ final class MapBridge: NSObject, ObservableObject, WKScriptMessageHandler, WKNav
 
     func load() {
         locator.end()
+        snow.cancel()
         ready = false
         mapError = false
         guard let url = pageURL else {
@@ -82,11 +84,13 @@ final class MapBridge: NSObject, ObservableObject, WKScriptMessageHandler, WKNav
 
     func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) {
         locator.end()
+        snow.cancel()
         ready = false
         mapError = true
     }
     func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) {
         locator.end()
+        snow.cancel()
         ready = false
         mapError = true
     }
@@ -138,6 +142,13 @@ final class MapBridge: NSObject, ObservableObject, WKScriptMessageHandler, WKNav
             showRecorder = true
         case "refresh":
             refresh()
+        case "snow":
+            guard ready, message.webView === web else { return }
+            snow.start { [weak self] event, payload in
+                guard let self, self.ready, let web = self.web else { return }
+                web.callAsyncJavaScript("window.falllineNative(eventName, value)",
+                    arguments: ["eventName":event, "value":payload], in: nil, in: .page) { _ in }
+            }
         case "gpxFile", "reportFile", "planFile":
             importEvent = action == "gpxFile" ? "track" : action == "planFile" ? "plans" : "report"
             showImport = true
@@ -173,7 +184,7 @@ final class MapBridge: NSObject, ObservableObject, WKScriptMessageHandler, WKNav
         }
     }
 
-    /// The only in-app network request. No location or recording is attached.
+    /// Public lift and trail refresh. No location or recording is attached.
     private func refresh() {
         guard !fetching else { return }
         fetching = true
@@ -371,5 +382,98 @@ final class MapLocator {
         deliver("locatorFix", ["lat":fix.coordinate.latitude, "lon":fix.coordinate.longitude,
                                "accuracy":fix.horizontalAccuracy, "time":newest * 1000,
                                "request":Double(request)])
+    }
+}
+
+/// Fixed public endpoint. Redirects cannot turn a snow lookup into a request
+/// to another host. No page-supplied URL, headers or personal data are used.
+private final class SnowRedirectPolicy: NSObject, URLSessionTaskDelegate {
+    func urlSession(_ session: URLSession, task: URLSessionTask,
+                    willPerformHTTPRedirection response: HTTPURLResponse,
+                    newRequest request: URLRequest, completionHandler: @escaping (URLRequest?) -> Void) {
+        completionHandler(nil)
+    }
+}
+
+enum SnowFeed {
+    static let endpoint = URL(string: "https://fallline-whistler.cleverbarge9.chatgpt.site/api/snow")!
+    static let byteLimit = 1_048_576
+
+    static func configuration() -> URLSessionConfiguration {
+        let config = URLSessionConfiguration.ephemeral
+        config.httpCookieAcceptPolicy = .never
+        config.httpShouldSetCookies = false
+        config.httpCookieStorage = nil
+        config.urlCredentialStorage = nil
+        config.urlCache = nil
+        config.timeoutIntervalForRequest = 15
+        config.timeoutIntervalForResource = 22
+        return config
+    }
+
+    static func request() -> URLRequest {
+        var request = URLRequest(url: endpoint, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 15)
+        request.httpMethod = "GET"
+        request.httpShouldHandleCookies = false
+        request.setValue("application/json", forHTTPHeaderField: "Accept")
+        return request
+    }
+
+    static func read() async throws -> Data {
+        let session = URLSession(configuration: configuration(), delegate: SnowRedirectPolicy(), delegateQueue: nil)
+        defer { session.invalidateAndCancel() }
+        let (bytes, response) = try await session.bytes(for: request())
+        try validate(response)
+        var data = Data()
+        for try await byte in bytes {
+            guard data.count < byteLimit else { throw URLError(.dataLengthExceedsMaximum) }
+            data.append(byte)
+        }
+        return data
+    }
+
+    static func validate(_ response: URLResponse) throws {
+        guard let http = response as? HTTPURLResponse, http.statusCode == 200,
+              http.url == endpoint, http.mimeType?.lowercased() == "application/json",
+              http.expectedContentLength <= Int64(byteLimit) else { throw URLError(.badServerResponse) }
+    }
+
+    static func object(_ data: Data) throws -> [String: Any] {
+        guard data.count <= byteLimit,
+              let value = try JSONSerialization.jsonObject(with: data) as? [String: Any],
+              !value.isEmpty else { throw URLError(.cannotParseResponse) }
+        return value
+    }
+}
+
+/// Share one lookup across rapid taps. A page reload cancels delivery.
+@MainActor
+final class SnowLookup {
+    private let read: () async throws -> Data
+    private var pending: Task<Void,Never>?
+    init(read: @escaping () async throws -> Data = SnowFeed.read) { self.read = read }
+
+    func cancel() {
+        pending?.cancel()
+        pending = nil
+    }
+
+    @discardableResult
+    func start(_ deliver: @escaping (String, Any) -> Void) -> Task<Void,Never> {
+        if let pending { return pending }
+        let task = Task { [weak self, read] in
+            let result: (String, Any)
+            do {
+                let data = try await read()
+                result = ("snow", try SnowFeed.object(data))
+            } catch {
+                result = ("snowError", "Snow report unavailable. Try again shortly.")
+            }
+            guard !Task.isCancelled, let self else { return }
+            self.pending = nil
+            deliver(result.0, result.1)
+        }
+        pending = task
+        return task
     }
 }

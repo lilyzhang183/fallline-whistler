@@ -14,6 +14,12 @@ This Xcode project for iOS 17 and later uses the iPhone’s built-in GPS to reco
 
 **Before your trip** check that Fallline opens. [Free Personal Team signing expires after seven days](https://developer.apple.com/help/account/basics/about-your-developer-account/). Rebuild and install again with the same team and identifier. Export important days before deleting the app or changing its identity.
 
+## Check snow and cameras
+
+On the **Explore** map, open **Snow & cams**. Select a temperature pin for the reading at that station or a camera pin for a mountain view. Check the report and image timestamps. Cameras may update less often than the report.
+
+The panel requests public conditions when you open it and checks again every five minutes while open. Snow updates and camera images need internet access. Neither requires location permission. If a camera is unavailable, check the [resort’s camera page](https://www.whistlerblackcomb.com/the-mountain/mountain-conditions/mountain-cams.aspx).
+
 ## Find yourself without recording
 
 Open **Explore** or **Slopes** and tap **Locate me**. When iOS asks, allow location while using the app. Precise Location gives a better estimate. If permission was denied, check **Settings → Privacy & Security → Location Services → Fallline**. Try this outdoors while stopped. The map only covers Whistler Blackcomb.
@@ -50,7 +56,7 @@ To review your recording in the web app, choose **Save GPX to Files**. Open Fall
 
 The recorder uses [Apple’s background location API](https://developer.apple.com/documentation/corelocation/cllocationmanager/allowsbackgroundlocationupdates) only after you start or resume in the foreground. iOS may show a location indicator. A locked screen is fine. Force-quitting, restarting, running out of battery or iOS terminating the app stops recording. Start a new recording manually after an interruption. A partial recording with saved points can be found under Saved days. There is a 60,000-point limit per recording.
 
-Points are written to a local app folder excluded from device backups. The file protection setting allows writes while the phone is locked after the first unlock. No location is sent to the resort. There is no automatic Mac sync. Only explicit refresh requests and links to external sites need network access. Reports, favourites and line times may persist locally. Use **Delete recording** to remove the app’s saved copy. Close any open replay in My day separately. Exported copies remain where you put them.
+Points are written to a local app folder excluded from device backups. The file protection setting allows writes while the phone is locked after the first unlock. No location is sent to the resort. There is no automatic Mac sync. Opening Snow & cams contacts the Fallline snow service and camera image hosts. The snow request uses a fixed public address with no credentials, GPS coordinates or recording data. Resort report refreshes and external links also use the internet. Reports, favourites and line times may persist locally. Use **Delete recording** to remove the app’s saved copy. Close any open replay in My day separately. Exported copies remain where you put them.
 
 ## Offline verification
 
@@ -66,13 +72,18 @@ The second offline test supplies generated Core Location points to the recording
     swiftc -parse-as-library Fallline/Trip.swift Fallline/Recorder.swift Verification/RecorderCheck.swift -o "$TMPDIR/FalllineRecorderCheck"
     "$TMPDIR/FalllineRecorderCheck"
 
-## Attribution
+The snow test uses a local JSON fixture. It checks the public request, malformed responses, repeated taps, reload interruption and offline errors without accessing the network.
 
-The [OpenSkiData](https://www.openskidata.org/) extract from December 27, 2026 is included in the map resource and can be saved via Map & sources. Its coordinates are metres in a rotated local plane. The file includes the inverse projection and the adapted database under the [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/). Data from OpenSkiData / [OpenSkiMap.org](https://openskimap.org/), © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) (ODbL), Skimap.org, Who’s On First, © Mapterhorn.
-
-The rendered relief and elevation grid use [Mapzen Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) accessed December 27, 2026. Canada terrain data contains information licensed under the [Open Government Licence – Canada](https://open.canada.ca/en/open-government-licence-canada). See [terrain attribution](https://github.com/tilezen/joerd/blob/master/docs/attribution.md). The resort status snapshot is separate from this open geographic dataset.
+    swiftc -parse-as-library Fallline/Trip.swift Fallline/Recorder.swift Fallline/RecorderView.swift Fallline/MapBridge.swift Verification/SnowCheck.swift -o "$TMPDIR/FalllineSnowCheck"
+    "$TMPDIR/FalllineSnowCheck"
 
 The foreground map locator has a separate offline test. It uses a synthetic location feed and checks permission transitions, stale fixes, request identifiers, stopping in the background, and errors.
 
     swiftc -parse-as-library Fallline/Trip.swift Fallline/Recorder.swift Fallline/RecorderView.swift Fallline/MapBridge.swift Verification/LocatorCheck.swift -o "$TMPDIR/FalllineLocatorCheck"
     "$TMPDIR/FalllineLocatorCheck"
+
+## Attribution
+
+The [OpenSkiData](https://www.openskidata.org/) extract from December 27, 2026 is included in the map resource and can be saved via Map & sources. Its coordinates are metres in a rotated local plane. The file includes the inverse projection and the adapted database under the [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/). Data from OpenSkiData / [OpenSkiMap.org](https://openskimap.org/), © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) (ODbL), Skimap.org, Who’s On First, © Mapterhorn.
+
+The rendered relief and elevation grid use [Mapzen Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) accessed December 27, 2026. Canada terrain data contains information licensed under the [Open Government Licence – Canada](https://open.canada.ca/en/open-government-licence-canada). See [terrain attribution](https://github.com/tilezen/joerd/blob/master/docs/attribution.md). The resort status snapshot is separate from this open geographic dataset.
