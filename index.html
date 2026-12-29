@@ -2226,6 +2226,55 @@ header .resort span{display:inline-flex;align-items:center}
  #map #expandMap.float{display:flex;bottom:26px}
 }
 
+/* Geographic pins share the terrain gesture surface, but controls, forms
+   and scrolling sheets retain their normal browser gestures. */
+#canvas,#sCanvas,#wxPins,#wxPins .wxPin{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:none}
+#mapcaption,#sNorth{pointer-events:none}
+
+/* Account access stays in a single, keyboard-friendly sheet. */
+#modal:has(#ffAccess),#modal:has(#ffRecovery){
+  width:min(428px,95vw);background:linear-gradient(150deg,var(--wash-account,#e5f0fa) 0%,#f6f9fb 31%,#fcfbf8 78%);
+  max-height:min(92dvh,850px);border:none;padding:26px;border-radius:25px;color:#243a5e}
+#modal:has(#ffAccess) h2,#modal:has(#ffRecovery) h2{
+  font-size:1.56rem;font-weight:655;line-height:1.18;letter-spacing:-.039em}
+#modal:has(#ffAccess) .square,#modal:has(#ffRecovery) .square{flex-shrink:0;min-width:44px;min-height:44px;border-radius:50%;background:#fff9;border:1px solid white}
+#modal:has(#ffAccess) #crewView{padding-top:0}
+#ffAccess{display:flex;flex-direction:column}
+#ffAccess label{display:block;margin:17px 0 6px;font-size:.87rem;line-height:1.3;color:var(--ink);font-weight:625}
+#ffAccess .ffInput{display:flex;min-height:50px;gap:4px;align-items:center;background:#ffffffcf;border:1px solid #97aec4;border-radius:12px;overflow:hidden}
+#ffAccess .ffInput:focus-within{outline:2px solid #43698d;outline-offset:1px}
+#ffAccess input{font-size:16px;color:var(--ink);min-width:0;flex:1 1 0;padding:0 13px;border-radius:0;min-height:48px;background:transparent;outline:none}
+#ffAccess input::placeholder{font-size:.93rem;color:#526880}
+#ffAccess .revealAccess,.ffText,#ffRecovery .ffText{min-height:46px;color:var(--hydrangea);font-weight:610;font-size:.94rem}
+#ffAccess .revealAccess{padding:0 14px;min-width:64px;font-size:.86rem}
+#crewView .ffWelcome{margin:1px 0 6px;font-size:.94rem;color:var(--slate)}
+#crewView .ffHint{margin:13px 0 0;color:var(--slate);font-size:.86rem}
+.ffChoices{display:grid;gap:10px;margin-top:16px}
+.ffProvider{font-family:inherit;min-height:48px;border:1px solid #8d9fb3;border-radius:13px;background:white;color:#1b2536;font-size:1rem}
+.ffProvider[data-v=apple]{background:#121922;color:white;border-color:#121922}
+.ffBreak{display:flex;align-items:center;gap:10px;text-align:center;color:var(--slate);font-size:.86rem;margin-top:14px}
+.ffBreak:before,.ffBreak:after{content:"";flex:1;border-top:1px solid var(--line)}
+#ffAccess .ffNavigate{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap;margin:4px 0}
+#ffProblem:not(:empty){margin-top:14px;color:#872c39;font-size:.92rem;font-weight:570}
+#crewView #ffSubmit,#ffRecovery .btn{width:100%;min-height:50px;border-radius:14px;font-size:1.03rem;letter-spacing:-.012em;font-weight:620;margin-top:19px}
+#modal:has(#ffAccess) .accountLink{border-top:1px solid var(--line);border-bottom:0;min-height:46px;padding:8px 0 0;color:var(--slate);font-size:.91rem}
+#modal:has(#ffAccess) .accountLink small{display:none}
+.ffLoginInfo{display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:center;padding:12px 0 16px}
+.ffLoginInfo small{grid-column:1}.ffLoginInfo button{grid-column:2;grid-row:1/3}
+#oneTimeCode{display:block;margin:14px auto 0;padding:16px 8px;background:white;color:var(--ink);font:600 clamp(.77rem,3.8vw,1rem)/1.4 ui-monospace,monospace;border-radius:9px;user-select:all;-webkit-user-select:all;overflow-wrap:anywhere;text-align:center}
+#ffCopyState{text-align:center;color:#264b68;font-size:.89rem}
+@media (max-width:735px){
+  #modal:has(#ffAccess),#modal:has(#ffRecovery){width:100%;max-width:none;max-height:95dvh;margin:auto 0 0;padding:18px 22px calc(17px + env(safe-area-inset-bottom,0px));border-radius:26px 26px 0 0}
+  #ffAccess .ffNavigate{gap:1px 4px}
+}
+@media(max-width:359px){
+  #modal:has(#ffAccess),#modal:has(#ffRecovery){padding-inline:16px}
+  #ffAccess .ffText{font-size:.87rem}
+}
+@media(hover:hover){.ffText:hover,.ffInput button:hover{text-decoration:underline}}
+
+#crewView a.ffText.wide{display:flex;justify-content:center;align-items:center}
+
 </style>
 </head>
 <body>
@@ -3841,84 +3890,168 @@ function hit(x,y){
   const area=areaHits.find(a=>a.area.ring?insideArea([x,y],a.p):Math.hypot(x-a.center[0],y-a.center[1])<=10);
   return area&&(area.bright||overviewBowls()||!found||min>3)?area.id:found;
 }
-let drag=null;
-function unhover(){hoverID=null;$('hover').hidden=true;invalidate()}
-canvas.addEventListener('wheel',e=>{
-  e.preventDefault();unhover();zoom(Math.exp(-clamp(e.deltaY*(e.ctrlKey?.015:.0024),-.5,.5)),e.offsetX,e.offsetY);
-},{passive:false});
-const fingers=new Map();
-let pinch=null;
-function measurePinch(){
-  const [a,b]=Array.from(fingers.values()),r=canvas.getBoundingClientRect();
-  return {d:Math.max(1,Math.hypot(a.x-b.x,a.y-b.y)),x:(a.x+b.x)/2-r.left,y:(a.y+b.y)/2-r.top};
-}
-function liftFinger(e){
-  fingers.delete(e.pointerId);
-  if(!pinch)return false;
-  if(fingers.size>=2)pinch=measurePinch();
-  else if(fingers.size===0)pinch=null;
-  drag=null;unhover();return true;
-}
-canvas.onpointerdown=e=>{
-  if(e.pointerType==='touch'){
-    fingers.set(e.pointerId,{x:e.clientX,y:e.clientY});
-    canvas.setPointerCapture(e.pointerId);
-    if(fingers.size>1){pinch=measurePinch();drag=null;unhover();return}
+// All maps share the same gesture lifecycle. Keep browser scrolling/zoom
+// available everywhere except the actual chart and its geographic pins.
+function mapGestures(surface,{overlay,cam,constrain,changed,tap,hover,clearHover,wheelHover,cursor}){
+  const pointers=new Map();
+  let press=null,pinch=null,trackpad=null,dragged=false;
+  const point=e=>{
+    if(!Number.isFinite(e.clientX)||!Number.isFinite(e.clientY))
+      return {x:e.offsetX??cam.w/2,y:e.offsetY??cam.h/2};
+    const rect=surface.getBoundingClientRect();
+    return {x:e.clientX-rect.left,y:e.clientY-rect.top};
+  };
+  const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+  function pair(){
+    const [a,b]=pointers.values();
+    return {x:(a.x+b.x)/2,y:(a.y+b.y)/2,d:Math.max(8,distance(a,b))};
   }
-
-  if(e.button!==0)return;
-  canvas.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,vx:view.x,vy:view.y,moved:false};
-  canvas.style.cursor='grabbing';$('hover').hidden=true;
-};
-canvas.onpointermove=e=>{
-  if(fingers.has(e.pointerId)){
-    fingers.set(e.pointerId,{x:e.clientX,y:e.clientY});
-    if(pinch){
-      if(fingers.size>1){
-        leaveFollow();
-        const m=measurePinch();
-        const [u,v]=world(pinch.x,pinch.y);
-        view.z*=m.d/pinch.d;bound();
-        const [a,b]=world(m.x,m.y);
-        view.x+=u-a;view.y+=v-b;bound();invalidate();pinch=m;
+  function transform(from,to,scale=1){
+    if(!cam.z||!Number.isFinite(scale)||scale<=0)return;
+    leaveFollow();
+    // Anchor in terrain coordinates *before* clamping zoom. A pinch can also
+    // translate, and the fingers may already be at the zoom limit.
+    const x=cam.x+(from.x-cam.w/2)/cam.z,y=cam.y+(from.y-cam.h/2)/cam.z;
+    cam.z*=scale;constrain();
+    cam.x=x-(to.x-cam.w/2)/cam.z;cam.y=y-(to.y-cam.h/2)/cam.z;
+    constrain();changed();
+  }
+  function capture(id){
+    // During a drag, pins can move, disappear or be rebuilt by a refresh.
+    // Send subsequent moves to the stable canvas even if a pin was touched.
+    try{surface.setPointerCapture?.(id)}catch{/* Pointer already ended. */}
+  }
+  function down(e){
+    if(e.button!==0&&e.pointerType!=='touch')return;
+    const p=point(e),pin=e.target?.closest?.('.wxPin');
+    trackpad=null;
+    pointers.set(e.pointerId,p);
+    clearHover?.();
+    if(pointers.size===1){
+      press={...p,pin};dragged=false;
+      if(!pin)capture(e.pointerId);
+      else try{pin.setPointerCapture?.(e.pointerId)}catch{/* Keep native tap. */}
+    }else{
+      dragged=true;press=null;pinch=pair();
+      for(const id of pointers.keys())capture(id);
+    }
+  }
+  function move(e){
+    const previous=pointers.get(e.pointerId);
+    if(!previous){
+      if(!pointers.size&&e.pointerType!=='touch'&&e.currentTarget!==overlay){
+        const {x,y}=point(e);hover?.(x,y);
       }
       return;
     }
+    const current=point(e);
+    pointers.set(e.pointerId,current);
+    if(pinch){
+      const next=pair();
+      transform(pinch,next,next.d/pinch.d);pinch=next;
+      return;
+    }
+    if(!dragged){
+      if(distance(current,press)<=5)return;
+      if(press.pin)capture(e.pointerId);
+      dragged=true;surface.style.cursor='grabbing';
+      transform(press,current);
+    }else transform(previous,current);
   }
-
-  if(drag){
-    if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>4)drag.moved=true;
-    if(drag.moved){hoverID=null;leaveFollow();view.x=drag.vx-(e.clientX-drag.x)/view.z;view.y=drag.vy-(e.clientY-drag.y)/view.z;bound();invalidate()}
-    return;
+  function end(e,up){
+    if(!pointers.delete(e.pointerId))return;
+    const p=up&&point(e);
+    const tapped=up&&!dragged&&press&&!press.pin&&distance(press,p)<=5;
+    if(!up)dragged=true;
+    press=null;pinch=pointers.size>1?pair():null;
+    // A remaining finger becomes a pan from its current position. It must
+    // never count as a new tap when released, even after cancellation.
+    if(pointers.size){dragged=true;return}
+    surface.style.cursor=cursor;
+    if(tapped)tap(p.x,p.y);
   }
-  if(e.pointerType==='touch')return;
-  const id=hit(e.offsetX,e.offsetY);
-  canvas.style.cursor=id?'pointer':'crosshair';
-  if(id!==hoverID){hoverID=id;invalidate()}
-  showGround(e.offsetX,e.offsetY,id);
-};
+  function reset(){
+    pointers.clear();press=pinch=trackpad=null;dragged=true;surface.style.cursor=cursor;
+  }
+  function wheel(e){
+    e.preventDefault();
+    if(pointers.size||trackpad)return;
+    const p=point(e),unit=e.deltaMode===1?16:e.deltaMode===2?cam.h:1;
+    clearHover?.();
+    if(!e.ctrlKey&&(e.shiftKey||Math.abs(e.deltaX)>Math.abs(e.deltaY))){
+      const dx=e.deltaX||e.deltaY;
+      transform(p,{x:p.x-dx*unit,y:p.y});
+    }else{
+      const factor=Math.exp(-clamp(e.deltaY*unit*(e.ctrlKey?.015:.0025),-.55,.55));
+      transform(p,p,factor);
+    }
+    wheelHover?.(p.x,p.y);
+  }
+  for(const el of [surface,overlay].filter(Boolean)){
+    el.onpointerdown=down;el.onpointermove=move;
+    el.onpointerup=e=>end(e,true);
+    el.onpointercancel=e=>end(e,false);
+    el.onlostpointercapture=e=>{
+      // A handoff from a pressed pin to the canvas also emits lost capture.
+      if(el!==surface&&surface.hasPointerCapture?.(e.pointerId))return;
+      end(e,false);
+    };
+    el.addEventListener('wheel',wheel,{passive:false});
+    // Safari trackpads report a cumulative gesture scale instead of Ctrl +
+    // wheel. iOS may send both GestureEvents and touch PointerEvents.
+    el.addEventListener('gesturestart',e=>{
+      e.preventDefault();if(pointers.size)return;
+      clearHover?.();trackpad={...point(e),scale:e.scale||1};
+    },{passive:false});
+    el.addEventListener('gesturechange',e=>{
+      e.preventDefault();
+      if(pointers.size||!trackpad||!(e.scale>0))return;
+      const next={...point(e),scale:e.scale};
+      transform(trackpad,next,next.scale/trackpad.scale);trackpad=next;
+    },{passive:false});
+    el.addEventListener('gestureend',e=>{e.preventDefault();trackpad=null},{passive:false});
+  }
+  // If a weather refresh replaces a captured pin before pointerup, browsers
+  // dispatch the loss at document because the old pin is no longer attached.
+  if(overlay)document.addEventListener('lostpointercapture',e=>{
+    if(e.target===document&&!surface.hasPointerCapture?.(e.pointerId))end(e,false);
+  });
+  // Leave genuine taps and keyboard activation to the pin's own button.
+  overlay?.addEventListener('click',e=>{
+    if(dragged&&e.detail>0){e.preventDefault();e.stopPropagation()}
+  },true);
+  window.addEventListener('blur',reset);
+  window.addEventListener('pagehide',reset);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)reset()});
+  return {reset,busy:()=>pointers.size>0||!!trackpad};
+}
+function unhover(){hoverID=null;$('hover').hidden=true;invalidate()}
+const terrainInput=mapGestures(canvas,{
+  overlay:$('wxPins'),cam:view,constrain:bound,changed:invalidate,clearHover:unhover,cursor:'grab',
+  hover(x,y){
+    const id=hit(x,y);
+    canvas.style.cursor=id?'pointer':'crosshair';
+    if(id!==hoverID){hoverID=id;invalidate()}
+    showGround(x,y,id);
+  },
+  tap(x,y){
+    const id=hit(x,y),here=hereNow();
+    if(here?.xy&&hdist(pos(here.xy),[x,y])<=15&&$('layerbox').hidden){
+      locate('slopes');return;
+    }
+    if(snowMap.tap({offsetX:x,offsetY:y},id))return;
+    if(id&&id===mapSelected&&areaById[id]?.ring){
+      const p=ground.visible(...world(x,y));
+      if(p)slopes.open(p);
+    }else if(id)openItem(id);
+    else if($('layerbox').hidden){
+      const p=ground.visible(...world(x,y));
+      if(p)slopes.open(p);
+    }
+    $('layerbox').hidden=true;
+  }
+});
 canvas.onpointerleave=unhover;
-canvas.onpointercancel=e=>{liftFinger(e);drag=null;unhover()};
-canvas.onpointerup=e=>{
-  if(liftFinger(e))return;
-  if(!drag)return;
-  const tap=!drag.moved,id=tap&&hit(e.offsetX,e.offsetY);drag=null;canvas.style.cursor='grab';unhover();
-  const here=hereNow();
-  if(tap&&here?.xy&&hdist(pos(here.xy),[e.offsetX,e.offsetY])<=15&&$('layerbox').hidden){
-    locate('slopes');return;
-  }
-  if(tap&&snowMap.tap(e,id))return;
-  if(id&&id===mapSelected&&areaById[id]?.ring){
-    const p=ground.visible(...world(e.offsetX,e.offsetY));
-    if(p)slopes.open(p);
-  }
-  else if(id)openItem(id);
-  else if(tap&&$('layerbox').hidden){
-    const p=ground.visible(...world(e.offsetX,e.offsetY));
-    if(p)slopes.open(p);
-  }
-  $('layerbox').hidden=true;
-};
 canvas.onkeydown=e=>{
   if(e.key==='Enter'&&snowMap.active()){e.preventDefault();snowMap.tap({offsetX:view.w/2,offsetY:view.h/2});return}
   if(e.key==='+'||e.key==='=')zoom(1.35);
@@ -4365,9 +4498,9 @@ const slopes=(()=>{
   const fills=['#edf4fa','#cfe3f1','#aecde4','#8fb6d8','#5f86a6','#425f80','#e6d1b6','#cf9b7e','#b66469','#89455c','#562f4d'];
   const art=new Image();
   const cam={x:0,y:-650,z:0,w:0,h:0,dpr:1};
-  const twoFingers=new Map(),touchDefault=navigator.maxTouchPoints>0||matchMedia('(pointer: coarse)').matches;
+  const touchDefault=navigator.maxTouchPoints>0||matchMedia('(pointer: coarse)').matches;
   let region='Both',drawing=false,showTrails=true,locked=false,selected=null,mode='point',A=null,B=null,cut=null,strip=0,frame=0;
-  let mouse=null,gesture=null,intent='',reference=[],title='',hovering=false;
+  let intent='',reference=[],title='',hovering=false;
   const active=()=>!page.hidden;
   const fromScreen=(x,y)=>[cam.x+(x-cam.w/2)/cam.z,cam.y+(y-cam.h/2)/cam.z];
   const toScreen=([x,y])=>[cam.w/2+cam.z*(x-cam.x),cam.h/2+cam.z*(y-cam.y)];
@@ -4643,12 +4776,12 @@ const slopes=(()=>{
   function close(){
     if(!active())return;
     page.hidden=true;$('panel').inert=false;$('map').inert=false;if(selfGPS.on){locatorUI();if(selfGPS.following)centerGPS(true)}setTimeout(flushConditions,0);
-    twoFingers.clear();gesture=mouse=null;drawing=false;
+    slopeInput.reset();drawing=false;
     refreshHeader();invalidate();
     snowMap.layerFocus();
   }
   function open(fix=null){
-    snowMap.close();
+    terrainInput.reset();snowMap.close();
     if(active())return;
     if(typeof setExpanded==='function')setExpanded(false);
     pauseReplay();unhover();$('layerbox').hidden=true;
@@ -4734,64 +4867,21 @@ const slopes=(()=>{
       case 'slopeRefit':fitSelection();break;
     }
   }
-  function local(e){
-    const r=map.getBoundingClientRect();
-    return [e.clientX-r.left,e.clientY-r.top];
-  }
-  function transform(){
-    const [[x,y],[u,v]]=Array.from(twoFingers.values());
-    return {x:(x+u)/2,y:(y+v)/2,d:Math.max(1,Math.hypot(u-x,v-y))};
-  }
-  map.onpointerdown=e=>{
-    if(e.button!==0)return;
-    const [x,y]=local(e);
-    if(e.isTrusted)map.setPointerCapture(e.pointerId);
-    twoFingers.set(e.pointerId,[x,y]);
-    if(twoFingers.size>1){mouse=null;gesture=transform();return}
-    mouse={x,y,cx:cam.x,cy:cam.y,moved:false};
-  };
-  map.onpointermove=e=>{
-    const [x,y]=local(e);
-    if(twoFingers.has(e.pointerId))twoFingers.set(e.pointerId,[x,y]);
-    if(gesture){
-      if(twoFingers.size>=2){
-        const next=transform(),[a,b]=fromScreen(gesture.x,gesture.y);
-        cam.z*=next.d/gesture.d;constrain();
-        const [u,v]=fromScreen(next.x,next.y);cam.x+=a-u;cam.y+=b-v;
-        constrain();cameraChanged();gesture=next;
-      }
-      return;
-    }
-    if(mouse){
-      if(Math.hypot(x-mouse.x,y-mouse.y)>4)mouse.moved=true;
-      if(mouse.moved){
-        cam.x=mouse.cx-(x-mouse.x)/cam.z;cam.y=mouse.cy-(y-mouse.y)/cam.z;
-        map.style.cursor='grabbing';constrain();cameraChanged();
-      }
-      return;
-    }
-    if(e.pointerType==='touch'||locked||mode==='line')return;
-    const s=ground.sample(...fromScreen(x,y));
-    if(s){selected=s;hovering=true;readings()}else marker.hidden=true;
-  };
-  function lift(e){
-    twoFingers.delete(e.pointerId);
-    const tap=!gesture&&mouse&&!mouse.moved&&e.type==='pointerup';
-    if(!twoFingers.size)gesture=null;
-    mouse=null;map.style.cursor='crosshair';
-    if(tap){
-      const p=ground.sample(...fromScreen(...local(e)));
+  const slopeInput=mapGestures(map,{
+    cam,constrain,changed:cameraChanged,cursor:'crosshair',
+    hover(x,y){
+      if(locked||mode==='line')return;
+      const s=ground.sample(...fromScreen(x,y));
+      if(s){selected=s;hovering=true;readings()}else marker.hidden=true;
+    },
+    tap(x,y){
+      const p=ground.sample(...fromScreen(x,y));
       if(p)inspect(p);else toast('Outside the elevation grid. Pan back to the colored terrain.');
+    },
+    wheelHover(x,y){
+      if(!locked&&mode==='point'){selected=sampleAt(x,y);hovering=true;readings()}
     }
-  }
-  map.onpointerup=map.onpointercancel=lift;
-  map.onlostpointercapture=e=>{if(twoFingers.has(e.pointerId))lift(e)};
-  map.addEventListener('wheel',e=>{
-    e.preventDefault();
-    const [x,y]=local(e);
-    goZoom(Math.exp(-clamp(e.deltaY*(e.ctrlKey?.018:.0028),-.55,.55)),x,y);
-    if(!locked&&mode==='point'){selected=sampleAt(x,y);hovering=true;readings()}
-  },{passive:false});
+  });
   map.onkeydown=e=>{
     if(e.key==='+'||e.key==='=')action('slopeIn');
     else if(e.key==='-')action('slopeOut');
@@ -5338,7 +5428,7 @@ function flushConditions(){
   const active=document.activeElement;
   clearTimeout(paintTimer);
   if(document.hidden||$('modal').open||slopes.active())return;
-  if(drag||fingers.size||(active?.matches?.('#mywait, select:active')&&$('panel').contains(active))){
+  if(terrainInput.busy()||(active?.matches?.('#mywait, select:active')&&$('panel').contains(active))){
     paintTimer=setTimeout(flushConditions,600);
     return;
   }
@@ -5516,7 +5606,10 @@ async function crewRequest(body=null,closing=false){
     const res=await fetch('/api/account',{method:body?'POST':'GET',credentials:'same-origin',mode:'same-origin',redirect:'error',
       referrerPolicy:'strict-origin-when-cross-origin',headers:{'X-Fallline':'1',...(body?{'Content-Type':'application/json'}:{})},
       body:body?JSON.stringify({...body,profileKey:crewState.data?.profile?.key}):undefined,signal:controller.signal,cache:'no-store',keepalive:closing});
-    if(res.status===401){if(!closing){clearCrew();crewState.guest=true}throw Error('Please sign in.')}
+    if(res.status===401){
+      if(!closing)accountGuest(await res.json().catch(()=>({})));
+      throw Error('Please sign in.');
+    }
     const data=await res.json();
     if(!res.ok)throw Error(data.error||'Could not reach your account.');
     return data;
@@ -5536,6 +5629,7 @@ function updateCrewButton(){
 function receiveCrew(data,apply=false){
   const state=crewState;
   state.guest=false;
+  if(data.login)ffAccess.login=data.login;
   if(state.data?.profile&&data.profile?.key!==state.data.profile.key)clearCrew();
   state.data=data;state.active=true;
   if(data.profile&&(apply||!state.loaded)){
@@ -5562,7 +5656,7 @@ async function loadCrew(show=false){
     if(stamp!==crewState.epoch)return;
     if(!crewState.guest)crewState.error='Offline. Reconnect to check friends and save changes.';
   }
-  if(crewVisible()&&(show||['friends','account','privacy'].includes(crewState.screen)&&!document.querySelector('#crewView input:focus')))paintCrew();
+  if(crewVisible()&&(show||crewState.guest||['friends','account','privacy'].includes(crewState.screen)&&!document.querySelector('#crewView input:focus')))paintCrew();
 }
 function preferencesChanged(){
   if(!crewState.data?.profile)return;
@@ -5706,7 +5800,7 @@ function profileView(profile){
     <p>${S.saved.size} favorites · ${levels[S.maxGrade]} maximum · ${S.pace===.7?'Easy':S.pace===1?'Steady':'Brisk'} pace</p>
     <p>Favorites, route preferences and difficulty colors sync when changed on the account site. Saved route files stay on this device.</p>
     <div class="two">${crewBtn('save','Save now')}${crewBtn('restore','Reload saved')}</div></section>
-    ${live?'<p>Finish recording before signing out.</p>':'<a class="btn wide" href="/signout-with-chatgpt?return_to=%2F" target="_top" id="crewLogout">Sign out</a>'}
+    ${loginTools()}
     ${crewBtn('confirmDelete','Delete Fallline profile','','textlink personRemove')}`;
 }
 // Account settings use the existing friend and profile actions. The optional
@@ -5833,6 +5927,141 @@ async function accountFeedback(action){
   }
 }
 
+// Fallline credentials go only to the account origin via POST. Keep no copy
+// in storage, route links, exports, analytics or the ski-day profile.
+const ffAccess={providers:[],upgrade:false,login:null};
+function accountGuest(meta={}){
+  ffAccess.providers=['apple','google'].filter(p=>Array.isArray(meta?.providers)&&meta.providers.includes(p));
+  ffAccess.upgrade=meta?.canUpgrade===true;
+  ffAccess.login=null;
+  clearCrew();
+  crewState.guest=true;
+}
+function accessForm(view){
+  const change=view==='change',reset=view==='reset',create=view==='signup'||view==='upgrade';
+  const normal=!change&&!reset&&!create;
+  const screen=normal?'login':view;
+  const labels={login:'Sign in',signup:'Create account',change:'Change password',reset:'Reset password',upgrade:'Keep my profile'};
+  const field=(id,title,auto,attributes='')=>`<label for="${id}">${title}</label>
+    <div class="ffInput"><input id="${id}" name="${id}" autocomplete="${auto}" required autocapitalize="none" spellcheck="false" autocorrect="off" ${attributes}>
+    ${auto.includes('password')?`<button type="button" class="revealAccess" data-action="crew-reveal" data-v="${id}" aria-label="Show ${title.toLowerCase()}">Show</button>`:''}</div>`;
+  const options=normal?ffAccess.providers.map(p=>crewBtn('provider','Continue with '+(p==='apple'?'Apple':'Google'),p,'ffProvider')).join(''):'';
+  const forms=`<form id="ffAccess" data-mode="${screen}" method="post">
+    ${normal?'<p class="ffWelcome">Save your runs, ski days and preferences.</p>':''}
+    ${view==='upgrade'?'<p>Keep this device’s existing profile, friends and ski days with a new Fallline login.</p>':''}
+    ${options?`<div class="ffChoices">${options}</div><div class="ffBreak">or</div>`:''}
+    ${change?`<input hidden name="username" autocomplete="username" value="${esc(ffAccess.login?.username||'')}">`:field('ffUser','Username','username','maxlength="24" inputmode="text" '+(create?'placeholder="3–24 characters"':''))}
+    ${reset?field('ffCode','Recovery code','off','maxlength="80" placeholder="From account setup"'):''}
+    ${normal||change?field('ffPass',change?'Current password':'Password','current-password','type="password" maxlength="256"'):''}
+    ${!normal?field('ffNew',create?'Password':'New password','new-password','type="password" maxlength="256" placeholder="At least 15 characters"'):''}
+    ${view==='signup'?'<p class="ffHint">Friends see your username until you edit your display name. Location sharing starts off.</p>':''}
+    ${change?'<p class="ffHint">This signs out other devices and replaces your recovery code.</p>':''}
+    <div id="ffProblem" role="alert"></div>
+    <button type="submit" id="ffSubmit" class="btn primary wide">${labels[screen]}</button>
+    <div class="ffNavigate">${normal?(crewBtn('tab','Create account','signup','ffText')+crewBtn('tab','Forgot password?','reset','ffText')):
+        crewBtn('tab',change?'Back to profile':'Back to sign in',change?'profile':'account','ffText')}</div>
+    ${normal&&ffAccess.upgrade?crewBtn('tab','Keep my existing profile','upgrade','ffText wide'):''}
+  </form>`;
+  return {title:normal?'Sign in to Fallline':labels[screen],html:forms};
+}
+function loginTools(){
+  const auth=ffAccess.login;
+  return (auth?.kind==='password'?`<div class="ffLoginInfo"><small>Username</small><b>${esc(auth.username)}</b>${crewBtn('tab','Change password','change','ffText')}</div>`:'')+
+    (live?'<p>Finish recording before signing out.</p>':crewBtn('logout','Sign out','','btn wide'));
+}
+async function accessRequest(op,fields){
+  if(!onAccountSite)throw Error('Open the Fallline account page to continue.');
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),20000);
+  try{
+    const response=await fetch('/api/auth/'+op,{method:'POST',mode:'same-origin',credentials:'same-origin',redirect:'error',
+      cache:'no-store',referrerPolicy:'strict-origin-when-cross-origin',signal:controller.signal,headers:{'X-Fallline':'1','Content-Type':'application/json'},
+      body:JSON.stringify(fields)});
+    const data=await response.json();
+    if(!response.ok)throw Error(data.error||'Could not update your account.');
+    return data;
+  }catch(e){
+    if(e?.name==='AbortError'||e instanceof TypeError||e instanceof SyntaxError)throw Error('Connection lost. Reopen Account to check before retrying.');
+    throw e;
+  }finally{clearTimeout(timer)}
+}
+function ffAccessError(message){
+  const el=$('ffProblem');
+  if(el&&crewVisible()){el.textContent=message;el.scrollIntoView({block:'nearest'})}
+  else crewError(message);
+}
+function displayRecovery(code){
+  modal('Save your recovery code',`<div id="ffRecovery">
+    <p>Save this one-time code in your password manager. You’ll need it if you forget your password.</p>
+    <code id="oneTimeCode">${esc(code)}</code>
+    <button type="button" data-action="crew-copyAccess" class="ffText wide">Copy code</button>
+    <div id="ffCopyState" role="status"></div>
+    <button type="button" data-action="crew-finishAccess" class="btn primary wide">Done</button>
+  </div>`);
+  $('modal').scrollTop=0;
+}
+async function performAccess(op,provider){
+  const st=crewState;
+  if(st.pending)return;
+  const providerFlow=op==='start';
+  const changing=op==='change';
+  if(providerFlow&&live)return ffAccessError('Finish recording before leaving Fallline to sign in.');
+  const fields={};
+  if(providerFlow)fields.provider=provider;
+  else if(op!=='logout'){
+    if(!changing)fields.username=$('ffUser').value.trim();
+    if(op==='login'||changing)fields.password=$('ffPass').value;
+    if(op==='reset')fields.recovery=$('ffCode').value.trim();
+    if(op==='signup'||op==='upgrade')fields.password=$('ffNew').value;
+    if(changing||op==='reset')fields.newPassword=$('ffNew').value;
+    if(op==='signup')fields.prefs=profilePrefs();
+  }
+  st.pending=true;st.epoch++;st.error='';st.message='';
+  const controls=[...document.querySelectorAll('#crewView button,#ffAccess input')];
+  for(const el of controls)el.disabled=true;
+  if($('ffProblem'))$('ffProblem').textContent='';
+  const submit=$('ffSubmit');
+  const before=submit?.textContent;
+  if(submit)submit.textContent='Please wait…';
+  try{
+    if(op==='logout'||changing){
+      if(st.dirty||saveInProgress)await saveProfilePrefs();
+    }
+    const result=await accessRequest(op,fields);
+    if(providerFlow){
+      const url=new URL(result.redirect);
+      if(!['https://accounts.google.com','https://appleid.apple.com'].includes(url.origin))throw Error('Sign-in unavailable.');
+      location.assign(url.href);return;
+    }
+    if(op==='logout'){
+      stopWatches(false);dropCopy();accountGuest(result);st.screen='account';
+      if(crewVisible())paintCrew();
+      toast('Signed out');return;
+    }
+    if(changing)stopWatches(false);
+    st.screen='account';
+    if(result.recovery)displayRecovery(result.recovery);
+    const fresh=await crewRequest();
+    receiveCrew(fresh,true);
+    if(!result.recovery&&crewVisible())paintCrew();
+  }catch(e){
+    if(document.querySelector('#ffRecovery'))toast('Save your code. Reopen Account when connected.');
+    else ffAccessError(e.message||'Could not sign in.');
+  }finally{
+    st.pending=false;
+    for(const el of controls)el.disabled=false;
+    if(submit)submit.textContent=before;
+  }
+}
+document.addEventListener('submit',e=>{
+  if(e.target?.id!=='ffAccess')return;
+  e.preventDefault();
+  performAccess(e.target.dataset.mode).catch(()=>ffAccessError('Could not sign in. Try again.'));
+});
+$('modal').addEventListener('close',()=>{
+  for(const el of document.querySelectorAll('#ffAccess input'))el.value='';
+  if($('oneTimeCode'))$('oneTimeCode').textContent='';
+});
+
 function paintCrew(){
   const st=crewState,d=st.data,tab=st.screen;
   const opened=new Set([...document.querySelectorAll('.friendFav[open]')].map(el=>el.dataset.peer));
@@ -5845,12 +6074,12 @@ function paintCrew(){
   }else if(tab==='feedback'){
     title='Feedback & training';html=accountFeedbackView();
   }else if(!onAccountSite){
-    html=welcome+`<p>Accounts use the hosted Fallline app. You can still use this map without signing in. Sharing starts off.</p>
-      <a class="btn primary wide" href="${ACCOUNT_SITE}/#account" target="_blank" rel="noopener">Open Fallline accounts</a>
+    html=welcome+`<p>Sign in or create a username on Fallline. The map is free to use as a guest.</p>
+      <a class="btn primary wide" href="${ACCOUNT_SITE}/#account" target="_blank" rel="noopener">Open Fallline accounts</a><a class="ffText wide" href="${ACCOUNT_SITE}/#signup" target="_blank" rel="noopener">Create account</a>
       ${(S.saved.size||currentDay()||tab==='days')?`<p class="transferNote">To bring your current preferences, favorites${currentDay()?' and day summary':''}, send a copy to the hosted app and confirm there. GPS points stay here.</p>${crewBtn('transfer','Bring my data to Fallline')}`:''}`;
-  }else if(st.guest){
-    html=welcome+(live?'<p>Finish the recording and export it before signing in. Sign-in reloads the page.</p>':`<p>Sign in with ChatGPT, then choose a Fallline display name. Only that name is shown to friends until you choose to share more.</p>
-      <a href="/signin-with-chatgpt?return_to=%2F%3Faccount%3D1" target="_top" class="btn primary wide">Sign in with ChatGPT</a>`);
+  }else if(st.guest||tab==='change'&&d?.profile&&ffAccess.login?.kind==='password'){
+    const form=accessForm(st.guest&&tab==='change'?'account':tab);
+    title=form.title;html=form.html;
   }else if(!d)html=`<p>${st.error?'Account unavailable':'Checking your account…'}</p>${crewBtn('refresh','Try again')}`;
   else if(!d.profile||tab==='rename'){
     html=`<div class="crewForm"><label for="crewNick">Your display name</label><input id="crewNick" maxlength="28" autocomplete="nickname" placeholder="Ski nickname" value="${esc(d.profile?.name||'')}">
@@ -5865,14 +6094,15 @@ function paintCrew(){
     if(tab==='join')html=`<div class="crewForm"><label for="crewCode">One-time invitation code</label><input id="crewCode" maxlength="24" placeholder="XXXX XXXX XXXX XXXX" autocomplete="off" autocorrect="off" spellcheck="false"><p>Your friend will see your display name and can approve the request. Sharing stays off.</p>${crewBtn('request','Request to join','','btn primary wide')}</div>`+cancel;
     else if(tab==='ask'&&other)html=`<p>Send your latest GPS position near Whistler Blackcomb to <b>${esc(other.name)}</b> for up to one hour while this tab is visible. This works independently of recording.</p><p>The latest pin replaces the previous one. Hiding the tab stops updates. A pin expires within two minutes if connectivity drops.</p>${crewBtn('start','Start sharing for 1 hour',id,'btn primary wide')}`+cancel;
     else if(tab==='public'&&other)html=`<p>Let <b>${esc(other.name)}</b> see your saved runs, including future changes? Lift favorites and day summaries stay private.</p>${crewBtn('allow','Share favorite runs',id,'btn primary wide')}`+cancel;
-    else if(tab==='confirmDelete')html=`<p>This permanently removes your Fallline profile, friendships, shared positions, saved preferences and day summaries. Your ChatGPT account is unaffected.</p>${crewBtn('deleteAccount','Delete my Fallline data','','btn danger wide')}`+cancel;
+    else if(tab==='confirmDelete')html=`<p>This permanently removes your Fallline profile, friendships, shared positions, saved preferences and day summaries. Your Fallline login and recovery code will also be deleted.</p>${crewBtn('deleteAccount','Delete my Fallline data','','btn danger wide')}`+cancel;
     else if(tab==='removeDay')html=`<p>Delete this private summary from your account? Your original GPX is unaffected.</p>${crewBtn('forgetDay','Delete summary',id,'btn danger wide')}`+cancel;
     else if(tab==='account')html=accountHome(d)+transfer;
     else html=accountBack()+transfer+(tab==='days'?dayView(d):tab==='profile'?profileView(d.profile):friendsView(d));
   }
-  if(!d?.profile&&tab!=='privacy'&&tab!=='feedback')html=privacyLink()+html;
+  if(!d?.profile&&tab!=='privacy'&&tab!=='feedback')html+=privacyLink();
+  if(d&&!d.profile&&!st.guest&&!['privacy','feedback'].includes(tab))html+=crewBtn('logout','Sign out','','ffText wide');
   // Leave focus in place when the regular account poll did not change this screen.
-  const settings=tab==='privacy'||tab==='account';
+  const settings=tab==='privacy'||tab==='account'||st.guest||tab==='change';
   if(settings&&crewVisible()&&$('crewView').dataset.screen===tab&&
      $('crewView').settingsHTML===html&&$('crewMsg').textContent===(st.error||st.message))return;
   modal(title,`<div id="crewView" data-screen="${esc(tab)}"><div role="status" id="crewMsg">${esc(st.error||st.message)}</div>${html}</div>`);
@@ -5918,6 +6148,21 @@ window.addEventListener('message',e=>{
 });
 async function crewAction(name,id,button){
   if(name==='feedback')return accountFeedback(id);
+  if(name==='logout')return performAccess('logout');
+  if(name==='provider')return performAccess('start',id);
+  if(name==='reveal'){
+    const field=$(id),hidden=field.type==='password';
+    field.type=hidden?'text':'password';
+    button.textContent=hidden?'Hide':'Show';
+    button.setAttribute('aria-label',button.textContent+' '+(id==='ffNew'?'new password':'password'));
+    return;
+  }
+  if(name==='copyAccess'){
+    try{await navigator.clipboard.writeText($('oneTimeCode').textContent);$('ffCopyState').textContent='Copied. Store it somewhere private.'}
+    catch{if($('ffCopyState'))$('ffCopyState').textContent='Select the code above to copy it.'}
+    return;
+  }
+  if(name==='finishAccess'){openCrew();return}
   if(name==='locateOff'){stopGPS();paintCrew();return}
   const st=crewState;
   if(name==='open'||name==='days'){openCrew(name==='days'?'days':'account');return}
@@ -5984,7 +6229,12 @@ async function crewAction(name,id,button){
       }
       if(name==='remove')stopOne(id,false);
       if(name==='deleteAccount'){stopWatches(false);dropCopy()}
-      receiveCrew(await crewRequest(body));
+      const response=await crewRequest(body);
+      if(name==='deleteAccount'){
+        accountGuest(response);st.screen='account';st.message='Your Fallline account was deleted.';
+        if(crewVisible())paintCrew();return;
+      }
+      receiveCrew(response);
       st.screen=st.screen==='privacy'&&['stop','private'].includes(name)?'privacy':
         ['day','forgetDay'].includes(name)?'days':name==='renameSave'?'profile':'friends';
       st.message=({request:'Request sent. Wait for approval.',register:'Profile ready. All sharing is off.',day:'Private summary saved.',deleteAccount:'Your profile was deleted.',private:'Favorite runs are now private for this friend.',stop:'Location sharing stopped.'})[name]||'';
@@ -6000,10 +6250,12 @@ function startCrew(){
   if(!onAccountSite)return;
   try{receiveCopy(JSON.parse(sessionStorage.getItem(copyKey)||'null'));if(!pendingCopy)dropCopy()}catch{}
   if(location.hash==='#transfer'&&window.opener)window.opener.postMessage('fallline-ready',GH_SITE);
-  const open=['#account','#transfer','#privacy'].includes(location.hash)||location.search==='?account=1';
+  const failed=location.search==='?account=failed';
+  const open=['#account','#transfer','#privacy','#signup'].includes(location.hash)||location.search==='?account=1'||failed;
   if(open){
-    const screen=location.hash==='#privacy'?'privacy':'account';
+    const screen=location.hash==='#privacy'?'privacy':location.hash==='#signup'?'signup':'account';
     history.replaceState(null,'',location.pathname);openCrew(screen);
+    if(failed)crewState.error='Sign-in was canceled or unavailable. Try again.';
   }else loadCrew();
   window.addEventListener('pagehide',()=>{stopWatches();if(crewState.dirty)saveProfilePrefs().catch(()=>{})});
   window.addEventListener('pageshow',e=>{if(e.persisted)loadCrew()});
@@ -6011,7 +6263,7 @@ function startCrew(){
     if(document.hidden){stopWatches();for(const f of crewState.data?.friends||[])f.point=null;invalidate()}
     else loadCrew();
   });
-  document.addEventListener('click',e=>{if(e.target.closest('#crewLogout')){stopWatches();clearCrew()}});
+
   window.addEventListener('online',()=>{if(crewState.dirty)saveProfilePrefs().catch(()=>{});else loadCrew()});
   setInterval(()=>{
     if(document.hidden||!crewState.data?.profile)return;
@@ -6507,6 +6759,7 @@ function updateClocks(){
   if(live&&$('accuracy')&&$('accuracy').textContent!==recordingAccuracy())$('accuracy').textContent=recordingAccuracy();
 }
 function changeTab(t){
+  terrainInput.reset();
   if(snowMap.guideOpen())snowMap.showGuide(false);
   snowMap.close();snowMap.forget();
   if(t!=='map')leaveFollow();
@@ -7990,6 +8243,7 @@ async function gemWeather(now=Date.now()){
       summary?`<h2>Alpine forecast</h2><p>${esc(summary)}</p>`:'';
   }
   function showGuide(show){
+    terrainInput.reset();
     guiding=show;
     document.body.classList.toggle('guiding',show);
     $('guide').hidden=!show;
@@ -8117,6 +8371,7 @@ async function gemWeather(now=Date.now()){
   function switchLayer(next){
     if(!['trails','feel','weather','cameras','slopes','all'].includes(next))return;
     if((active?mode:currentLayer())===next)return;
+    terrainInput.reset();
     priorLayer=next==='slopes'&&active?mode:'';
     $('layerbox').hidden=true;unhover();
     let changedSlope=false;
