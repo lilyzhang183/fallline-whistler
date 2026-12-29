@@ -16,6 +16,8 @@ Choose **Email feedback** in **Guide** or **Account**. Write your message, tap *
 
 Drag the map with one finger. Spread two fingers to zoom in or pinch to zoom out. Lift one finger to keep panning. You can start on a weather, snow or camera pin. Tap a pin to open it. Use the same gestures on **Slopes**. On a Mac, pinch or scroll over the map to zoom and drag to pan.
 
+The mountain with blue goggles is Fallline’s new icon. Twin tracks appear while the map loads. The map opens as soon as it is ready. Turn on Reduce Motion to see the still illustration. If loading stalls, use **Reload map**.
+
 In portrait, **Map**, **Guide**, **Record**, **Plan** and **My day** share a bottom tab bar. While viewing a map, tap the first button or the stacked layers icon. Choose **Trails**, **Snow**, **Weather**, **Cams** or **Slopes**. The first button shows the current view. In the wide layout, the five maps stay in the header.
 
 On a portrait phone, swipe left or right on the handle above the results to switch maps. In **Slopes**, swipe across **Grade**, **Elevation** or **Downhill** when you’re not drawing a line.
@@ -70,6 +72,8 @@ The model uses these rules of thumb on your device.
 - Confidence tops out at moderate. Untimed readings always lower it. Skip observations over an hour old and withhold estimates after a failed refresh, a check older than ten minutes, a snow report older than twelve hours, or inadequate station coverage. The forecast freezing line is independent of the calculation.
 
 ## Hourly weather and observations
+
+To compare elevations on a run, select it in **Trails** and switch to **Weather**. On runs with a profile, choose an hour to see temperature and precipitation together for **Upper**, **Middle** and **Lower**. Tap a section to move the map and keep that hour selected. A dash means the estimate is unavailable. A cloud with a question mark means the nearby forecasts disagree on rain or snow.
 
 Tap a point in **Weather**, or choose **Hourly weather** from your pin in **Snow**. Swipe through the next 24 hours and select an hour for precipitation, wind and gusts. Times are Pacific and totals cover the hour ending at the selected time. Only available hours are shown. The current snow estimate and closures stay on the latest report.
 
