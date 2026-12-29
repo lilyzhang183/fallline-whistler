@@ -18,9 +18,17 @@ This Xcode project for iOS 17 and later uses the iPhone’s built-in GPS to reco
 
 In **Explore → Snow & cams**, select **Snow feel**. Compare Whistler Peak, Roundhouse, Pig Alley, Whistler Village, Rendezvous, Glacier Creek and Blackcomb Base. Tap the terrain for a local estimate, including off marked runs. From a run, open **Snow & cams** to switch between **Upper**, **Middle** and **Lower** where available. These sample 10%, 50% and 90% of the longest mapped section. It must span at least 180 m with at least 75 m of fall between the samples.
 
-Expand **How we estimated this** to see which observations support the estimate and what is uncertain. Blackcomb relies on Whistler weather stations. Local wind, tree cover, crowds, clouds and overnight freezing can change how snow skis. The estimates have not been verified against on-slope texture observations. Check posted signs and closures separately.
+Expand **How we estimated this** to see which observations support the estimate and what is uncertain. Blackcomb combines Whistler station temperatures with local model estimates when available. Local wind, tree cover, crowds, clouds and overnight freezing can change how snow skis. The estimates have not been verified against on-slope texture observations. Check posted signs and closures separately.
 
 The estimate is calculated on the phone. It uses the resort surface and snowfall reports, air temperature by elevation, wind, potential sun and confirmed grooming where available. The weather feed checks every five minutes while this panel is visible and needs an internet connection. The phone does not send your selected points to the weather service.
+
+## Hourly weather and observations
+
+Tap a location in **Snow feel**, then choose **Hourly weather**. Drag the slider to check an hour in the past day. The snow estimate and closures stay on the latest report. Under **Weather**, open **Check the model** to compare recorded and modelled valley temperatures. Each series has its own timestamps. Hourly totals cover the preceding hour.
+
+- **Observed** comes from [Whistler Nesters, 662 m](https://api.weather.gc.ca/collections/swob-realtime). These valley readings include air temperature, relative humidity, wet bulb, rain, precipitation and snow depth as available. The precipitation and rain gauges are independent. Contains information licenced under the [Data Server End-use Licence of Environment and Climate Change Canada](https://eccc-msc.github.io/open-data/en/licence/).
+- **Model** uses the experimental 1 km GEM HRDPS West model through [Open-Meteo](https://open-meteo.com/en/docs/gem-api), adapted under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Twenty fixed locations cover both mountains and the valley. Model values are hourly, with new model runs typically twice daily. They can miss local wind, precipitation phase and cloud. The public app uses the [free non-commercial API](https://open-meteo.com/en/terms). If the service returns readings without the model, the app can query Open-Meteo directly with the same fixed points. The provider sees the connecting IP address. No selected location, account, cookies or GPS track is sent.
+- **Snow feel** is a conditional estimate wherever there is snow. Matching air temperature at a station does not establish the accuracy of a snow texture estimate. The app has no direct measurements of surface hardness or liquid water on each slope.
 
 ## Check snow and cameras
 

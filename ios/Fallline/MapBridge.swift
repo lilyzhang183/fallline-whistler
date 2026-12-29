@@ -27,7 +27,8 @@ final class MapBridge: NSObject, ObservableObject, WKScriptMessageHandler, WKNav
     private let pageURL = Bundle.main.url(forResource: "Fallline", withExtension: "html")
     private let externalHosts: Set<String> = [
         "www.whistlerblackcomb.com", "www.openskidata.org", "openskimap.org",
-        "www.openstreetmap.org", "opendatacommons.org", "github.com", "registry.opendata.aws"
+        "www.openstreetmap.org", "opendatacommons.org", "github.com", "registry.opendata.aws",
+        "eccc-msc.github.io", "api.weather.gc.ca", "open-meteo.com", "creativecommons.org", "whistlerpeak.com"
     ]
     private weak var web: WKWebView?
     private var ready = false

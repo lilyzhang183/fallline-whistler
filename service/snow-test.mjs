@@ -118,10 +118,14 @@ test('damaged forecast dates and non-text labels cannot suppress independent val
   assert.equal(feb.forecast,null);
 });
 
-test('read-only service uses a single fixed upstream, throttles errors and coalesces refreshes',async t=>{
+test('resort service stays independent during weather outages, throttles errors and coalesces refreshes',async t=>{
   let clock=now,mode='success',calls=0;
   t.mock.method(Date,'now',()=>clock);
   t.mock.method(globalThis,'fetch',async(url,opts)=>{
+    if(url!==SNOW_SOURCE){
+      if(!['api.open-meteo.com','api.weather.gc.ca'].includes(new URL(url).hostname))throw Error('Unexpected source');
+      throw Error('Weather source offline');
+    }
     calls++;
     assert.equal(url,SNOW_SOURCE);
     assert.equal(opts.method,'GET');assert.equal(opts.redirect,'error');assert.equal(opts.credentials,'omit');
@@ -148,4 +152,27 @@ test('read-only service uses a single fixed upstream, throttles errors and coale
   mode='json';clock++;assert.equal((await get()).status,503);
   mode='success';clock+=15000;assert.equal((await get()).status,200);
   assert.equal(calls,4);
+});
+
+test('independent observations survive unavailable resort and model without using the calling URL',async t=>{
+  const at=Date.parse('2026-12-29T03:00:00Z'),called=[];
+  t.mock.method(Date,'now',()=>at+120000);
+  t.mock.method(globalThis,'fetch',async(url,options)=>{
+    called.push(url);
+    if(!url.startsWith('https://api.weather.gc.ca/'))throw Error('offline');
+    return Response.json({type:'FeatureCollection',features:[
+      {type:'Feature',geometry:{type:'Point',coordinates:[-122.9546,50.1289,661.8]},
+        properties:{'msc_id-value':'1100875',obs_date_tm:new Date(at).toISOString(),air_temp:-3,rel_hum:85}}
+    ]});
+  });
+  const r=await snow(new Request('https://test.invalid/api/snow?place=SecretMarker'));
+  assert.equal(r.status,200);
+  const payload=await r.json();
+  assert.equal(payload.snow,null);assert.equal(payload.forecast,null);
+  assert.deepEqual(payload.stations,[]);assert.equal(payload.model,undefined);
+  assert.equal(payload.nesters.latest.at,at);
+  assert.equal(payload.nesters.latest.temp,-3);
+  assert.equal(called.length,4);
+  assert(!called.some(url=>url.includes('SecretMarker')));
+  assert.equal(snowTime('Updated December 28, 2026 at 8:00 PM PCT',at),at);
 });

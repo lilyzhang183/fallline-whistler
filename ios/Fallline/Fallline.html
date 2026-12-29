@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob: https://cache.snow.com https://live5.brownrice.com https://live9.brownrice.com https://streamer5.brownrice.com https://streamer8.brownrice.com; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob: https://cache.snow.com https://live5.brownrice.com https://live9.brownrice.com https://streamer5.brownrice.com https://streamer8.brownrice.com; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://api.open-meteo.com/v1/forecast; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Fallline · Whistler Blackcomb ski planner</title>
 <meta name="description" content="Plan ski routes across Whistler and Blackcomb. Explore the slope map, choose lifts and runs, and check lift and trail reports with on-demand updates.">
 <meta name="theme-color" content="#125ce8">
@@ -905,6 +905,42 @@ body.wxOn.expanded #wxPanel{display:none}
  .qKicker span,.qKicker small{font-size:.72rem}
 }
 
+
+.metBox{margin:14px 0;border:1px solid #cadaea;border-radius:16px;padding:14px;background:#fbfdff;color:#153c61;font-variant-numeric:tabular-nums}
+.metBox.metObs{border-color:#bee5e3;background:#f5fcfc;color:#124c54}
+.wxContent .metBox h3{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;margin:9px 0 2px;color:inherit;font-size:1.1rem;letter-spacing:-.25px}
+.metBox h3 span{font-size:.84rem;font-weight:540;color:#4d647c}
+.metEyebrow,.metLegend,.metTime{display:flex;justify-content:space-between;align-items:center;gap:5px;flex-wrap:wrap;font-size:.84rem}
+.metEyebrow b{color:#0759a6;background:#e3f1ff;border-radius:6px;padding:4px 7px}
+.metObs .metEyebrow b{background:#d5f2ef;color:#00645b}
+.metEyebrow span{font-size:.8rem;color:#415d75}
+.wxContent .metBox p{font-size:.85rem;font-weight:460;margin:5px 0 0;line-height:1.44;color:#425d75}
+.metBox a,.metByline a{color:#045da4;text-decoration:underline;text-underline-offset:2px}
+.metTime{margin:11px 0 2px}
+.metTime strong{font-size:1.06rem;color:#07589c}
+.metBox .metPlot{width:100%;height:auto;max-height:102px;display:block;margin:7px 0 3px;overflow:visible}
+.metLegend{padding:0 10% 0 1%;font-size:.8rem;color:#40617f}
+.metValues{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 4px;margin:12px 0 10px}
+.metValues div{display:flex;flex-direction:column;gap:2px}
+.metValues span{color:#466279;font-size:.79rem;font-weight:500}
+.metValues b{font-weight:670;font-size:.94rem}
+.metBox details{border-top:1px solid #ccddea;padding:10px 0 3px;margin:10px 0 4px}
+.metBox summary{font-size:.86rem;cursor:pointer;font-weight:660}
+.metBox summary:focus-visible,.metBox input:focus-visible{outline:2px solid #1262bc;outline-offset:3px}
+.metKey{font-size:.83rem;color:#405b76;margin-top:7px}
+.metKey b,.metKey span{font-weight:620;margin-right:4px;color:#00675f}
+.metKey span{color:#00529c}
+.metKey b:before,.metKey span:before{content:'';display:inline-block;margin-right:5px;width:15px;vertical-align:middle;border-top:2px solid}
+.metKey span:before{border-top-style:dashed}
+.metScrub,.metLatest{display:block;font-size:.8rem;font-weight:550;color:#4c657e}
+.metScrub{margin-top:9px;color:#114675}
+.metBox #metHour{width:100%;accent-color:#1263ae;cursor:pointer;min-height:33px;display:block;margin:0;padding:0;border:0;box-shadow:none;touch-action:pan-y}
+.wxContent .metByline{margin:6px 0 4px;color:#3f607d;font-size:.83rem;line-height:1.42}
+@media(max-width:385px){.metBox{padding:11px}.metValues span,.metEyebrow span{font-size:.76rem}.metValues b{font-size:.86rem}}
+
+
+.metJump{margin-top:8px;padding:6px 10px;font-size:.86rem;font-weight:660;border-radius:8px;min-height:34px;color:#114a7d;background:#ffffffde}
+.metJump:hover{background:#fff}
 
 </style>
 </head>
@@ -4271,6 +4307,259 @@ function setExpanded(value){
   $('expandMap').innerHTML=icon(value?'x':'expand',19);
   $('layerbox').hidden=true;
 }
+  // Coordinates are fixed public reference sites in the map grid (metres).
+  // HRDPS-West values are hourly estimates, including the retrospective series.
+  const weatherSites={
+ "nesters": [
+  -1607,
+  4481,
+  662,
+  "Whistler Nesters"
+ ],
+ "village": [
+  -609,
+  2998,
+  640,
+  "Whistler Village"
+ ],
+ "creek": [
+  2700,
+  2814,
+  670,
+  "Creekside"
+ ],
+ "olympic": [
+  166,
+  1739,
+  1020,
+  "Olympic Station"
+ ],
+ "red": [
+  1809,
+  1033,
+  1298,
+  "Big Red"
+ ],
+ "emerald": [
+  634,
+  -55,
+  1417,
+  "Emerald"
+ ],
+ "stake": [
+  1430,
+  -581,
+  1650,
+  "Pig Alley"
+ ],
+ "round": [
+  1910,
+  -1108,
+  1835,
+  "Roundhouse"
+ ],
+ "peak": [
+  3205,
+  -1595,
+  2180,
+  "Whistler Peak"
+ ],
+ "harmony": [
+  2787,
+  -2301,
+  2105,
+  "Harmony"
+ ],
+ "symphony": [
+  1006,
+  -3344,
+  1529,
+  "Symphony"
+ ],
+ "flute": [
+  3057,
+  -3528,
+  2031,
+  "Symphony ridge"
+ ],
+ "blackbase": [
+  -1114,
+  2976,
+  685,
+  "Blackcomb Base"
+ ],
+ "mid": [
+  -1912,
+  1226,
+  1168,
+  "Blackcomb mid-station"
+ ],
+ "glacier": [
+  -3245,
+  123,
+  1545,
+  "Glacier Creek"
+ ],
+ "rendez": [
+  -2447,
+  -715,
+  1860,
+  "Rendezvous"
+ ],
+ "seventh": [
+  -3165,
+  -1860,
+  2247,
+  "7th Heaven"
+ ],
+ "crystal": [
+  -3785,
+  -110,
+  1822,
+  "Crystal"
+ ],
+ "valley": [
+  -1619,
+  -2530,
+  1657,
+  "7th Heaven base"
+ ],
+ "ridge": [
+  -3705,
+  1530,
+  1288,
+  "Crystal Ridge base"
+ ]
+};
+  const weatherHour=3600000;
+  function validateWeather(d,now){
+    const h=weatherHour,finite=Number.isFinite;
+    const ranges={temp:[-65,55],wet:[-75,55],rh:[0,100],rain:[0,300],depth:[0,1000],precip:[0,300],
+      solar:[0,1600],cloud:[0,100],dir:[0,360],wind:[0,350],gust:[0,400],snow:[0,200]};
+    function row(r,withModel,latest=false){
+      if(!Number.isSafeInteger(r?.at)||r.at>now||now-r.at>(latest?100*60000:26*h)||(!latest&&r.at%h))return null;
+      const out={at:r.at},fields=withModel?'temp wet rh wind gust dir rain snow solar cloud':'temp wet rh rain wind depth precip';
+      for(const k of fields.split(' ')){
+        const [lo,hi]=ranges[k],v=r[k];
+        out[k]=finite(v)&&v>=lo&&v<=hi?v:null;
+      }
+      if(finite(out.wet)&&finite(out.temp)&&out.wet>out.temp+.5)out.wet=null;
+      return Object.values(out).slice(1).some(finite)?out:null;
+    }
+    let nesters=null,model=null;
+    const n=d?.nesters,m=d?.model,latest=row(n?.latest,false,true);
+    if(n?.source==='ECCC'&&n.elevation===662&&latest){
+      const list=Array.isArray(n.hours)&&n.hours.length<=25?n.hours:[];
+      const dates=new Map();
+      for(const a of list){
+        const r=row(a,false);
+        if(r&&r.at<=latest.at)dates.set(r.at,r);
+      }
+      nesters={latest,hours:[...dates.values()].sort((a,b)=>a.at-b.at)};
+    }
+    const slots=Object.keys(weatherSites);
+    if(m?.source==='HRDPS-West'&&Array.isArray(m.cells)&&m.cells.length<=slots.length){
+      const cells=[],used=new Set();
+      for(const c of m.cells){
+        if(!c||!slots.includes(c.id)||used.has(c.id)||!Array.isArray(c.hours)||c.hours.length!==25)continue;
+        const [x,y,z,name]=weatherSites[c.id];
+        const [lat,lon]=worldPoint([x,y]);
+        const gridOffset=Math.hypot((c.lat-lat)*111230,(c.lon-lon)*71565);
+        if(!finite(c.lat)||!finite(c.lon)||gridOffset>1300||c.elevation!==z)continue;
+        const hours=c.hours.map(a=>row(a,true)),last=hours[24];
+        if(!finite(last?.temp)||now-last.at>75*60000||hours.some((r,i)=>!r||last.at-r.at!==(24-i)*h))continue;
+        used.add(c.id);
+        cells.push({id:c.id,name,x,y,z,hours,last,gridOffset});
+      }
+      if(cells.length){
+        const at=Math.max(...cells.map(c=>c.last.at));
+        model={cells:cells.filter(c=>c.last.at===at),at};
+      }
+    }
+    return {nesters,model};
+  }
+
+  // Integral of max(T, 0) in °C·h for a linear change across exactly one
+  // hour. Split at zero so a thaw followed by cooling does not cancel out.
+  function warmIntegral(a,b){
+    if(a>=0&&b>=0)return (a+b)/2;
+    if(a<=0&&b<=0)return 0;
+    return Math.max(a,b)**2/(2*Math.abs(a-b));
+  }
+  function weatherHistory(hours){
+    const f=Number.isFinite;
+    const n=hours.length;
+    if(n<2)return null;
+    const last=hours[n-1],temperatures=hours.map(r=>r.temp);
+    const contiguous=n===25&&hours.every((r,i)=>r.at===last.at-(24-i)*weatherHour&&f(r.temp));
+    const recent=hours.slice(-3);
+    const total=k=>recent.length===3&&recent.every((r,i)=>f(r[k])&&last.at-r.at===(2-i)*weatherHour)?
+      recent.reduce((sum,r)=>sum+r[k],0):null;
+    const rain=total('rain'),snow=total('snow');
+    let thaw=null,cold=null,refreeze=false;
+    if(contiguous){
+      thaw=0;cold=0;
+      for(let i=1;i<n;i++){
+        const a=temperatures[i-1],b=temperatures[i];
+        thaw+=warmIntegral(a,b);cold+=warmIntegral(-a,-b);
+      }
+      // Require warmth before the cold period. This is an air-temperature
+      // sequence only. A cold snowpack might never have melted.
+      const wetPeriod=hours.slice(0,-3).some((r,i)=>r.temp>0&&
+        ((r.rain>=.2&&r.wet>0)||(r.temp>=1&&hours[i+1].temp>=1)));
+      refreeze=wetPeriod&&recent.every(r=>r.temp<=-1)&&last.temp<=-2;
+    }
+    return {thaw,cold,rain,snow,refreeze};
+  }
+
+  function valleyComparison(d){
+    const e=d?.nesters,c=d?.model?.cells.find(a=>a.id==='nesters');
+    if(!e||!c)return null;
+    const recorded=new Map(e.hours.filter(r=>Number.isFinite(r.temp)).map(r=>[r.at,r.temp]));
+    const deltas=c.hours.filter(r=>recorded.has(r.at)&&Number.isFinite(r.temp)).map(r=>r.temp-recorded.get(r.at));
+    if(deltas.length<6)return null;
+    const avg=fn=>deltas.reduce((sum,v)=>sum+fn(v),0)/deltas.length;
+    return {count:deltas.length,mae:avg(Math.abs),bias:avg(v=>v)};
+  }
+
+  function pointWeather(p,d,now=Date.now()){
+    if(!p||!d||!Number.isFinite(d.fetchedAt)||now-d.fetchedAt>600000||d.fetchedAt-now>300000)return null;
+    const [x,y,z]=weatherSites.nesters;
+    const dist=Math.hypot(p.x-x,p.y-y);
+    const n=d.nesters;
+    // Nesters is a valley site. Do not transport its rain or snow depth uphill.
+    const valley=n&&dist<=2800&&Math.abs(p.height-z)<=125&&now-n.latest.at<=100*60000?
+      {...n,dist,recent:now-n.latest.at<=30*60000}:null;
+    let cell=null,best=Infinity;
+    for(const c of d.model?.cells||[]){
+      const range=Math.hypot(p.x-c.x,p.y-c.y),dz=Math.abs(p.height-c.z);
+      if(range>2600||dz>260||now-c.last.at>75*60000)continue;
+      // Prefer matching elevation, with a spatial cutoff. A nearby reference
+      // is displayed with its own name, elevation and distance, never as GPS.
+      const score=Math.hypot(range,6*dz);
+      if(score<best){
+        best=score;
+        cell={...c,range,dz,usable:range<=1750&&dz<=150&&now-c.last.at<=65*60000};
+      }
+    }
+    if(!valley&&!cell)return null;
+    const history=cell?weatherHistory(cell.hours):null;
+    const comparison=valley&&valleyComparison(d);
+    const weakValley=comparison?.mae>2;
+    // A bad valley check disqualifies the model for valley texture. It is
+    // still useful as context. Never subtract this bias on either mountain.
+    if(weakValley&&cell)cell.usable=false;
+    const m=cell?.usable?cell.last:null;
+    const v=valley?.recent?valley.latest:null;
+    const liquid=r=>r&&r.wet>0&&r.temp>0&&r.rain>=.2;
+    const hour=valley?.hours.at(-1);
+    const recentHour=hour&&now-hour.at<=75*60000?hour:null;
+    const wetRecord=Number.isFinite(v?.rain)?v:recentHour;
+    const rain=liquid(wetRecord)?'Nesters':!valley&&liquid(m)?'model':null;
+    const observed=valley&&recentHour?weatherHistory(valley.hours):null;
+    return {cell,valley,m,v,history,rain,wetRecord,observed,weakValley,comparison};
+  }
+
 // Flat terrain coordinates are in metres. A hit on the tilted drawing can be
 // a lift overhead or a distant line, so only compare real trail centerlines.
 let qualityLines;
@@ -4394,7 +4683,7 @@ function qualityTrail(p,explicitId=0){
     }
     const mismatch=Math.max(0,...checks.map(r=>r.delta));
     if(gap&&mismatch>4)return unavailable('The station temperatures disagree too much for an elevation estimate.');
-    const nearFreezing=Math.abs(Math.round(air))<=2||gap>0&&Math.abs(air)<=mismatch;
+    let nearFreezing=Math.abs(air)<2.5||gap>0&&Math.abs(air)<=mismatch;
     const near=Math.min(...pair.map(span));
     if(near>6000||options.outside)return unavailable('This point is too far from the monitored terrain.');
     const issues=[];
@@ -4412,27 +4701,60 @@ function qualityTrail(p,explicitId=0){
     const solar=terrainSun(p,now);
     const w=pair.filter(s=>Number.isFinite(s.wind)&&span(s)<3000&&Math.abs(p.height-s.elevation)<=240)
       .sort((a,b)=>Math.abs(p.height-a.elevation)-Math.abs(p.height-b.elevation))[0];
-    const windy=!!w&&w.wind>=25;
+    const wx=pointWeather(p,d,now);
+    const m=wx?.m,v=wx?.v;
+    if(wx?.weakValley)issues.push('Valley model error over 2°C');
+    if(Number.isFinite(v?.temp)&&Math.abs(v.temp)<=2&&!nearFreezing){
+      nearFreezing=true;issues.push('Nesters near freezing');
+    }
+    const comparisons=[m?.temp,v?.temp].filter(Number.isFinite);
+    const maxGap=Math.max(0,...comparisons.map(t=>Math.abs(air-t)));
+    if(maxGap>4)return unavailable('Local weather and the resort air estimate differ by over 4°C. Compare the data below.');
+    if(maxGap>2)issues.push('Air estimates differ by over 2°C');
+    const conflict=comparisons.some(t=>Math.abs(t)>=.5&&Math.abs(air)>=.5&&Math.sign(t)!==Math.sign(air));
+    const cloudy=m?.cloud>=80;
+    const direct=solar==='sun'&&!cloudy;
+    const stationWind=!!w&&w.wind>=25;
+    const modelWind=m?.wind>=25;
+    const windy=stationWind||modelWind;
+    if(modelWind&&!stationWind)issues.push('Wind from model');
+    const cooling=wx?.valley?wx.observed?.refreeze:m&&wx?.history?.refreeze;
+    if(cooling)issues.push(wx?.valley?'Nesters warmed then cooled':'Modelled warming and cooling');
+    if(wx?.rain==='model')issues.push('Rain from model');
+    if(conflict)issues.push('Air readings straddle freezing');
     const packed=/pack|machine|groom|compac/i.test(surface),firm=/hard|icy|ice|frozen|crust|firm/i.test(surface);
     const loose=/powder|fresh|new snow/i.test(surface)&&!packed;
     const wet=/slush|wet|moist|spring/i.test(surface);
     const groomed=trail.groom===true;
     let out;
-    if(!nearFreezing&&air>0){
+    if(conflict){
+      out=['mixed','Variable texture','Mixed','The local weather and the air estimate fall on opposite sides of freezing. Surface moisture is uncertain.'];
+    }else if(wx?.rain&&air>0){
+      out=['soft','Damp patches possible','Damp',wx.rain==='Nesters'?
+        'Nesters reported rain and a wet-bulb temperature above zero. Nearby valley snow may be damp.':
+        'The local model suggests rain and a wet-bulb temperature above zero. Snow may feel damp where it remains.'];
+    }else if(cooling&&air<=-2){
+      out=['firm','Refrozen layer possible','Refreeze',fresh?
+        'A warm period was followed by several cold hours. Recent snow may hide a firmer layer.':
+        'A warm period was followed by several cold hours. If the surface melted it could have refrozen.'];
+    }else if(m&&Math.abs(m.temp)<=1&&Math.abs(air)>2){
+      out=['mixed','Variable texture','Mixed','The local model is close to freezing. There is too much uncertainty to infer the surface texture.'];
+    }else if(!nearFreezing&&air>0){
       out=['soft','Softening possible','Softer','Warmer air may soften the top layer. It cannot confirm wet snow.'];
     }else if(nearFreezing){
-      out=solar==='sun'?
+      out=direct?
         ['soft','Softening in sun possible','Softer','The air estimate is close enough to freezing that direct sunlight could matter. Clouds or trees may limit warming.']:
         ['mixed','Variable texture','Mixed','The estimate is too close to freezing to distinguish a firm surface from a softer one.'];
     }else if(windy&&fresh){
-      out=['wind','Wind-affected patches possible','Wind','Nearby wind and recent snow can leave a mix of packed and softer patches on exposed slopes.'];
+      out=['wind','Wind-affected patches possible','Wind',stationWind?'Nearby wind and recent snow can leave a mix of packed and softer patches on exposed slopes.':
+        'The local model suggests sustained wind and the resort reports recent snow. Exposed slopes may have a mix of firm and soft patches.'];
     }else if(wet){
       out=['mixed','Variable texture','Mixed','Cold air and a wetter resort surface report point in different directions.'];
     }else if(groomed){
       out=['packed','Compacted base likely','Packed',fresh?'Grooming is confirmed. Recent snow may cover the prepared base.':'Grooming is confirmed. Surface firmness can change with traffic.'];
     }else if(firm){
       out=['firm','Firmer patches possible','Firmer','The resort reports a firm surface and the local air estimate is cold.'];
-    }else if(solar==='sun'&&air>-4){
+    }else if(direct&&air>-4){
       out=['mixed','Variable in sunlight','Mixed','Potential direct sun may soften this slope even with colder air.'];
     }else if(fresh&&(loose||packed||trail.groom===false)){
       out=['fresh','Softer patches possible','Soft spots',
@@ -4443,12 +4765,132 @@ function qualityTrail(p,explicitId=0){
       out=['fresh','Softer patches possible','Soft spots','The resort reports loose snow. Distribution and skier traffic are unknown.'];
     }else return unavailable('The local evidence is too weak to infer a texture.');
     const [kind,label,brief,why]=out;
-    return {kind,label,brief,why,air,solar,pair,near,wind:w,checks,issues,
+    return {kind,label,brief,why,air,solar,pair,near,wind:w,checks,issues,wx,cloudy,
       confidence:issues.length?'Low confidence':'Moderate confidence'};
   }
 
 // Read-only resort weather and camera layer. Location selection stays on this device.
 const snowMap=(()=>{
+  // Fixed resort grid only. Open-Meteo GEM HRDPS West returns hourly model
+// estimates, including for past hours. They are not instrument readings.
+const GEM_POINTS = [
+  {"id":"nesters","latitude":50.1289,"longitude":-122.9546,"elevation":662},
+  {"id":"village","latitude":50.11285,"longitude":-122.95333,"elevation":640},
+  {"id":"creek","latitude":50.09367,"longitude":-122.98877,"elevation":670},
+  {"id":"olympic","latitude":50.09961,"longitude":-122.95144,"elevation":1020},
+  {"id":"red","latitude":50.08567,"longitude":-122.96388,"elevation":1298},
+  {"id":"emerald","latitude":50.08418,"longitude":-122.94163,"elevation":1417},
+  {"id":"stake","latitude":50.07611,"longitude":-122.94611,"elevation":1650},
+  {"id":"round","latitude":50.06973,"longitude":-122.94706,"elevation":1835},
+  {"id":"peak","latitude":50.05924,"longitude":-122.95746,"elevation":2180},
+  {"id":"harmony","latitude":50.05642,"longitude":-122.94686,"elevation":2105},
+  {"id":"symphony","latitude":50.05852,"longitude":-122.91821,"elevation":1529},
+  {"id":"flute","latitude":50.04614,"longitude":-122.93959,"elevation":2031},
+  {"id":"blackbase","latitude":50.11541,"longitude":-122.9475,"elevation":685},
+  {"id":"mid","latitude":50.10713,"longitude":-122.92391,"elevation":1168},
+  {"id":"glacier","latitude":50.10639,"longitude":-122.89976,"elevation":1545},
+  {"id":"rendez","latitude":50.09606,"longitude":-122.90165,"elevation":1860},
+  {"id":"seventh","latitude":50.0917,"longitude":-122.88403,"elevation":2247},
+  {"id":"crystal","latitude":50.10763,"longitude":-122.89177,"elevation":1822},
+  {"id":"valley","latitude":50.07854,"longitude":-122.89569,"elevation":1657},
+  {"id":"ridge","latitude":50.11899,"longitude":-122.90641,"elevation":1288}
+];
+const GEM_HOUR=3600000;
+const GEM_FIELDS=[
+  ['temp','temperature_2m','°C',-65,55],
+  ['rh','relative_humidity_2m','%',0,100],
+  ['wet','wet_bulb_temperature_2m','°C',-80,55],
+  ['rain','rain','mm',0,300],
+  ['snow','snowfall','cm',0,150],
+  ['wind','wind_speed_10m','km/h',0,350],
+  ['dir','wind_direction_10m','°',0,360],
+  ['gust','wind_gusts_10m','km/h',0,450],
+  ['solar','shortwave_radiation','W/m²',0,1600],
+  ['cloud','cloud_cover','%',0,100]
+];
+const GEM_URL='https://api.open-meteo.com/v1/forecast?'+
+  ['latitude','longitude','elevation'].map(k=>k+'='+GEM_POINTS.map(p=>p[k]).join(',')).join('&')+
+  '&models=gem_hrdps_west&hourly='+GEM_FIELDS.map(f=>f[1]).join(',')+
+  '&timeformat=unixtime&past_hours=24&forecast_hours=1&cell_selection=nearest';
+
+function gemParse(raw,now){
+  if(!Number.isSafeInteger(now)||now<1609459200000||!Array.isArray(raw)||raw.length!==GEM_POINTS.length)return null;
+  const end=Math.floor(now/GEM_HOUR)*GEM_HOUR;
+  const cells=[];
+  for(const [i,p] of GEM_POINTS.entries()){
+    const cell=raw[i],lat=cell?.latitude,lon=cell?.longitude;
+    // Open-Meteo omits location_id for the first point. The elevation is the
+    // requested downscaling height, while lat/lon describe the returned grid.
+    if(!Number.isFinite(lat)||!Number.isFinite(lon)||cell.elevation!==p.elevation||
+       (cell.location_id??0)!==i||cell.utc_offset_seconds!==0||
+       Math.hypot((lat-p.latitude)*111230,(lon-p.longitude)*71565)>1300)return null;
+    const h=cell.hourly,u=cell.hourly_units;
+    if(!Array.isArray(h?.time)||h.time.length!==25||u?.time!=='unixtime')return null;
+    for(const [,key,unit] of GEM_FIELDS){
+      if(h[key]==null)continue;
+      if(!Array.isArray(h[key])||h[key].length!==25||u[key]!==unit)return null;
+    }
+    const hours=[];
+    for(let j=0;j<25;j++){
+      const at=end-(24-j)*GEM_HOUR;
+      if(h.time[j]!==at/1000)return null;
+      const row={at};
+      for(const [name,key,,lo,hi] of GEM_FIELDS){
+        const v=h[key]?.[j];
+        row[name]=Number.isFinite(v)&&v>=lo&&v<=hi?v:null;
+      }
+      if(row.temp!=null&&row.wet!=null&&row.wet>row.temp+.5)row.wet=null;
+      hours.push(row);
+    }
+    // An absent optional variable remains null. A location with no current
+    // temperature cannot anchor a comparison with this hour's observations.
+    if(hours[24].temp===null)return null;
+    cells.push({id:p.id,lat,lon,elevation:p.elevation,hours});
+  }
+  return {source:'HRDPS-West',cells};
+}
+
+async function gemLoad(now){
+  const controller=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),5500);
+  try{
+    const res=await fetch(GEM_URL,{method:'GET',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',
+      headers:{Accept:'application/json'},signal:controller.signal});
+    if(res.status!==200||!/^application\/json(?:;|$)/i.test(res.headers.get('content-type')||'')||
+       Number(res.headers.get('content-length'))>200000)return null;
+    const text=await res.text();
+    if(text.length>200000)return null;
+    return gemParse(JSON.parse(text),now);
+  }catch{return null}finally{clearTimeout(timer)}
+}
+
+// One in-flight request per window. A delayed reply from the previous hour
+// can settle for its caller, but cannot displace the newer cache entry.
+let gemSlot;
+async function gemWeather(now=Date.now()){
+  if(!Number.isSafeInteger(now)||now<1609459200000)return null;
+  if(gemSlot&&now>=gemSlot.start&&now<gemSlot.expires)return gemSlot.pending;
+  const rollover=(Math.floor(now/GEM_HOUR)+1)*GEM_HOUR;
+  const slot={start:now,expires:Math.min(rollover,now+20*60000)};
+  slot.pending=gemLoad(now).then(result=>{
+    if(!result)slot.expires=Math.min(rollover,now+2*60000);
+    return result;
+  });
+  gemSlot=slot;
+  return slot.pending;
+}
+
+
+  let modelWaiting=false;
+  async function localModel(reportAtRequest){
+    modelWaiting=true;
+    const raw=await gemWeather().catch(()=>null);
+    if(data!==reportAtRequest||error)return;
+    modelWaiting=false;
+    const {model}=validateWeather({model:raw},Date.now());
+    if(model&&!isOld())reportAtRequest.model=model;
+    if(active)render(false);
+  }
   const cameras=[
   {
     "id": "round",
@@ -4596,7 +5038,8 @@ const snowMap=(()=>{
     if(current(b?.updatedAt)&&Date.now()-b.updatedAt<=36*hour){
       forecast={updatedAt:b.updatedAt,freezing:metric(b.freezing,0,6500),summary:validText(b.summary),elevation:metric(b.elevation,500,2600),day:metric(b.day,0,500),night:metric(b.night,0,500)};
     }
-    return snow||forecast||stations.length?{snow,forecast,stations:stations.sort((a,b)=>b.elevation-a.elevation),fetchedAt:d.fetchedAt}:null;
+    const {nesters,model}=validateWeather(d,Date.now());
+    return snow||forecast||stations.length||nesters||model?{snow,forecast,nesters,model,stations:stations.sort((a,b)=>b.elevation-a.elevation),fetchedAt:d.fetchedAt}:null;
   }
   function schedule(){
     clearTimeout(timer);
@@ -4606,7 +5049,7 @@ const snowMap=(()=>{
     if(!pending)return;
     clearTimeout(expiry);pending=false;
     const next=parse(raw);
-    error=!next;older=false;
+    error=!next;older=false;modelWaiting=false;
     if(next&&data&&next.fetchedAt<data.fetchedAt){
       older=true;
     }else if(next){
@@ -4623,7 +5066,14 @@ const snowMap=(()=>{
           next[key]=data[key];older=true;
         }
       }
+      if(next.nesters&&data?.nesters&&next.nesters.latest.at<data.nesters.latest.at){
+        next.nesters=data.nesters;older=true;
+      }
+      if(next.model&&data?.model&&next.model.at<data.model.at){
+        next.model=data.model;older=true;
+      }
       data=next;
+      if(active&&!document.hidden&&raw.tryLocalModel===true&&!next.model)localModel(next);
     }
     if(active)render(false);
     schedule();
@@ -4649,6 +5099,115 @@ const snowMap=(()=>{
     if(active){render(false);refresh(error)}
   });
   window.addEventListener('online',()=>{if(active&&error)refresh(true)});
+
+  // One time slider per point. Scrubbing the model never changes the live
+  // snow estimate, route status or the timestamps of station observations.
+  let weatherCell=null,weatherOffset=24;
+  const measured=(n,suffix='',digits=1)=>finite(n)?n.toFixed(digits).replace(/^-0\.0$/,'0.0')+suffix:'—';
+  const celsius=n=>measured(n,'°C');
+  const cardinal=degrees=>finite(degrees)?['N','NE','E','SE','S','SW','W','NW'][Math.round(degrees/45)%8]:'';
+  function readouts(list){
+    return `<div class="metValues">${list.map(([k,v])=>`<div><span>${k}</span><b>${v}</b></div>`).join('')}</div>`;
+  }
+  function temperaturePlot(hours,i,comparison=[]){
+    const f=finite,all=[...hours,...comparison].map(r=>r.temp).filter(f);
+    if(!all.length)return '';
+    const low=Math.min(-1,Math.floor(Math.min(...all))),high=Math.max(1,Math.ceil(Math.max(...all)));
+    const y=t=>8+72*(high-t)/(high-low);
+    const x=j=>6+12*j;
+    const line=rows=>{
+      let path='',move=true;
+      for(let j=0;j<rows.length;j++){
+        if(!f(rows[j]?.temp)){move=true;continue}
+        path+=(move?'M':'L')+x(j)+' '+y(rows[j].temp).toFixed(2)+' ';
+        move=false;
+      }
+      return path;
+    };
+    const label=`Air temperature from ${celsius(Math.min(...all))} to ${celsius(Math.max(...all))}`;
+    const value=hours[i]?.temp;
+    const marks=comparison.length?`<path d="${line(comparison)}" stroke="#005cb6" stroke-dasharray="4 4" stroke-width="2.2"/>`:'';
+    return `<svg class="metPlot" viewBox="0 0 330 88" role="img" aria-label="${label}" fill="none">
+      <rect x="5" width="290" y="${y(0)}" height="${86-y(0)}" rx="2" fill="#e1f2ff"/>
+      <path d="M6 ${y(0)}H295" stroke="#8b745b" stroke-dasharray="3 3"/>
+      <text x="329" y="${y(0)+4}" text-anchor="end" fill="#725237" font-size="12">0°C</text>
+      ${marks}<path d="${line(hours)}" stroke="${comparison.length?'#00746f':'#1263ae'}" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+      ${f(value)?`<path d="M${x(i)} 2V85" stroke="#326087" opacity=".5"/><circle cx="${x(i)}" cy="${y(value)}" r="5.3" fill="#083e77" stroke="white" stroke-width="2"/>`:''}
+    </svg>`;
+  }
+  function valleyHTML(pointDistance=null){
+    const n=data?.nesters;
+    if(error||!n||isOld()||Date.now()-n.latest.at>100*60000)return '';
+    const v=n.latest,check=valleyComparison(data);
+    const reference=data.model?.cells.find(c=>c.id==='nesters');
+    const actual=new Map(n.hours.map(r=>[r.at,r]));
+    const paired=check&&reference?reference.hours.map(r=>actual.get(r.at)||{at:r.at,temp:null}):[];
+    return `<section class="metBox metObs">
+      <div class="metEyebrow"><b>Observed · Valley</b><span>${stamp(v.at)}</span></div>
+      <h3>Whistler Nesters <span>662 m</span></h3>
+      ${finite(pointDistance)?`<p>${distance(pointDistance)} from this point</p>`:''}
+      ${readouts([['Air',celsius(v.temp)],['Wet bulb',celsius(v.wet)],['Humidity',measured(v.rh,'%',0)],
+        ['Rain · 1 hr',measured(v.rain,' mm')],['Precip · 1 hr',measured(v.precip,' mm')],['Snow depth',measured(v.depth,' cm',0)]])}
+      ${check?`<details id="metCompare"><summary>Check the model · ${measured(check.mae,'°C')} mean absolute error</summary>
+        <div class="metKey"><b>Observed</b> <span>Model</span> · Last 24 hr</div>
+        ${temperaturePlot(paired,-1,reference.hours)}
+        <p>Across ${check.count} matching hours, the mean absolute air temperature error was ${measured(check.mae,'°C')}. Average model bias was ${check.bias>0?'+':''}${measured(check.bias,'°C')}. This comparison applies only to Nesters.</p>
+        </details>`:''}
+      ${!finite(v.rain)&&finite(n.hours.at(-1)?.rain)&&Date.now()-n.hours.at(-1).at<=75*60000?`<p>Last complete hour · ${measured(n.hours.at(-1).rain,' mm')} of rain ending ${shortTime(n.hours.at(-1).at)} PT.</p>`:''}
+      <p>${external('https://api.weather.gc.ca/collections/swob-realtime','Environment Canada ↗')} · The two precipitation gauges are independent. Snow depth applies only here.</p>
+    </section>`;
+  }
+  function hourDisplay(c,index){
+    const a=c.hours[index];
+    return `<div class="metTime"><b>${stamp(a.at)}</b><strong>Air ${celsius(a.temp)}</strong></div>
+      ${temperaturePlot(c.hours,index)}
+      <div class="metLegend"><span>24 hr ago</span><span>12 hr ago</span><span>Latest</span></div>`;
+  }
+  function hourlyMetrics(c,index){
+    const a=c.hours[index];
+    const dir=finite(a.wind)&&a.wind>0?cardinal(a.dir):'';
+    const peak=measured(a.gust,' km/h',0);
+    return readouts([['Wet bulb',celsius(a.wet)],['Humidity',measured(a.rh,'%',0)],['Cloud',measured(a.cloud,'%',0)],
+        ['Wind '+dir,measured(a.wind,' km/h',0)],['Gusts',peak],['Sunlight',measured(a.solar,' W/m²',0)],
+        ['Rain · 1 hr',measured(a.rain,' mm')],['Snow · 1 hr',measured(a.snow,' cm')],['Wind from',finite(a.wind)&&a.wind>0?measured(a.dir,'°',0):'—']]);
+  }
+  function pointHistory(p,q){
+    if(error||p.gpsSample&&!(p.gpsAccuracy<=80))return '';
+    const w=q.wx||pointWeather(p,data);
+    if(!w)return '';
+    let html=w.valley?valleyHTML(w.valley.dist):'';
+    const c=w.cell;
+    if(!c)return html;
+    weatherCell=c;
+    const sum=w.history;
+    const diff=c.usable&&finite(q.air)?Math.abs(c.last.temp-q.air):null;
+    return html+`<section id="metHourly" class="metBox">
+      <div class="metEyebrow"><b>Model · 1 km grid</b><span>Past 24 hours</span></div>
+      <h3>${esc(c.name)} <span>${metres(c.z)}</span></h3>
+      <p>${c.range<100?'At this reference location':distance(c.range)+' to the reference location'} · ${metres(c.dz)} elevation difference${c.usable?'':' · Context only'}</p>
+      <div id="metReading">${hourDisplay(c,weatherOffset)}</div>
+      <label class="metScrub" for="metHour">Slide through hourly weather</label>
+      <input id="metHour" type="range" min="0" max="24" step="1" value="${weatherOffset}" aria-valuetext="${stamp(c.hours[weatherOffset].at)}"/>
+      <div id="metMetrics">${hourlyMetrics(c,weatherOffset)}</div>
+      <div class="metLatest">Latest weather hour · ${shortTime(c.last.at)} PT</div>
+      ${finite(diff)?`<p>The latest model air temperature differs from the resort-based estimate by ${measured(diff,'°C')}.</p>`:''}
+      <details id="metMath"><summary>How the weather was calculated</summary>
+      ${finite(sum.thaw)?`<p>Over 24 hours, model air accumulated ${measured(sum.thaw,'°C·h')} above freezing and ${measured(sum.cold,'°C·h')} below. We split each hourly interval at 0°C and add temperature × time on each side. Actual melt also depends on sunlight and the snowpack.</p>`:''}
+      <p>For a possible refrozen layer we look for a warm or rainy period before three cold readings at or below −1°C, ending at or below −2°C. The resort air estimate must also be at or below −2°C. We use Nesters observations for this check close to the valley station.</p>
+      <p>GEM HRDPS West is an experimental Canadian model. The grid centre is ${distance(c.gridOffset)} from the reference point. Air temperature uses the reference elevation. Wind, cloud and sunlight may vary across a slope. Wet bulb describes evaporative cooling in air.</p>
+      <p>Hourly rain and snowfall are model totals over the preceding hour. Snow depth and surface hardness at your point are unknown. The model updates less frequently than the app.</p></details>
+      <p>Adapted from ${external('https://open-meteo.com/en/docs/gem-api','Open-Meteo ↗')} · ${external('https://creativecommons.org/licenses/by/4.0/','CC BY 4.0')}</p>
+    </section>`;
+  }
+  document.addEventListener('input',e=>{
+    if(e.target.id!=='metHour'||!active||!weatherCell)return;
+    const i=Number(e.target.value);
+    if(Number.isInteger(i)&&weatherCell.hours[i]&&$('metReading')){
+      weatherOffset=i;$('metReading').innerHTML=hourDisplay(weatherCell,i);
+      $('metMetrics').innerHTML=hourlyMetrics(weatherCell,i);
+      e.target.setAttribute('aria-valuetext',stamp(weatherCell.hours[i].at));
+    }
+  });
 
   // No GPS values or user selections go to weather or image services.
   const stationXY=Object.fromEntries(Object.entries(stationKeys).map(([id,name])=>[name,place(id).xy]));
@@ -4682,17 +5241,20 @@ const snowMap=(()=>{
   function overviewQuality(){
     const rows=qualityGroup(),models=[...estimates.values()].filter(r=>finite(r.air));
     const message=models.length?
-      (models.some(r=>r.issues.includes('Station times unavailable'))?'Station times unavailable. Treat these as low-confidence estimates.':'Temperature comes from Whistler stations. Blackcomb estimates are less certain.'):
+      (models.some(r=>r.issues.includes('Station times unavailable'))?'Resort station times are missing. Snow estimates have low confidence.':'Temperature comes from Whistler stations. Blackcomb estimates are less certain.'):
       pending?'Checking station readings…':'There isn’t enough current evidence for a local estimate.';
     return `<section class="qIntro">
       <h2>Estimated snow quality</h2>
-      <p>Tap any point or compare the areas below. ${message}</p></section>${rows}
+      <p>Tap the terrain to check local weather. ${message}</p></section>
+      ${data&&!error&&!isOld()?'<p class="metByline">'+(data.model?'Hourly weather · 1 km model from '+external('https://open-meteo.com/en/docs/gem-api','Open-Meteo ↗'):modelWaiting?'Checking hourly weather…':'Hourly model unavailable. Using available reports.')+'</p>':''}${rows}
       <p class="wxNote">Estimates describe possible snow texture where snow is present. Check trail status separately. These areas are approximate.</p>`;
   }
   function qualityDetails(p,trail,spot=null){
     const q=estimate(p,trail,spot);
     const sun={sun:'Direct sun possible',low:'Low sun angle',shade:'Terrain shade likely',night:'Sun below horizon'};
     const lines=[];
+    const available=!!(!error&&!(p.gpsSample&&!(p.gpsAccuracy<=80))&&(q.wx||pointWeather(p,data))?.cell);
+    if(q.cloudy&&q.solar==='sun')sun.sun='Terrain in sun · heavy cloud modelled';
     if(q.pair){
       lines.push(`Air estimate from ${q.pair.map(s=>`${esc(s.name)} (${s.temp}°C at ${metres(s.elevation)}${s.updatedAt?', '+stamp(s.updatedAt):''})`).join(' and ')}. The nearest of these is ${distance(q.near)} away.`);
       if(q.pair.length===2)lines.push(`Interpolated across ${metres(q.pair[1].elevation-q.pair[0].elevation)} of elevation. Air and snow temperatures can differ.`);
@@ -4700,23 +5262,26 @@ const snowMap=(()=>{
         const label=r=>(r.delta<.5?'under 0.5':'~'+(Math.round(2*r.delta)/2))+'°C at '+esc(r.station);
         lines.push('Air cross-check · Estimating from neighboring stations alone gave a difference of '+q.checks.map(label).join(' and ')+'. This checks air temperature only.');
       }
+      if(q.wx?.weakValley)lines.push('The model missed by over 2°C on average at Nesters. Valley texture uses local readings and omits the model.');
+      if(q.wx?.rain==='Nesters')lines.push('Nesters · '+measured(q.wx.wetRecord.rain,' mm')+' of rain in the hour ending '+stamp(q.wx.wetRecord.at)+'.');
       const a=data.snow;
       const recent=finite(a.h12)?cm(a.h12)+' in 12 hr':finite(a.h24)?cm(a.h24)+' in 24 hr':'no recent total';
       lines.push(`Resort report · ${stamp(a.updatedAt)} · ${esc(a.surface||'Unspecified surface')} · ${recent}. Local amounts vary.`);
-      if(q.wind)lines.push(`${esc(q.wind.name)} wind · ${q.wind.wind} km/h. Wind direction and drift depth are unknown.`);
+      if(q.wind)lines.push(`${esc(q.wind.name)} wind · ${q.wind.wind} km/h. Local drifts can vary.`);
       if(trail.groom!==null&&trail.groom!==undefined)lines.push(`Resort report · ${trail.groom?'groomed':'not groomed'} · ${stamp(report.time)}. Exact grooming time unavailable.`);
       else lines.push('No verified grooming match used for this estimate.');
-      lines.push('Sun exposure uses the current sun angle, slope direction and surrounding terrain. Cloud, trees, skier traffic and overnight refreezing are unknown.');
+      lines.push('Sun exposure uses the current sun angle, slope direction and surrounding terrain. Trees, traffic and surface moisture can change the feel.');
     }
     return `<section class="qCard ${q.kind}">
       <div class="qKicker"><span>${badge('snow',16)} Snow estimate</span><small>${q.confidence}</small></div>
       <strong>${q.kind==='unknown'&&pending&&!data?'Checking conditions…':q.label}</strong>
-      ${q.pair?`<div class="qConditions">Air ${airLabel(q.air)} · ${sun[q.solar]}</div>`:''}
+      ${q.pair?`<div class="qConditions">Resort air ${airLabel(q.air)} · ${sun[q.solar]}</div>`:''}
       <p>${pending&&!data&&q.kind==='unknown'?'Waiting for a fresh weather report.':q.why}</p>
       ${q.issues?.length?`<div class="qIssues">${q.issues.map(esc).join(' · ')}</div>`:''}
+      ${available?action('hourly','Hourly weather ↓','metJump'):''}
       ${lines.length?`<details id="qWhy"><summary>How we estimated this</summary>${lines.map(t=>`<p>${t}</p>`).join('')}
       <p>These are rules of thumb. We treat air within about 2°C of freezing as variable, widening that range when the station check disagrees. Wind effects are flagged from 25 km/h with recent snow. Texture has not been verified on the slope. Check signs and closures separately.</p></details>`:''}
-      </section>`;
+      </section>${pointHistory(p,q)}`;
   }
   function profileSamples(id){
     const shape=id&&!areaById[id]&&mainProfile(id);
@@ -4830,7 +5395,9 @@ const snowMap=(()=>{
   function render(reset){
     if(!active)return;
     if(mode==='feel')measurePlaces();
-    const scroll=panel.scrollTop,keepWhy=!reset&&$('qWhy')?.open;
+    const scroll=panel.scrollTop,keepOpen=reset?[]:['qWhy','metMath','metCompare'].filter(id=>$(id)?.open);
+    if(reset)weatherOffset=24;
+    weatherCell=null;
     const detail=!!point||!!pick;
     const errorText=error?(data?'Update failed · showing the last readings':'Snow report unavailable · try refresh'):older?'An older report arrived. Kept the newer readings.':isOld()?'Last check is over 10 minutes old':'';
     const weather=data?.stations||[],overview=mode!=='cameras';
@@ -4841,8 +5408,11 @@ const snowMap=(()=>{
       ${pending&&!data?'<div class="wxNote" role="status">Checking the resort…</div>':''}
       ${focusHTML()}${localHTML()}
       ${mode==='feel'&&!detail?overviewQuality():''}
+      ${!detail&&mode==='weather'?valleyHTML():''}
       ${overview||detail?reportHTML():''}
+      ${!detail&&mode!=='weather'&&mode!=='cameras'?valleyHTML():''}
       ${!detail&&mode!=='feel'?`<p class="wxTip">${badge('pin',17)}Tap a pin for a view or reading. Tap the terrain to compare elevations.</p>`:''}
+      ${!detail&&mode==='weather'&&data?.model&&!error&&!isOld()?'<p class="wxNote">Tap terrain for hourly estimates from the 1 km weather model.</p>':''}
       ${overview||detail?`<div class="wxSection"><h3>Weather by elevation</h3>
         ${weather.length?weather.map(s=>stationRow(s)).join(''):'<p class="wxNote">Station readings unavailable.</p>'}
         <p class="wxNote">Air temperature in °C and wind in km/h. ${weather.some(s=>!s.updatedAt)?'Some station times are unavailable. ':''}These stations are on the Whistler side.</p></div>`:''}
@@ -4850,8 +5420,10 @@ const snowMap=(()=>{
       ${!overview&&!detail?reportHTML():''}
       <div class="wxFoot"><p class="wxNote">Snowfall and surface are resort-wide. Camera and station pins are approximate. The forecast line estimates the freezing elevation. Snow and surface conditions can change on either side.</p>
       <p class="wxNote">${data?'Report fetched '+stamp(data.fetchedAt)+'. ':''}Checks every 5 minutes while open. Camera images may be delayed.</p>
+      ${data?.nesters?`<p class="wxNote">Contains information licenced under the ${external('https://eccc-msc.github.io/open-data/en/licence/','Data Server End-use Licence of Environment and Climate Change Canada')}.</p>`:''}
+      ${data?.model?`<p class="wxNote">Weather model and hourly calculations adapted from ${external('https://open-meteo.com/en/docs/gem-api','Open-Meteo')} · ${external('https://creativecommons.org/licenses/by/4.0/','CC BY 4.0')}. ${external('https://whistlerpeak.com/winds/','Compare alpine station charts ↗')}</p>`:''}
       <div class="wxBetween">${external(source,'Resort snow report')}${external(cameras[0].source,'Resort cameras')}</div></div></div>`;
-    if(keepWhy&&$('qWhy'))$('qWhy').open=true;
+    for(const id of keepOpen)if($(id))$(id).open=true;
     panel.scrollTop=reset?0:scroll;
     if(camera(pick)&&photoSrc)showImage();
     markers();invalidate();
@@ -5111,10 +5683,15 @@ const snowMap=(()=>{
     if(v.startsWith('feel-')){selectPlace(qualityPlaces.find(c=>c.id===v.slice(5)));return}
     if(v.startsWith('part-')){
       const i=Number(v.slice(5));
-      if(sectionSamples[i]){leaveFollow();sectionIndex=i;point=sectionSamples[i];focus();render(false)}
+      if(sectionSamples[i]){leaveFollow();weatherOffset=24;sectionIndex=i;point=sectionSamples[i];focus();render(false)}
       return;
     }
     if(v==='slope'){const p=point;close();if(p)slopes.open(p);return}
+    if(v==='hourly'){
+      const box=$('metHourly'),bar=panel.querySelector('.wxBar');
+      if(box)panel.scrollTop=Math.max(0,box.offsetTop-(bar?.offsetHeight||58)-5);
+      return;
+    }
     if(v==='refresh'){refresh(true);return}
     if(v==='focus'){leaveFollow();focus();return}
     if(v==='enlarge'){enlarge();return}

@@ -1,4 +1,6 @@
-// Public Whistler Blackcomb report only. No credentials, personal data or
+import {eccWeather} from './eccc.mjs';
+import {gemWeather} from './gem.mjs';
+// Fixed, public data sources only. No credentials, personal data or
 // client-selected destinations are accepted by the upstream request.
 export const SNOW_SOURCE = 'https://www.whistlerblackcomb.com/the-mountain/mountain-conditions/snow-and-weather-report';
 const APP_ORIGIN = 'https://lilyzhang183.github.io';
@@ -19,7 +21,7 @@ function jsonValue(html,key){
 }
 const months='January February March April May June July August September October November December'.split(' ');
 export function snowTime(text,now){
-  const m=typeof text==='string'&&/^Updated ([A-Za-z]+) (\d{1,2}), (\d{4}) at (\d{1,2}):(\d{2}) (AM|PM) (PST|PDT|UTC)$/i.exec(text.trim());
+  const m=typeof text==='string'&&/^Updated ([A-Za-z]+) (\d{1,2}), (\d{4}) at (\d{1,2}):(\d{2}) (AM|PM) (PST|PDT|PCT|UTC)$/i.exec(text.trim());
   if(!m)return null;
   const month=months.findIndex(n=>n.toLowerCase()===m[1].toLowerCase());
   const day=+m[2],year=+m[3],hour=+m[4],minute=+m[5];
@@ -27,7 +29,7 @@ export function snowTime(text,now){
   const h=hour%12+(m[6].toUpperCase()==='PM'?12:0);
   // Respect the explicit abbreviation on the snow report. The weather
   // forecast separately supplies an ISO timestamp with a numeric offset.
-  const offset={PST:8,PDT:7,UTC:0}[m[7].toUpperCase()];
+  const offset={PST:8,PDT:7,PCT:7,UTC:0}[m[7].toUpperCase()];
   return observedAt(Date.UTC(year,month,day,h+offset,minute),now,7*24*HOUR);
 }
 export function parseSnowfall(data,settings,now){
@@ -117,7 +119,7 @@ const HEADERS={
   'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'
 };
 let pending, cached;
-async function loadSnow(){
+async function loadResort(){
   const controller=new AbortController();
   const timer=setTimeout(()=>controller.abort(),11500);
   try{
@@ -126,13 +128,21 @@ async function loadSnow(){
         'User-Agent':'Fallline/1.0 (+https://lilyzhang183.github.io/fallline-whistler/)'},signal:controller.signal});
     if(!response.ok||!response.headers.get('content-type')?.toLowerCase().includes('text/html')||
        Number(response.headers.get('content-length'))>MAX_BYTES)throw Error('Unexpected snow response');
-    const payload=extractSnow(await response.text());
-    return {body:JSON.stringify(payload),status:200,expires:Date.now()+MINUTE};
-  }catch{
-    // Throttle failures too. Clients can retain a dated prior report, but
-    // this adapter never gives old data a new fetchedAt after an error.
+    return extractSnow(await response.text());
+  }catch{return null}finally{clearTimeout(timer)}
+}
+async function loadSnow(){
+  // Fetch independently. If the resort is offline, send only weather. Never
+  // combine a new weather check with a cached resort snow or grooming report.
+  const [resort,nesters,model]=await Promise.all([loadResort(),eccWeather().catch(()=>null),gemWeather().catch(()=>null)]);
+  if(!resort&&!nesters&&!model){
     return {body:'{"error":"Resort snow report unavailable"}',status:503,expires:Date.now()+15000};
-  }finally{clearTimeout(timer)}
+  }
+  const payload=resort||{resortId:19,fetchedAt:Date.now(),snow:null,stations:[],forecast:null};
+  if(nesters)payload.nesters=nesters;
+  if(model)payload.model=model;
+  else payload.tryLocalModel=true;
+  return {body:JSON.stringify(payload),status:200,expires:Math.min(Date.now()+(resort?MINUTE:30000),(Math.floor(Date.now()/HOUR)+1)*HOUR)};
 }
 export async function snow(request){
   const headers=HEADERS;
