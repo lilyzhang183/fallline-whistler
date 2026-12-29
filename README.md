@@ -4,11 +4,25 @@
 
 An independent ski planner for Whistler and Blackcomb. Open the link in Safari on iPhone or in a desktop browser. The public map and planner work without signing in.
 
+## Send feedback
+
+Choose **Email feedback** in **Guide** or **Account**. Write your message, tap **Open email draft**, then review the draft and send it in your mail app. No Fallline sign-in is required. Fallline adds no GPS track, account details or diagnostics. Your mail app uses your selected sending address and may add a signature. If you have no email app configured, you can copy the message and address.
+
+## Desktop and keyboard access
+
+**Map** opens a single list of map layers on desktop. From Guide, Plan or My day, choose **Map** to return to the map first. Use the up and down arrows to choose a layer, Enter to select and Escape to dismiss. Press / to focus trail or lift search outside an input.
+
 ## Switch map views
 
 Drag the map with one finger. Spread two fingers to zoom in or pinch to zoom out. Lift one finger to keep panning. You can start on a weather, snow or camera pin. Tap a pin to open it. Use the same gestures on **Slopes**. On a Mac, pinch or scroll over the map to zoom and drag to pan.
 
-In portrait, **Map**, **Guide**, **Record**, **Plan** and **My day** sit in one floating bar. While viewing a map, tap the first button or the stacked layers icon. Choose **Trails**, **Snow**, **Weather**, **Cams** or **Slopes**. The first button shows the current view. In the wide layout, the five maps stay in the header.
+In portrait, **Map**, **Guide**, **Record**, **Plan** and **My day** share a bottom tab bar. While viewing a map, tap the first button or the stacked layers icon. Choose **Trails**, **Snow**, **Weather**, **Cams** or **Slopes**. The first button shows the current view. In the wide layout, the five maps stay in the header.
+
+On a portrait phone, swipe left or right on the handle above the results to switch maps. In **Slopes**, swipe across **Grade**, **Elevation** or **Downhill** when you’re not drawing a line.
+
+Drag the handle up for a longer list or down for a full map. Tap it to switch between the list and split view or bring details back from a full map. Scroll inside the list to browse. The location button is at the lower right of the map.
+
+Search keeps your text when you switch between Lifts, Trails and Bowls. If you enter a trail name under Lifts and no lift matches, a shortcut takes you to matching trails. These suggestions respect the mountain and saved items. Clear any status, difficulty or sort filters to see suggestions for other lists.
 
 Tap the Whistler clock or the daylight row in **Guide** for sunrise, sunset, civil twilight and the time to the next sunrise or sunset. The sky and base map follow Whistler time, even if you’re planning for another hour or viewing a saved report. Status markers and the slope scale keep their colors.
 
@@ -23,6 +37,24 @@ The app calculates sunlight times on the device for Whistler Village (50.11285°
 Select a run in **Trails**, tap **Snow** and choose **Lower** where available. Switch to **Weather** to see hourly readings for that section. In **Cams**, open the nearby camera and choose **Back to pin**. The tilted map keeps your zoom and location. **Slopes** uses an overhead map and carries the same terrain point. Selecting a new point replaces the old pin.
 
 Open **Snow report** for resort totals and the forecast freezing level. In **Weather**, the Whistler list shows resort stations. Pins marked with ~ show Blackcomb model estimates when recent data is available. A camera image loads when you select a camera.
+
+## Snow forecast
+
+In **Guide**, tap a day on the snow chart for its hourly forecast. Drag on the graph or tap Play. Six readings are visible right away. Open **More readings** for the other six. Tap a reading to chart it, then use the arrows to move one hour at a time. Snow is shown in blue and rain in teal, with distinct labels and units. Switch between Whistler and Blackcomb or choose alpine, mid-mountain or valley to compare the same Pacific hour. The illustration follows the selected forecast, including light and precipitation. Reduce Motion keeps it still. No animation plays automatically through the timeline.
+
+Planning for first chair? Tap the row ending at **9 AM PT** to see expected snowfall by morning. Before 9 AM it covers today from the current hour. Later it covers tomorrow from midnight. The resort’s past 24-hour snow total appears separately.
+
+Tap **16 days** for daily snowfall, model ranges and overlapping 24, 48 and 72 hour totals. Expand a date to compare snowfall from midnight to 9 AM, 9 AM to 4 PM and 4 PM to midnight in Whistler. These are planning windows independent of lift hours. Today starts at the current hour. Each period uses its own median, so the amounts can differ from the daily total when added together.
+
+Each date also shows individual model totals, temperature, freezing level, rain and **Hourly forecast**. The first three dates include shorter periods when available.
+
+Hourly snow, rain, gusts and precipitation chance refer to the hour shown. Instantaneous values such as temperature and sustained wind are for the end of the hour. Direction is where the wind comes from and accounts for the wrap around north. Freezing level and visibility are regional GFS estimates. A dash means unavailable. **Model comparison** shows individual forecasts for the selected time. “Varies” distinguishes competing rain and snow forecasts from a forecast for mixed precipitation. Long-range hours can be interpolated from coarser time steps.
+
+The forecast uses [Open-Meteo](https://open-meteo.com/en/docs) data adapted under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Each check uses six fixed sites and requests [model update times](https://open-meteo.com/en/docs/model-updates) separately. No skier coordinates or credentials are sent. Five-minute checks run while Guide is open and visible. A fresh check does not guarantee a new forecast. Failed requests mark any retained forecast as saved. The app stops displaying it after 12 hours.
+
+Fallline sums complete hourly forecasts over the same Pacific-time interval for each model before taking the median. The range shows the lowest and highest model totals. Days 8–16 are a broad outlook. A single remaining model has no spread estimate. The final day can end at 11 PM. The total in each overlapping 24, 48 and 72 hour window starts at the current hour.
+
+**Models & sources** compares earlier Pig Alley forecasts with the resort's published 24-hour totals when possible. Fallline keeps these checks on this device, uses forecasts made before the entire 24-hour window and matches the nearest hour to the report time. Reports are spaced at least 24 hours apart. Report time and measurement time can differ. Treat the comparison as approximate. The [Whistler snow report explainer](https://www.whistler.com/blog/post/the-science-behind-a-whistler-snow-report/) describes the measurement site.
 
 ## Snow quality estimates
 
@@ -78,7 +110,9 @@ Open [Account → Data & privacy](https://fallline-whistler.cleverbarge9.chatgpt
 
 ## Account and friends
 
-Open [Fallline accounts](https://fallline-whistler.cleverbarge9.chatgpt.site/#account) or use the account icon on the GitHub map. The hosted app has the same terrain and live reports. Sign in with a Fallline username and password or [create an account](https://fallline-whistler.cleverbarge9.chatgpt.site/#signup). Choose a username of 3–24 characters and a password of 15–128 characters. Friends initially see your username. You can change the display name in **Profile**. Preferences and favorites sync on the account site. The GitHub copy keeps its data in that browser. **Bring my data to Fallline** lets you review a copy of favorites, settings and a completed day summary before saving it on the account site.
+Open [Fallline accounts](https://fallline-whistler.cleverbarge9.chatgpt.site/#account) or use the account icon on the GitHub map. The hosted app has the same terrain and live reports. Sign in with a Fallline username and password or [create an account](https://fallline-whistler.cleverbarge9.chatgpt.site/#signup). Choose a unique username, including short names or non-Latin characters. Capitalization and leading or trailing spaces don’t distinguish names. Passwords take 6–128 characters. Six digits work, including a leading zero. A longer, unique password is safer. Friends initially see your username or “Skier” for email-like, long or unsupported display names. You can change the display name in **Profile**. Preferences and favorites sync on the account site. The GitHub copy keeps its data in that browser. **Bring my data to Fallline** lets you review a copy of favorites, settings and a completed day summary before saving it on the account site.
+
+[Delete Fallline profile](https://fallline-whistler.cleverbarge9.chatgpt.site/#delete-account) opens a confirmation screen after sign-in. Deleting your account removes your login, sessions, profile, friendships, saved preferences, shared locations and online day summaries. It keeps local recordings and exported files. You can reuse a deleted username. Apple and Google buttons appear on the hosted sign-in and registration screens when the corresponding [provider setup](service/PROVIDERS.md) is active.
 
 Save your one-time recovery code privately when you create your account. Use **Forgot password?** with that code and your username to set a new password. A change or reset replaces the recovery code, ends location sharing and signs out other devices. There is no email reset. If your original profile is still signed in on this device, use **Keep my existing profile** to attach a username and password. New registrations do not inherit your previous profile.
 
@@ -87,7 +121,7 @@ Save your one-time recovery code privately when you create your account. Use **F
 3. Each person chooses whether to share their favorite runs and whether to share their position. Both start off. Lift favorites, preferences, raw routes and private day summaries are excluded from friend views.
 4. **Share for 1 hr** sends a temporary GPS pin near Whistler Blackcomb while the browser is visible. Hiding the page or tapping Stop ends updates. The latest fix replaces the previous one. Pins expire after at most two minutes without an update. The server clears stale coordinates on later account access. The app checks friends about every 15 seconds. A pin may be inaccurate or out of date.
 
-Use **Profile** to rename, sign out or delete your Fallline data. The map sends no GPS data to the conditions service. Full recordings stay local. **My day → Save day summary** saves only time, distance, descent, runs and speed stats to your account. Account sync requires network access.
+Use **Profile** to rename, sign out or delete your Fallline data. The map sends no GPS data to the conditions service. Full recordings stay local. Choose **My day → History** during a completed session to access the separate account copy option. Review the transfer before confirming. Account sync requires network access.
 
 ## Checking conditions
 
@@ -113,15 +147,41 @@ The map includes 16 bowls linked to the resort report and six more under **No re
 
 ## Routes and recording
 
+**Preview a lap and follow along**
+
+Choose a destination in **Plan**. Tap **Preview** to play the trip, scrub by distance or skip between runs, lifts and connections. The small map turns with the skier. Tap it to see nearby trails and lifts in detail. Tap **Skier view** to return at the same point. **Route map** shows the whole trip.
+
+The 3D preview projects the route and terrain together. A bend can slow playback and a ridge can hide the path ahead. Lift heights, including the PEAK 2 PEAK crossing, are approximations.
+
+The preview uses mapped routes, terrain elevations and satellite tree cover. The ridgelines are approximate. Individual trees, lift towers and run widths are illustrations. A line through a bowl is just an example.
+
+**Check live route** recalculates from the latest available report. For a current trip with a verified report, tap **Follow GPS**. Before starting, Fallline checks reported lift hours and waits against the selected route, including transfers and any required exit lift. If a lift is unavailable or boarding looks too late, review the updated plan.
+
+While following, Fallline checks the public resort report every five minutes. Your location for guidance stays on your device. Starting guidance does not start the recorder.
+
+Keep the app in the foreground for guidance. It pauses when the route match, report or GPS reading is uncertain, and at unverified connections and bowls. A changed route ends guidance. Stop before looking at your phone. Always follow on-mountain signs, closures and patrol directions.
+
 **Plan a lap → Resort report** checks current departures against Pacific time each minute and recalculates when conditions change. The planner uses reported lift hours as an estimated operating window, checks last exits and warns when it cannot find a mapped return to the valley under your settings. Check the status and timestamp before relying on a preview. For a planning example, choose **Assume all open** and go from Roundhouse Lodge to 7th Heaven summit. This mode ignores closures, operating hours and reported waits.
 
 Saved plans stay in the browser. **Plan a lap → Saved → Export plans** exports all saved plans together. The browser needs the screen awake and the tab visible for GPS recording. A hidden tab or a gap of 30 seconds without reliable GPS starts a new segment so the missing section does not count as a run. Export your GPX before closing the tab. A GPX can include private location data.
+
+## Ski history
+
+[My day](https://lilyzhang183.github.io/fallline-whistler/#day) puts GPX import and [History](https://lilyzhang183.github.io/fallline-whistler/#history) together on a computer. On a phone, tap **History**. In the iPhone app, open **My day → Saved days**, select a recording, and choose **Save GPX to Files**. Import that file on the web to replay it.
+
+Choose **Save summary in this browser** to keep a completed session’s stats. There is no automatic sync. The summary excludes coordinates. Expand a row for time and speed, or choose **Remove summary**. Times are Pacific. For undated files, the displayed date is the import date. Clearing site data removes this history. Keep your original GPX files to replay the routes.
 
 ## Speed and locked-screen recording
 
 **My day** shows horizontal GPS speed, moving average and a sustained top speed from intervals of at least four seconds. Speed and distance can include lift rides. The browser offers **Keep screen awake** on supported devices while you record. A locked phone can suspend a browser tab.
 
 For a locked screen, install the [native iPhone project](https://github.com/lilyzhang183/fallline-whistler/tree/main/ios) from Xcode, start recording in the app and allow location access. See the [setup and walk test](https://github.com/lilyzhang183/fallline-whistler/blob/main/ios/README.md). This is source code for a personal build. The native recorder keeps GPX on the phone and uses its own speed estimates. Export to Files and import in the hosted app to save a private summary. Friend pins are a foreground browser feature.
+
+## Preview map credits
+
+The local relief, 25 m elevation grid and regional ridgelines use [Mapzen Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) accessed December 27 and 29, 2026. Canadian terrain data contains information licensed under the [Open Government Licence – Canada](https://open.canada.ca/en/open-government-licence-canada). See [terrain attribution](https://github.com/tilezen/joerd/blob/master/docs/attribution.md).
+
+The preview uses tree cover adapted from [ESA WorldCover 2021 v200](https://esa-worldcover.org/en/data-access) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium.
 
 ## Hosting
 
