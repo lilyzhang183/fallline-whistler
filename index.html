@@ -2780,14 +2780,35 @@ body:not(.guiding)>header .brand{display:none}
 #guideForecast .fcTitle{width:100%;justify-content:space-between;min-height:44px;text-align:left;font-weight:650;letter-spacing:-.023em;flex-wrap:wrap;gap:3px 8px}
 .fcTitle>span:last-child{display:flex;align-items:center;font-size:.9rem;color:var(--hydrangea);font-weight:550;letter-spacing:0;gap:3px}
 .fcCaption,.fcStatus{color:var(--soft-ink);font-size:.82rem;line-height:1.35}
-#guideForecast .fcCaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 8px;margin:2px 0 4px}
-.fcWeek{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));padding-top:8px}
-.fcWeek .fcCol{display:grid;grid-template-rows:auto 34px auto;grid-template-columns:100%;gap:3px;justify-items:center;padding-block:2px;color:var(--soft-ink);font-size:.8rem;font-weight:510}
-.fcCol b{font-size:.98rem;color:var(--ink);font-weight:645}
-.fcCol:first-child>span:last-child{font-weight:680;color:var(--ink)}
-.fcBar{width:100%;height:100%;display:flex;align-items:end;justify-content:center;border-bottom:1px solid #a0b5c8;background:linear-gradient(transparent 48%,#5f86a61b 48% 51%,transparent 51%)}
-.fcBar i{display:block;width:46%;max-width:26px;border-radius:5px 5px 0 0;background:linear-gradient(#4e7ba4,#92b9d8)}
-.fcPeak .fcBar i{background:linear-gradient(var(--midnight-blue),#4b779e)}
+#guideForecast .fcCaption{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 8px}
+#guideForecast .fcSwap{display:flex;align-items:center;min-height:44px;gap:7px;padding:0 6px 0 0;font-size:.94rem;color:var(--hydrangea);font-weight:650}
+.fcWeek{display:grid;grid-template-columns:max-content minmax(0,1fr);column-gap:5px;--day:1.5rem;--band:max(47px,3rem);line-height:1.15;color:var(--soft-ink)}
+.fcStrip{display:grid;grid-auto-flow:column;grid-auto-columns:max(44px,2.75rem,100% / 7);overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:x proximity}
+.fcScale,#guideForecast .fcCol{display:grid;grid-template-rows:var(--day) repeat(3,var(--band));grid-template-columns:100%;align-items:stretch;font-size:.81rem;font-weight:550}
+.fcScale{min-width:3.7rem}
+.fcScale>span{display:flex;flex-direction:column;justify-content:center}
+.fcScale>span:not(:first-child){font-size:.85rem;color:var(--ink);font-weight:645}
+.fcScale small{font-size:.72rem;font-weight:500;margin-top:3px;color:var(--soft-ink)}
+#guideForecast .fcCol{gap:0;padding:0;scroll-snap-align:start;line-height:1.15;color:var(--soft-ink);border-radius:7px;touch-action:manipulation}
+#guideForecast .fcCol:focus-visible{outline:2px solid var(--midnight-blue);outline-offset:-2px}
+#guideForecast .fcCol:active{background:var(--powder-sky)}
+.fcCol>span:first-child{align-self:center}
+.fcCol:first-child>span:first-child{font-weight:720;color:var(--midnight-blue)}
+.fcReading{display:grid;grid-template-rows:1fr 43%;align-items:center;border-bottom:1px solid #afc6d9}
+.fcReading b{font-size:.93rem;color:var(--ink);font-weight:620}
+.fcReading[data-gap] b{color:var(--soft-ink);font-weight:470}
+.fcBar{width:100%;height:100%;display:flex;justify-content:center;align-items:end}
+.fcBar i{display:block;width:52%;max-width:32px;border-radius:4px 4px 0 0;background:linear-gradient(#365c81,#5f86a6);transform-origin:bottom}
+.fcReading:nth-child(3) i{background:linear-gradient(#537fa8,#8fb6d8)}
+.fcReading:nth-child(4) i{background:linear-gradient(#7097ba,#b4d2e7)}
+@media(max-width:935px){.fcWeek{margin-inline:-7px -14px}}
+@media(max-width:359px){.fcWeek{margin-inline:-3px -9px}}
+@media(prefers-reduced-motion:no-preference){
+ .fcArrive .fcBar i{animation:fcRise .36s cubic-bezier(.2,.75,.28,1) both}
+ .fcArrive .fcReading:nth-child(3) i{animation-delay:65ms}
+ .fcArrive .fcReading:nth-child(4) i{animation-delay:130ms}
+}
+@keyframes fcRise{from{transform:scaleY(.18)}to{transform:scaleY(1)}}
 .fcStatus{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:36px}
 .fcStatus .fcRetry{flex:none;min-height:44px;min-width:44px;font-size:.87rem;color:var(--hydrangea)}
 @media(max-width:935px){#guideForecast{margin-inline:20px}}
@@ -2853,11 +2874,9 @@ body:not(.guiding)>header .brand{display:none}
 @container(max-width:20rem){
  .fcDay .fcDate small{display:block}
  .fcDays{--cols:4em minmax(0,1fr) 2.25em 4.15em .9em;font-size:.88rem}
- .fcWeek .fcCol{font-size:.735rem}
  .fcElevation{font-size:.86rem}
 }
 @container(max-width:16rem){
- .fcWeek{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 0}
  .fcHeights,.fcTotals{grid-template-columns:1fr}
  .fcElevation,.fcTotals>div{display:flex;justify-content:space-around;align-items:center;flex-wrap:wrap;gap:4px}
  .fcTotals>div+div{border-left:none}
@@ -2927,6 +2946,12 @@ svg.f7Scene{display:block;width:100%;height:auto;aspect-ratio:340/125;overflow:h
 .fhBand{border-top:1px solid var(--rule);gap:5px;margin-bottom:6px}
 .fhBand button{flex:1;font-size:.81rem;line-height:1.15;font-weight:570;display:block;color:#516984!important;min-width:0;overflow-wrap:anywhere}
 .fhBand button span{display:block;font-size:.75rem;margin-top:2px;font-weight:600}
+.fhBand span[hidden]{display:none}
+.fhBand .fhAmount{font-size:.82rem;font-weight:670;color:var(--ink);font-variant-numeric:tabular-nums}
+#fcHours[data-metric=rain] .fhAmount{color:var(--rain-ink)}
+#fcHours[data-metric=snow] .fhAmount{color:var(--snow-ink)}
+#fcHours .fhBand button{padding-block:5px}
+#fcHours .fhBand button:focus-visible{outline:2px solid var(--midnight-blue);outline-offset:-2px}
 .fhBand button:first-child{flex-direction:column;font-weight:680;color:#243a5e!important;min-width:28%;display:flex;align-items:center;gap:3px;justify-content:center}
 .fhBand button[aria-pressed=true]{box-shadow:inset 0 -2.5px #345c80;font-weight:720;color:#243a5e!important}
 .fhScene{position:relative;overflow:hidden;border-radius:15px}
@@ -3035,12 +3060,8 @@ svg.f7Scene{display:block;width:100%;height:auto;aspect-ratio:340/125;overflow:h
 #fcDetail .fcLimit{color:var(--soft-ink)}
 #fcDetail .fcTotals b{color:var(--snow-ink)}
 
-#guideForecast .fcCol{border-radius:7px}
 @container(max-width:20rem){
  .fcPeriods>strong{flex-basis:100%;padding:0}
-}
-@container(max-width:307px){
- .fcWeek{grid-template-columns:repeat(4,minmax(0,1fr));gap:9px 0}
 }
 #wxPanel .wxContent .qTag{white-space:normal;max-width:35%;text-align:right;overflow-wrap:anywhere}
 #wxPanel .qCard summary{min-height:44px;cursor:pointer}
@@ -3417,7 +3438,7 @@ svg.f7Scene{display:block;width:100%;height:auto;aspect-ratio:340/125;overflow:h
     <button data-action="mapMode" data-v="weather" title="Weather and hourly history"><span data-icon="sky"></span>Weather</button>
     <button data-action="mapMode" data-v="cameras" title="Mountain cameras"><span data-icon="camera"></span>Cams</button>
     <button data-action="mapMode" data-v="slopes" title="Slopes and profiles"><span data-icon="slope"></span>Slopes</button>
-    <button id="mapOptions" data-action="layers" aria-controls="layerbox"><span data-icon="sliders"></span>Map details<span data-icon="nextCam"></span></button>
+    <button id="mapOptions" data-action="layers" aria-controls="layerbox" aria-expanded="false"><span data-icon="sliders"></span>Map details<span data-icon="nextCam"></span></button>
   </div>
   <nav aria-label="Workspace">
     <button data-action="mapHome" id="mapHome" aria-controls="wxModes" aria-expanded="false"><span data-icon="map"></span><span id="layerLabel">Map</span></button>
@@ -3481,7 +3502,7 @@ svg.f7Scene{display:block;width:100%;height:auto;aspect-ratio:340/125;overflow:h
   <aside hidden id="wxPanel" aria-label="Snow and mountain cameras"></aside>
   <aside id="panel" aria-label="Mountain information"></aside>
   <button id="sheetHandle" type="button" aria-controls="panel wxPanel" aria-label="Show more details" aria-expanded="true"
-    aria-description="Drag up or down to resize. Swipe sideways to change maps." aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown"
+    aria-description="Drag up or down to resize. Swipe sideways to change maps." aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown Home End"
     title="Drag up or down to resize. Swipe sideways to change maps."><span class="sheetSides" aria-hidden="true"></span></button>
   <section id="map" aria-label="Interactive Whistler Blackcomb terrain map">
     <div id="lapHero" hidden>
@@ -3503,12 +3524,12 @@ svg.f7Scene{display:block;width:100%;height:auto;aspect-ratio:340/125;overflow:h
     </div>
     <div id="mapbuttons">
       <button class="float" id="locateMe" data-action="locate" title="Locate me" aria-label="Locate me"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="7.6"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/><circle cx="12" cy="12" r="2.7" fill="currentColor" stroke="none"/></svg></button>
-      <div class="float"><button id="layerStack" data-action="layers" aria-label="Map details" title="Map details"><span data-icon="layers"></span></button></div>
+      <div class="float"><button id="layerStack" data-action="layers" aria-controls="layerbox" aria-expanded="false" aria-label="Map details" title="Map details"><span data-icon="layers"></span></button></div>
       <div class="float"><button data-action="zoomIn" title="Zoom in" aria-label="Zoom in"><span data-icon="plus"></span></button><button data-action="zoomOut" title="Zoom out" aria-label="Zoom out"><span data-icon="minus"></span></button></div>
       <div class="float"><button data-action="fit" aria-label="Fit to selection" title="Fit to selection"><span data-icon="fit"></span></button></div>
     </div>
     <button class="float" id="expandMap" data-action="expandMap" aria-pressed="false" aria-label="Expand map"></button>
-    <div id="layerbox" class="float" hidden></div>
+    <div id="layerbox" class="float" role="group" aria-label="Map details" hidden></div>
     <div id="mapcaption" hidden></div>
     <div id="legend" class="float"></div>
     <button class="credit" data-action="about">© OpenStreetMap · OpenSkiMap &amp; credits <span data-icon="info"></span></button>
@@ -4662,7 +4683,7 @@ function locatorError({code,request}){
 }
 function startGPS(renew=false){
   const l=selfGPS;detachGPS();
-  $('layerbox').hidden=true;
+  closeMapDetails();
   l.on=true;l.issue='';l.badAccuracy=false;
   if(!renew){l.following=true;l.needsZoom=true;l.fix=null}
   if(document.hidden){locatorUI();return}
@@ -5336,7 +5357,7 @@ const terrainInput=mapGestures(canvas,{
       const p=ground.visible(...world(x,y));
       if(p)slopes.open(p);
     }
-    $('layerbox').hidden=true;
+    closeMapDetails();
   }
 });
 canvas.onpointerleave=unhover;
@@ -6098,15 +6119,11 @@ const slopes=(()=>{
     terrainInput.reset();snowMap.close();
     if(active())return;
     if(typeof setExpanded==='function')setExpanded(false);
-    pauseReplay();unhover();$('layerbox').hidden=true;
+    pauseReplay();unhover();closeMapDetails();
     clearTimeout(snackTimer);$('snack').hidden=true;
     page.hidden=false;$('panel').inert=true;$('map').inert=true;
     snowMap.updateModes();
     if(!art.src)art.src=SLOPE_ART;
-    for(const b of document.querySelectorAll('nav button')){
-      const on=b.dataset.action==='slopeOpen';
-      b.classList.toggle('active',on);b.setAttribute('aria-pressed',on);
-    }
     mode='point';A=B=cut=null;selected=null;intent='';locked=hovering=false;
     title='';reference=[];
     $('sProfile').hidden=true;$('sContext').hidden=true;$('sClear').hidden=true;
@@ -7686,8 +7703,8 @@ function startCrew(){
 function defaultFoot(){
   return `<div class="foot">${external(REPORT_URL,'Resort report','book')}${external(OFFICIAL_MAP,'Trail map','map')}${btn('about',icon('info',17),'','plain','Sources and safety')}</div>`;
 }
+let layerMarkup='';
 function refreshHeader(){
-  for(const b of document.querySelectorAll('nav button')){b.classList.toggle('active',(slopes.active()?'slopes':S.tab)===b.dataset.v);b.setAttribute('aria-pressed',(slopes.active()?'slopes':S.tab)===b.dataset.v)}
   updateRecordingStatus();
   $('mountain').hidden=S.tab!=='map'||!!S.selected;
   snowMap.updateModes();
@@ -7717,12 +7734,25 @@ function refreshHeader(){
   if(mapOnly[S.selected]||overviewBowls()&&flags.bowls&&S.status==='unreported')
     $('legend').innerHTML='<span><i class="unknownKey"></i>No report</span>';
   $('legend').hidden=S.tab==='day'&&!!track||!$('legend').innerHTML;
-  $('layerbox').innerHTML='<strong>Map layers</strong>'+Object.entries({
+  const detailMarkup='<strong>Map layers</strong>'+Object.entries({
     ...(assumedMap()?{}:{closedLifts:'<span>'+liftKey+'Closed lifts</span>',closed:'<span>'+terrainKey+'Closed terrain</span>'}),
     lifts:'Lifts',waits:'Wait labels',trails:'Trail lines',bowls:'Bowls & areas',difficulty:'Difficulty colors',peaks:'Place names'
-  }).map(([key,name])=>`<label class="check">${name}<input type="checkbox" data-layer="${key}" ${flags[key]?'checked':''}></label>`).join('');
-  $('layerbox').innerHTML+='<div class="iceKey">'+($('legend').hidden?'':$('legend').innerHTML)+'</div>'+
+  }).map(([key,name])=>`<label class="check">${name}<input type="checkbox" data-layer="${key}" ${flags[key]?'checked':''}></label>`).join('')+
+    '<div class="iceKey">'+($('legend').hidden?'':$('legend').innerHTML)+'</div>'+
     '<div class="iceTools">'+btn('zoomIn',icon('plus',18),'','square','Zoom in')+btn('zoomOut',icon('minus',18),'','square','Zoom out')+btn('fit',icon('fit',18),'','square','Fit selection')+'</div>';
+  // A background update should not detach the focused checkbox or reset
+  // its scroll position. Rebuild only if the controls or legend changed.
+  if(detailMarkup!==layerMarkup){
+    const box=$('layerbox'),active=box.contains?.(document.activeElement)?document.activeElement:null;
+    const scroll=box.scrollTop;
+    layerMarkup=detailMarkup;box.innerHTML=detailMarkup;
+    if(active){
+      const control=Array.from(box.querySelectorAll('input,button')).find(b=>
+        active.dataset.layer?b.dataset.layer===active.dataset.layer:b.dataset.action===active.dataset.action);
+      (control||box.querySelector('input'))?.focus({preventScroll:true});
+    }
+    box.scrollTop=scroll;
+  }
   $('timebar').hidden=!timing;
   if(timing)$('timebar').innerHTML=icon('timer',18)+`<span>${esc(byId[timing.id]?.n||'Lift line')}</span><b id="timerText"></b>`+btn('lineStop','Finish',timing.id,'btn primary small')+btn('cancelLine',icon('x',16),'','plain','Cancel timer');
   updateClocks();
@@ -8324,7 +8354,7 @@ function changeTab(t){
   if(t!=='map')leaveFollow();
   if(slopes.active())slopes.close();
   setExpanded(false);pauseReplay();S.tab=t;S.selected=0;S.returnTab=t;
-  $('layerbox').hidden=true;
+  closeMapDetails();
   refreshHeader();setGeo();
   if(t==='map')explorePanel();else if(t==='plan')planPanel();else dayPanel();
 }
@@ -8410,6 +8440,7 @@ const phoneSheet=(()=>{
     const labels=['Restore split view','Show more details','Show details'];
     handle.setAttribute('aria-label',labels[state()]);
     handle.setAttribute('aria-expanded',String(state()!==2));
+    handle.setAttribute('aria-controls',body.classList.contains('wxOn')?'wxPanel':'panel');
   }
   function slide(size,max){
     // Only the two map surfaces need the oversized buffer. Do not invalidate
@@ -8466,7 +8497,7 @@ const phoneSheet=(()=>{
     const previous=drag;
     drag=null;
     body.classList.remove('sheetDragging');
-    if(previous.moved)snap(previous.start);
+    if(previous.moved||previous.caught)snap(previous.start);
   }
   // The handle and the static slope readings are the only swipe surfaces.
   // Leave map gestures, charts, tabs, text entry and scrollers to their owners.
@@ -8485,8 +8516,13 @@ const phoneSheet=(()=>{
     if(!sheetPhones.matches||drag||e.isPrimary===false||e.button!==0)return;
     const slope=e.currentTarget===readouts,layer=swipeLayer(slope);
     if(slope&&!layer)return;
-    settle();suppressClick=false;
-    drag={id:e.pointerId,x:e.clientX,y:e.clientY,lastY:e.clientY,at:e.timeStamp,velocity:0,layer,slope,
+    // Grab a moving sheet where the finger landed. A second touch anywhere
+    // else settles it first, so the map hit test always has its final size.
+    const caught=!!frame;
+    if(caught){cancelAnimationFrame(frame);frame=0}
+    else settle();
+    suppressClick=false;
+    drag={id:e.pointerId,x:e.clientX,y:e.clientY,lastY:e.clientY,at:e.timeStamp,velocity:0,layer,slope,caught,
       start:state(),size:$('map').getBoundingClientRect().height,
       max:handle.parentElement.clientHeight-22,moved:false};
     try{(slope?readouts:handle).setPointerCapture(e.pointerId)}catch{/* No active pointer. */}
@@ -8513,11 +8549,12 @@ const phoneSheet=(()=>{
   };
   handle.onpointerup=readouts.onpointerup=e=>{
     if(!drag||drag.id!==e.pointerId)return;
-    const {start,x,y,moved,max,at,velocity,layer,sideways}=drag;
+    const {start,x,y,moved,max,at,velocity,layer,sideways,caught}=drag;
     drag=null;
     const dy=e.clientY-y;
     if(!moved){
       const dx=e.clientX-x;
+      if(caught)snap(start,true);
       if(sideways&&layer&&Math.abs(dx)>=40&&Math.abs(dx)>1.5*Math.abs(dy))stepLayer(layer,dx<0?1:-1);
       return;
     }
@@ -8535,6 +8572,7 @@ const phoneSheet=(()=>{
     snap(state()===1?0:1,true);
   };
   handle.onkeydown=e=>{
+    if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||drag)return;
     if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
       e.preventDefault();
       if(!e.repeat)stepLayer(swipeLayer(false),e.key==='ArrowRight'?1:-1);
@@ -8546,12 +8584,17 @@ const phoneSheet=(()=>{
   };
   // A tap after lifting the handle must hit the final map coordinates.
   document.addEventListener('pointerdown',e=>{
-    if(drag&&e.pointerId!==drag.id)drag.layer=null;
-    if(frame)settle();
+    if(drag&&e.pointerId!==drag.id){
+      suppressClick=true;
+      cancel();
+      return;
+    }
+    if(frame&&e.target!==handle&&!handle.contains?.(e.target))settle();
   },true);
   window.addEventListener('blur',cancel);
   window.addEventListener('pagehide',cancel);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)cancel()});
+  reduced.addEventListener('change',()=>{if(reduced.matches&&frame)settle()});
   sheetPhones.addEventListener('change',()=>{cancel();snap(1)});
   update();
   return {update,settle,snap};
@@ -8587,7 +8630,7 @@ function setExpanded(value,moving=false){
   $('expandMap').setAttribute('aria-label',value?'Show list':'Expand map');
   $('expandMap').setAttribute('aria-pressed',String(value));
   $('expandMap').innerHTML=icon(value?'x':'expand',19);
-  $('layerbox').hidden=true;
+  closeMapDetails();
 }
   // Coordinates are fixed public reference sites in the map grid (metres).
   // HRDPS-West values are hourly estimates, including the retrospective series.
@@ -9173,7 +9216,10 @@ function snowModelRows(raw,now){
   const times=cells[0].hourly.time.map(t=>t*1000);
   const current=Math.floor((now-times[0])/forecastHour);
   // A null-filled response is a service failure, not a dry forecast.
-  if(sites.some(a=>!a.some(m=>m.snow?.slice(current+1,current+25).every(Number.isFinite))))return null;
+  // Keep usable bands when one forecast point is missing. An hour needs
+  // all three fields in the same model, at the same site and timestamp.
+  if(!sites.some(a=>a.some(m=>m.snow?.slice(current+1,current+25).some((snow,j)=>
+    [snow,m.water?.[current+j+1],m.temp?.[current+j+1]].every(Number.isFinite)))))return null;
   return {sites,sources,times};
 }
 // GFS can include convective snow in "showers". Limit the extra liquid
@@ -9190,14 +9236,13 @@ function forecastLiquid(m,i){
   }
   return r+s;
 }
-function snowOutlook(data,site,now,archive=false){
-  const {times}=data,rows=data.sites[site],hour=forecastHour,first=Math.floor((now-times[0])/hour);
-  if(!rows||first<0||first>=times.length-1)return {days:[],windows:[]};
+function snowIntervals(data,site){
+  const {times}=data,rows=data.sites[site];
   const median=values=>{
     const a=values.filter(Number.isFinite).sort((a,b)=>a-b),n=a.length;
     return n?(a[Math.floor((n-1)/2)]+a[Math.floor(n/2)])/2:null;
   };
-  function interval(i,j,partial=false){
+  return function interval(i,j,partial=false){
     const models=[],lows=[],highs=[],rain=[],freeze=[];
     const sum=a=>a.reduce((x,y)=>x+y,0);
     const valid=a=>a&&a.length===j-i&&a.every(Number.isFinite);
@@ -9217,7 +9262,12 @@ function snowOutlook(data,site,now,archive=false){
     return {start:times[i],end:times[j],partial,n,models,cm:median(amounts),
       low:n?Math.min(...amounts):null,high:n?Math.max(...amounts):null,
       minTemp:median(lows),maxTemp:median(highs),freeze:median(freeze),rain:median(rain)};
-  }
+  };
+}
+function snowOutlook(data,site,now,archive=false){
+  const {times}=data,rows=data.sites[site],hour=forecastHour,first=Math.floor((now-times[0])/hour);
+  if(!rows||first<0||first>=times.length-1)return {days:[],windows:[]};
+  const interval=snowIntervals(data,site);
   if(archive){
     const upcoming=[];
     for(let offset=1;offset<=24;offset++)upcoming.push(interval(first+offset,first+offset+24));
@@ -9345,7 +9395,7 @@ function forecastMarkup(vm,full){
   };
   const action=(v,txt,cls,label,pressed)=>`<button type="button" data-action="snowForecast" data-v="${v}" class="${cls}"
     ${label?'aria-label="'+esc(label)+'"':''}${pressed==null?'':' aria-pressed="'+pressed+'"'}>${txt}</button>`;
-  const any=days.some(valid)||windows.some(valid);
+  const any=days.some(valid)||windows.some(valid)||!!vm.week?.some(row=>row.some(valid));
   const caution=stale||error||!any;
   const update=loading?'Checking forecast…':(stale||error)&&any?'Saved forecast':!any?'Forecast unavailable':'';
   const age=finite(checked)?'Checked '+stamp(checked):'';
@@ -9354,31 +9404,35 @@ function forecastMarkup(vm,full){
       ${loading?'':action('retry',caution?'Retry':'Refresh','fcRetry','Refresh snow forecast')}</div>`;
   }
   function chart(){
-    const week=days.slice(0,7),peak=Math.max(1,...week.filter(valid).map(d=>d.cm));
-    const peakCount=week.filter(d=>valid(d)&&value(d)===amount(peak)).length;
-    const columns=week.map((d,i)=>{
-      const height=valid(d)&&d.cm>0?Math.max(5,100*d.cm/peak):0;
-      const date=dayName(d,i);
-      const limit=i===0?' from '+pt(d.start,{hour:'numeric'})+' PT':'';
-      const name=date+limit+', '+shortDate(d.start)+', '+(valid(d)?value(d)+' cm forecast':'no forecast');
-      const content=`<b>${esc(value(d))}</b><span class="fcBar" aria-hidden="true"><i style="height:${height.toFixed(1)}%"></i></span><span>${date}</span>`;
-      const most=valid(d)&&peakCount===1&&d.cm===peak;
-      return action('hours:'+i,content,most?'fcCol fcPeak':'fcCol',name+', hourly forecast'+(most?', most snow this week':''));
+    const base=site-site%3,heights=sites.slice(base,base+3);
+    const week=vm.week,peak=Math.max(1,...week.flat().filter(valid).map(d=>d.cm));
+    const scale=heights.map(p=>`<span>${p.band}<small>${metres(p.elevation)}</small></span>`).join('');
+    const columns=days.slice(0,7).map((d,i)=>{
+      const readings=week.map(b=>b[i]);
+      const label=readings.map((a,j)=>heights[j].band+' '+(valid(a)?value(a).replace('<','under ')+' cm':'no forecast')).join(', ');
+      const date=dayName(d,i),limit=i===0?' from '+pt(d.start,{hour:'numeric'})+' PT':'';
+      const content=readings.map(a=>{
+        const height=valid(a)?100*a.cm/peak:0;
+        return `<span class="fcReading"${!valid(a)?' data-gap':''}><b>${esc(value(a))}</b><span class="fcBar"><i style="height:${height.toFixed(2)}%"></i></span></span>`;
+      }).join('');
+      return action('hours:'+i,`<span>${date}</span>`+content,'fcCol',date+limit+', '+shortDate(d.start)+', '+label+'. Hourly forecast');
     }).join('');
-    return `<div class="fcWeek" role="group" aria-label="Daily snowfall in centimetres">${columns}</div>`;
+    return `<div class="fcWeek" role="group" aria-label="${place.mountain} daily snowfall in centimetres">
+      <div class="fcScale" aria-hidden="true"><span>cm</span>${scale}</div><div class="fcStrip">${columns}</div></div>`;
   }
   if(!full){
     const label=`<span>Snow forecast</span><span>16 days ${icon('nextCam',15)}</span>`;
     const title=`<h2>${action('open',label,'fcTitle','Snow forecast, 16 days')}</h2>`;
-    const meta=`${esc(place.mountain)} · ${esc(place.band)} · ${metres(place.elevation)}`;
-    const note=any&&days.length?`<div class="fcCaption">${meta}<span>cm · Tap a day</span></div>${chart()}`:'';
+    const swap='<svg width="18" height="14" viewBox="0 0 20 14" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path d="M2 4h15l-3-3M18 10H3l3 3"/></svg>';
+    const change=action('swap-week',esc(place.mountain)+swap,'fcSwap',place.mountain+', switch to '+sites[(site+3)%6].mountain);
+    const note=vm.week?`<div class="fcCaption">${change}<span>Tap a day for details</span></div>${chart()}`:'';
     const index=days.findIndex(d=>d.periods?.length&&reportMinute(d.periods[0].end)===9*60);
     const morning=days[index]?.periods?.[0];
     const from=morning&&(reportMinute(morning.start)===0?'midnight':pt(morning.start,{hour:'numeric'}));
     const period=(index===0?'Today':'Tomorrow')+' · '+from+' to 9 AM PT';
     const early=valid(morning)?action('day:'+index,
-      icon('snow',18)+'<span>'+period+'</span><b>'+esc(value(morning))+' cm</b>'+icon('nextCam',14),
-      'fcMorning',period+', '+value(morning)+' cm. Show snowfall by time'):'';
+      icon('snow',18)+'<span>'+place.band+' · '+(index===0?'Today':'Tomorrow')+' by 9 AM</span><b>'+esc(value(morning))+' cm</b>'+icon('nextCam',14),
+      'fcMorning',place.band+', '+period+', '+value(morning)+' cm. Show snowfall by time'):'';
     const today=any&&days.length?'Today from '+pt(days[0].start,{hour:'numeric'})+' PT':'';
     const timing=today?`<div class="fcCheck"><span>${today}</span>${!caution&&!loading?'<span>Checked '+shortTime(checked)+' PT</span>':''}</div>`:'';
     return title+note+timing+early+(caution||loading?status():'');
@@ -9539,7 +9593,7 @@ function hourlyScene(row,site,reduce=false){
   const lit=night||twilight;
   const snow=h.phase==='snow'||h.phase==='mix',rain=h.phase==='rain'||h.phase==='mix';
   const cover=finite(h.cloud)&&h.cloud>=0&&h.cloud<=100?h.cloud:null;
-  const clear=cover!==null&&cover<60&&!snow&&!rain;
+  const clear=cover!==null&&cover<60&&h.phase==='dry';
   const overcast=cover>=75||snow||rain;
   const west=finite(h.bearing)&&h.bearing>=0&&h.bearing<=360?-Math.sin(h.bearing*Math.PI/180):0;
   const drift=Math.round(west*clamp(h.wind,85)*.49);
@@ -9669,7 +9723,11 @@ function hourExplorer(){
     (aria?'aria-label="'+esc(aria)+'" ':'')+attr+'>'+txt+'</button>';
   const reduced=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
   let cursor=null,metric='snow',active=false,rows=[],bands=[],index=0,site=0,ordinal=0,vm=null,playTimer=0;
-  let manualMetric=false;
+  let manualMetric=false,lastScene='',sceneHost=null,selectedBar=null;
+  // CSS also disables motion, including while the system setting changes.
+  matchMedia('(prefers-reduced-motion:reduce)').addEventListener?.('change',()=>{
+    if(active&&$('modal').open){stop();paintHour()}
+  });
   const rainDay=()=>!rows.some(r=>r.snow>0)&&rows.some(r=>r.rain>0);
   // Keep the period strip useful when changing to wind or temperature
   // on a rain-only day. Choosing Snow or Rain always takes precedence.
@@ -9681,9 +9739,12 @@ function hourExplorer(){
     b.setAttribute('aria-label',playTimer?'Pause hourly forecast':'Play hourly forecast');
   }
   function stop(){
-    clearInterval(playTimer);playTimer=0;playButton();
+    if(playTimer){clearInterval(playTimer);playTimer=0;playButton()}
   }
-  function leave(){active=false;stop();rows=[];bands=[];vm=null}
+  function leave(){
+    active=false;stop();rows=[];bands=[];vm=null;
+    lastScene='';sceneHost=null;selectedBar=null;
+  }
   $('modal').addEventListener('close',()=>{if(!$('modal').open)leave()});
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
   function play(){
@@ -9708,10 +9769,19 @@ function hourExplorer(){
     $('fcHours').dataset.metric=metric;
     const lo=['temp','feel','freeze'].includes(metric)&&values.length?Math.min(...values)-1:0;
     const hi=fields[metric][1]==='%'?100:Math.max(lo+1,...values);
-    const bar=(r,i)=>{
-      const y=finite(r[metric])?Math.round((r[metric]-lo)/(hi-lo)*88):0;
-      return '<i style="height:'+Math.max(2,y)+'%" class="'+(finite(r[metric])?'':'absent')+'"></i>';
-    };
+    const height=r=>Math.max(2,finite(r[metric])?Math.round((r[metric]-lo)/(hi-lo)*88):0)+'%';
+    chart.setAttribute('aria-label',fields[metric][0]+' by hour');
+    // Keep the slider and bars mounted when only the reading changes.
+    // Updating the heights in place lets the existing motion rules apply.
+    const bars=chart.querySelector('#fhBars')?.children;
+    if(bars?.length===n){
+      rows.forEach((r,i)=>{
+        bars[i].style.height=height(r);
+        bars[i].classList.toggle('absent',!finite(r[metric]));
+      });
+      return;
+    }
+    const bar=r=>'<i style="height:'+height(r)+'" class="'+(finite(r[metric])?'':'absent')+'"></i>';
     const count=Math.min(5,n);
     const ticks=n===24?[0,6,12,18,23]:Array.from({length:count},(_,i)=>Math.round(i*(n-1)/Math.max(1,count-1)));
     chart.innerHTML='<div id="fhBars" aria-hidden="true">'+rows.map(bar).join('')+'</div>'+
@@ -9735,6 +9805,7 @@ function hourExplorer(){
       }
       range.onpointerdown=e=>{
         if(!e.isPrimary||e.button!==0)return;
+        stop();
         e.preventDefault();range.setPointerCapture(e.pointerId);
         drag={x:e.clientX,y:e.clientY,id:e.pointerId,moved:false};
         range.focus({preventScroll:true});
@@ -9752,7 +9823,6 @@ function hourExplorer(){
       range.onpointerup=e=>{if(drag?.id===e.pointerId)seek(e);drag=null};
       range.onlostpointercapture=range.onpointercancel=()=>{drag=null};
     }
-    chart.setAttribute('aria-label',fields[metric][0]+' by hour');
   }
   function phase(r){
     if(r.phase!=='dry'||!finite(r.cloud))return titles[r.phase];
@@ -9764,31 +9834,48 @@ function hourExplorer(){
     const when=clock(r.start)+' – '+clock(r.end)+' PT';
     const wind=finite(r.bearing)?['N','NE','E','SE','S','SW','W','NW'][Math.round(r.bearing/45)%8]+' ':'';
     const reading=value(r,metric);
-    const mark=phase(r);
+    const mark=r.models.length?phase(r):'No forecast';
     $('fhRange').value=String(index);
     $('fhEarlier').disabled=index===0;
     $('fhLater').disabled=index===rows.length-1;
     $('fhRange').setAttribute('aria-valuetext',when+', '+mark+', '+fields[metric][0]+' '+reading.replace('&lt;','under '));
-    for(const [i,bar] of [...$('fhBars').querySelectorAll('i')].entries())bar.classList.toggle('here',i===index);
+    selectedBar?.classList.remove('here');
+    selectedBar=$('fhBars').children?.[index];
+    selectedBar?.classList.add('here');
     if(redraw){
-      const art=$('fhArt'),reduce=reduced();
-      // Keep the lift moving along the cable when playback changes the sky.
-      const ride=previousRide??art.querySelector('.f7Car')?.getAnimations?.()[0]?.currentTime;
-      art.innerHTML=hourlyScene(r,place,reduce);
-      if(finite(ride)&&!reduce){
-        const animation=art.querySelector('.f7Car')?.getAnimations?.()[0];
-        if(animation)animation.currentTime=ride;
+      const art=$('fhArt'),reduce=reduced(),scene=hourlyScene(r,place,reduce);
+      if(sceneHost!==art||lastScene!==scene){
+        // Carry the current animation time through a change of weather.
+        // Avoid restarting the gondola, clouds and flurries on every tick.
+        const elapsed=new Map();
+        if(!reduce&&sceneHost===art)for(const a of art.getAnimations?.({subtree:true})||[]){
+          if(a.animationName&&finite(a.currentTime))elapsed.set(a.animationName,a.currentTime);
+        }
+        if(finite(previousRide))elapsed.set('f7Ride',previousRide);
+        art.innerHTML=scene;
+        lastScene=scene;sceneHost=art;
+        if(!reduce&&elapsed.size)for(const a of art.getAnimations?.({subtree:true})||[]){
+          const t=elapsed.get(a.animationName);
+          if(finite(t))a.currentTime=t;
+        }
       }
     }
     bands.forEach((band,i)=>{
-      const other=band[index];
-      const label=other.phase==='mix'?'Mix':other.phase==='split'?'Varies':other.phase==='unknown'?'—':titles[other.phase];
-      const text=label+' '+num(other.temp,'°');
-      const tile=$('fhBand'+i);
+      const other=band[index],p=vm.sites[site-site%3+i];
+      const match=other?.start===r.start&&other.end===r.end&&other.models.length;
+      const phaseKey=match?other.phase:'unknown';
+      const label=phaseKey==='mix'?'Mix':phaseKey==='split'?'Varies':phaseKey==='unknown'?'':titles[phaseKey];
+      const text=match?[label,num(other.temp,'°')].filter(Boolean).join(' '):'—';
+      const tile=$('fhBand'+i),amount=$('fhAmount'+i);
       tile.textContent=text;
-      tile.dataset.phase=other.phase;
-      const p=vm.sites[site-site%3+i];
-      tile.closest?.('button')?.setAttribute('aria-label',p.band+', '+p.name+', '+met(p.elevation)+', '+text);
+      tile.dataset.phase=phaseKey;
+      // One shared time cursor for all bands. The value follows the
+      // selected chart, including units. Temperature is already visible.
+      const reading=match?value(other,metric).replace('&lt;','<'):'—';
+      amount.hidden=metric==='temp'||!match;
+      amount.textContent=amount.hidden?'':reading;
+      const spoken=match?[phase(other),num(other.temp,'°C'),metric==='temp'?'':fields[metric][0]+' '+(reading==='—'?'unavailable':reading.replace('<','under '))].filter(Boolean).join(', '):'no forecast';
+      tile.closest?.('button')?.setAttribute('aria-label',[p.band,p.name,met(p.elevation),when,spoken].join(', '));
     });
     $('fhState').textContent=mark;
     $('fhState').dataset.phase=r.phase;
@@ -9807,7 +9894,8 @@ function hourExplorer(){
         '<details id="fhExtra"><summary id="fhExpand">More readings '+icon('chevron',15)+'</summary>'+
         '<div class="fhSecondary">'+choices.slice(6).join('')+'</div></details>';
     }else model.forEach(([k,v],i)=>{
-      tiles[i].querySelector('b').innerHTML=v;
+      const cell=tiles[i].querySelector('b');
+      if(cell.innerHTML!==v)cell.innerHTML=v;
       tiles[i].setAttribute('aria-pressed',String(k===metric));
     });
     $('fhCount').textContent=r.models.length===1?'1 model · ':!r.models.length?'No data · ':'';
@@ -9837,7 +9925,7 @@ function hourExplorer(){
     const mountain=site<3?0:3;
     bands=[0,1,2].map(i=>mountain+i===site?rows:forecastHours(data,mountain+i,vm.days[day]));
     const heights=vm.sites.slice(mountain,mountain+3).map((p,j)=>button('site:'+(mountain+j),
-      p.band+'<span id="fhBand'+j+'"></span>','',p.name,'aria-pressed="'+(mountain+j===site)+'"')).join('');
+      p.band+'<span id="fhBand'+j+'"></span><span class="fhAmount" id="fhAmount'+j+'"></span>','',p.name,'aria-pressed="'+(mountain+j===site)+'"')).join('');
     const swap='<svg aria-hidden="true" width="19" height="13" viewBox="0 0 20 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h15l-3-3M18 10H3l3 3"/></svg>';
     const title=button('prev',icon('back',18),'','Previous day',day?'':'disabled')+
       '<h3>'+dateLabel(start)+'</h3>'+button('next',icon('nextCam',18),'','Next day',day+1<vm.days.length?'':'disabled');
@@ -9891,10 +9979,11 @@ function hourExplorer(){
       paintHour();
       // Announce discrete steps. A drag uses the native range value,
       // and animation should never announce every frame.
-      $('fhAnnouncement').textContent=$('fhTime').textContent+', '+phase(rows[index])+', '+
+      $('fhAnnouncement').textContent=$('fhTime').textContent+', '+$('fhState').textContent+', '+
         fields[metric][0]+' '+value(rows[index],metric).replace('&lt;','under ');
     }
     if(v.startsWith('metric:')&&Object.hasOwn(fields,v.slice(7))){
+      if(metric===v.slice(7)&&manualMetric)return;
       manualMetric=true;metric=v.slice(7);
       $('fhPeriods').innerHTML=periodStrip();
       plot();paintHour(false);
@@ -9913,12 +10002,34 @@ const guideForecast=(()=>{
   const showing=()=>visible&&!document.hidden;
   const inDetail=()=>$('modal').open&&document.querySelector('#fcDetail');
   const usable=now=>checked!==null&&now>=checked&&now-checked<12*forecastHour;
-  function state(){
+  // The model rows are immutable. Reuse calendar and period calculations
+  // within an hour, but never across a data replacement or clock boundary.
+  let cacheData=null,cacheHour=null,lastTeaser='',returnControl='';
+  const outlooks=new Map();
+  function state(compare=false){
     const now=Date.now(),ok=data&&usable(now);
+    const hour=Math.floor(now/forecastHour);
+    if(cacheData!==data||cacheHour!==hour){
+      outlooks.clear();cacheData=data;cacheHour=hour;
+    }
+    if(ok&&!outlooks.has(site))outlooks.set(site,snowOutlook(data,site,now));
+    const outlook=ok?outlooks.get(site):{days:[],windows:[]};
+    if(compare&&!outlook.week&&outlook.days.length){
+      // Use the exact same local boundaries, including today's remaining hours
+      // and clock changes. Take the median of complete model totals per site.
+      const week=outlook.days.slice(0,7);
+      const bounds=week.map(d=>[data.times.indexOf(d.start),data.times.indexOf(d.end)]);
+      outlook.week=[0,1,2].map(i=>{
+        const id=site-site%3+i;
+        if(id===site)return week;
+        const interval=snowIntervals(data,id);
+        return bounds.map(([start,end])=>interval(start,end));
+      });
+    }
     return {site,day,sites:forecastSites,score:checks.result(now),checked:ok?checked:null,
       sources:ok?data.sources:[],loading,error,
       stale:!!ok&&(now-checked>=2*forecastHour||data.sources.every(m=>m.run&&now-m.run>24*forecastHour)),
-      ...(ok?snowOutlook(data,site,now):{days:[],windows:[]})};
+      ...outlook};
   }
   function read(){
     if(hasCache)return;
@@ -9944,10 +10055,20 @@ const guideForecast=(()=>{
   function paint(mode='refresh'){
     if(!showing())return;
     activeHour=Math.floor(Date.now()/forecastHour);
-    const vm=state(),teaser=$('guideForecast');
+    const vm=state(true),teaser=$('guideForecast');
     const focused=teaser.contains?.(document.activeElement)&&document.activeElement?.dataset?.v;
-    teaser.innerHTML=forecastTeaser(vm);
-    if(focused)Array.from(teaser.querySelectorAll('button')).find(b=>b.dataset.v===focused)?.focus({preventScroll:true});
+    const markup=forecastTeaser(vm);
+    if(markup!==lastTeaser||!teaser.firstElementChild){
+      const strip=teaser.querySelector('.fcStrip'),scroll=strip?.scrollLeft||0;
+      teaser.innerHTML=markup;lastTeaser=markup;
+      const next=teaser.querySelector('.fcStrip');
+      if(next){
+        if(scroll)next.scrollLeft=scroll;
+        if(!strip||mode==='week')next.classList.add('fcArrive');
+      }
+      if(focused)(Array.from(teaser.querySelectorAll('button')).find(b=>b.dataset.v===focused)||
+        teaser.querySelector('.fcTitle'))?.focus({preventScroll:true});
+    }
     if(explorer.active()){
       day=Math.max(0,vm.days.findIndex(d=>explorer.at()>=d.start&&explorer.at()<d.end));
       if(!explorer.show(vm,data,day,mode))detail(state());
@@ -10011,8 +10132,24 @@ const guideForecast=(()=>{
       if(loading)paint();else refresh(error);
     }else{clearTimeout(timer);explorer.leave()}
   }
+  // A refresh can replace the control that originally opened the dialog.
+  // Preserve a keyboard user's return point even if that node is gone.
+  $('modal').addEventListener('close',()=>{
+    if($('modal').open||!returnControl)return;
+    const control=returnControl;returnControl='';
+    if(!visible||document.activeElement!==document.body)return;
+    const root=$('guideForecast');
+    (Array.from(root.querySelectorAll('button')).find(b=>b.dataset.v===control)||
+      root.querySelector('.fcTitle'))?.focus({preventScroll:true});
+  });
   function action(v){
     if(!visible)return;
+    if(!$('modal').open) returnControl=$('guideForecast').contains?.(document.activeElement)&&
+      /^(open|hours:\d+|day:\d+)$/.test(v)?v:'';
+    if(v==='swap-week'){
+      site=(site+3)%6;
+      paint('week');return;
+    }
     if(/^hours:([0-9]|1[0-5])$/.test(v)){
       day=Number(v.slice(6));
       const vm=state();
@@ -11349,7 +11486,7 @@ async function gemWeather(now=Date.now()){
     $('guide').hidden=!show;
     $('guideButton').setAttribute('aria-expanded',String(show));
     if(show){
-      $('layerbox').hidden=true;
+      closeMapDetails();
       $('guide').scrollTop=0;
       paintGuide();refresh(error);
       $('guideTitle').focus({preventScroll:true});
@@ -11399,6 +11536,7 @@ async function gemWeather(now=Date.now()){
     document.body.classList.toggle('inWorkspace',!mapping);
     document.body.classList.toggle('hasSheet',mapping&&!guiding&&layer!=='slopes');
     updateLayerLabel(layer,mapping&&!guiding);
+    phoneSheet.update();
     for(const b of $('wxModes').querySelectorAll('[data-action=mapMode]')){
       b.setAttribute('aria-pressed',String(b.dataset.v===layer));
     }
@@ -11498,7 +11636,7 @@ async function gemWeather(now=Date.now()){
       if(parked&&parked.id!==S.selected){forget();refit()}
     }
     priorLayer=next==='slopes'&&active?mode:'';
-    $('layerbox').hidden=true;unhover();
+    closeMapDetails();unhover();
     let changedSlope=false;
     let s=active?snapshot():parked;
     if(slopes.active()){
@@ -11551,10 +11689,13 @@ async function gemWeather(now=Date.now()){
   }
   document.addEventListener('keydown',e=>{
     if((e.target?.dataset?.action!=='mapMode'&&e.target?.id!=='mapOptions')||e.metaKey||e.ctrlKey||e.altKey)return;
-    if(pickerOpen&&['ArrowDown','ArrowUp','Home','End'].includes(e.key)){
-      const buttons=[...$('wxModes').querySelectorAll('button')].filter(b=>b.offsetWidth),i=buttons.indexOf(e.target),n=buttons.length;
-      e.preventDefault();
-      buttons[[(i+1)%n,(i+n-1)%n,0,n-1][['ArrowDown','ArrowUp','Home','End'].indexOf(e.key)]].focus();
+    if(pickerOpen){
+      const buttons=[...$('wxModes').querySelectorAll('button')].filter(b=>b.offsetWidth);
+      const i=buttons.indexOf(e.target),n=buttons.length;
+      if(i<0||!n)return;
+      const next={ArrowDown:(i+1)%n,ArrowRight:(i+1)%n,ArrowUp:(i+n-1)%n,ArrowLeft:(i+n-1)%n,Home:0,End:n-1}[e.key];
+      if(next===undefined)return;
+      e.preventDefault();buttons[next].focus();
       return;
     }
     if(phoneMaps.matches)return;
@@ -11643,7 +11784,7 @@ async function gemWeather(now=Date.now()){
   }
   function tap(e,id){
     if(!active)return false;
-    if(!$('layerbox').hidden){$('layerbox').hidden=true;return true}
+    if(!$('layerbox').hidden){closeMapDetails();return true}
     const p=ground.visible(...world(e.offsetX,e.offsetY));
     if(p)inspect(p);
     else toast('Select a point inside the terrain map.');
@@ -12560,21 +12701,28 @@ const pullRefresh=(()=>{
   document.addEventListener('visibilitychange',cancel);
   return {cancel};
 })();
-let visibleSurface='',enterMotion=null,surfaceRAF=0;
+let visibleSurface='',paintedSurface='',enterMotion=null,surfaceRAF=0;
+reducedMotion.addEventListener('change',()=>{
+  if(!reducedMotion.matches)return;
+  cancelAnimationFrame(surfaceRAF);
+  enterMotion?.cancel();enterMotion=null;paintedSurface=visibleSurface;
+});
 function showSurface(key){
   if(key===visibleSurface)return;
-  const previous=visibleSurface;
+  const previous=paintedSurface;
   visibleSurface=key;
   if(key!=='plan')lapView.hide();
   else lapView.show();
-  if(!previous)return;
+  if(!previous){paintedSurface=key;return}
   pullRefresh.cancel();
-  enterMotion?.cancel();cancelAnimationFrame(surfaceRAF);
-  if(reducedMotion.matches)return;
+  enterMotion?.cancel();enterMotion=null;cancelAnimationFrame(surfaceRAF);
+  if(reducedMotion.matches||document.hidden||key===previous){paintedSurface=key;return}
   // Animate the incoming content only. The map, live position and tab bar
   // retain their coordinates, even when the user rapidly changes sections.
   surfaceRAF=requestAnimationFrame(()=>{
-    if(visibleSurface!==key||document.hidden||reducedMotion.matches)return;
+    if(visibleSurface!==key)return;
+    paintedSurface=key;
+    if(document.hidden||reducedMotion.matches)return;
     const group=k=>({guide:1,plan:3,day:4}[k]||0);
     const order=['trails','feel','weather','cameras','slopes'];
     const dir=Math.sign(group(key)-group(previous)||order.indexOf(key)-order.indexOf(previous));
@@ -12878,7 +13026,7 @@ const lapView=(()=>{
     hero.hidden=flat;
     $('lapReturn').hidden=!flat;
     $('map').classList.toggle('lapShowing',!flat);
-    if(!flat){$('layerbox').hidden=true;requestAnimationFrame(artwork)}
+    if(!flat){closeMapDetails();requestAnimationFrame(artwork)}
   }
   function set(route){
     const code=route?routeCode(route):'';
@@ -13104,6 +13252,7 @@ const lapView=(()=>{
 function action(a,v,b){
   if(a.startsWith('sync')){skiLibrary.dispatch(a,v,b);return}
   if(a.startsWith('journal')){journalAction(a,v);return}
+  const mapTrigger=a==='mapMode'?pickerAnchor:null;
   if(handleMapControls(a,b))return;
   if(a==='snowForecast'){guideForecast.action(v);return}
   if(a==='pickPeak'){pickPeak(v);return}
@@ -13120,7 +13269,12 @@ function action(a,v,b){
   if(a==='slopeOpen'&&S.selected){snowMap.switchLayer('slopes',true);return}
   if(a==='iceFilters'){iceFiltersOpen=!iceFiltersOpen;updateFastFilters();return}
   if(['resetFilters','home','kind'].includes(a))iceFiltersOpen=false;
-  if(a==='mapMode'){snowMap.switchLayer(v);(mapPickerMode()?$('mapHome'):b)?.focus?.({preventScroll:true});return}
+  if(a==='mapMode'){
+    snowMap.switchLayer(v);
+    const target=mapPickerMode()?(v!=='slopes'&&mapTrigger?.offsetWidth?mapTrigger:$('mapHome')):b;
+    target?.focus?.({preventScroll:true});
+    return;
+  }
   if(a==='dropPin'){snowMap.forget();invalidate();return}
   if(a==='tab'&&S.tab===v&&(slopes.active()||snowMap.active())){
     slopes.close();snowMap.close();snowMap.forget();snowMap.updateModes();return
@@ -13172,9 +13326,11 @@ function action(a,v,b){
     case 'mapData':$('modal').close();saveText('Fallline-map.json',JSON.stringify({...TERRAIN,areas:AREAS,oblique:OBLIQUE}),'application/json');break;
     case 'layers':{
       if(sheetPhones.matches&&document.body.classList.contains('listTall'))setExpanded(false);
-      const box=$('layerbox');box.hidden=!box.hidden;
-      if(!box.hidden&&b?.id==='mapOptions')box.querySelector('input')?.focus({preventScroll:true});
-      if(!box.hidden)box.scrollTop=0;
+      const box=$('layerbox');
+      if(!box.hidden){closeMapDetails(true);break}
+      box.hidden=false;box.scrollTop=0;
+      syncLayerControls();
+      box.querySelector('input')?.focus({preventScroll:true});
       break;
     }
     case 'expandMap':{
@@ -13258,7 +13414,7 @@ function action(a,v,b){
 }
 document.addEventListener('click',e=>{
   const b=e.target.closest('button[data-action]');
-  if(!e.target.closest('#layerbox')&&b?.dataset.action!=='layers')$('layerbox').hidden=true;
+  if(!e.target.closest('#layerbox')&&b?.dataset.action!=='layers')closeMapDetails();
   if(b){
     const {action:name,v}=b.dataset,keyboard=e.detail===0;
     if(e.isTrusted&&!keyboard&&(['guide','mapHome','mapMode','guideLayer','tab','planMode','kind','choosePeak','guideRefresh','refresh'].includes(name)||name==='wx'&&v==='refresh'))selectionFeedback();
@@ -13301,6 +13457,25 @@ document.addEventListener('change',e=>{
 });
 document.addEventListener('keydown',e=>{
   if($('modal').open||$('lapViewer').open)return;
+  if(!pickerOpen&&!e.ctrlKey&&!e.altKey&&!e.metaKey){
+    // Keep Tab order native. Arrow keys move focus without activating a
+    // potentially expensive screen or starting a recording.
+    const nav=e.target?.closest?.('nav[aria-label="Workspace"]');
+    if(nav&&['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){
+      const buttons=Array.from(nav.querySelectorAll('button')).filter(b=>b.offsetWidth&&!b.disabled);
+      const i=buttons.indexOf(e.target),n=buttons.length;
+      if(i>=0){
+        e.preventDefault();
+        buttons[{ArrowLeft:(i+n-1)%n,ArrowRight:(i+1)%n,Home:0,End:n-1}[e.key]].focus({preventScroll:true});
+      }
+      return;
+    }
+    if(e.target===$('mapHome')&&mapPickerMode()&&['ArrowDown','ArrowUp'].includes(e.key)&&
+       !snowMap.guideOpen()&&!document.body.classList.contains('inWorkspace')){
+      e.preventDefault();if(!e.repeat)handleMapControls('mapHome',e.target);
+      return;
+    }
+  }
   if(pickerOpen){
     if(e.key==='Escape'){closeMapPicker(true);e.preventDefault()}
     return;
@@ -13314,7 +13489,10 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&iceFiltersOpen&&$('layerbox').hidden&&!snowMap.active()&&$('iceFilters')&&innerWidth<=735){
     iceFiltersOpen=false;updateFastFilters();$('iceFilters').focus();return
   }
-  if(e.key==='Escape'){if(!$('layerbox').hidden)$('layerbox').hidden=true;else if(S.selected)changeTab(S.returnTab)}
+  if(e.key==='Escape'){
+    if(!$('layerbox').hidden){closeMapDetails(true);e.preventDefault()}
+    else if(S.selected)changeTab(S.returnTab);
+  }
   if(snowMap.active())return;
   if(e.key==='/'&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!e.isComposing&&!e.target?.closest?.('input,select,textarea,[contenteditable]')&&$('query')&&document.activeElement!==$('query')){e.preventDefault();$('query').focus()}
 });
@@ -13409,9 +13587,26 @@ function updateLayerLabel(layer,mapping){
   if(!mapping&&pickerOpen)closeMapPicker(false);
   const label=!mapping||layer==='trails'?'Map':phoneMaps.matches?name:'Map · '+name;
   $('layerLabel').textContent=label;
-  $('mapHome').setAttribute('aria-label',mapping?label+', choose map view, '+name+' selected':'Map');
-  $('mapHome').title=mapping?'Choose map view':'Return to map';
-  $('layerStack').setAttribute('aria-label',phoneMaps.matches?'Choose map layer':'Map details');
+  const choose=mapping&&mapPickerMode();
+  const description=choose?'Choose map view':mapping?'Toggle full map':'Return to map';
+  $('mapHome').setAttribute('aria-label',mapping?'Map, '+name+' selected. '+description:'Map');
+  $('mapHome').title=description;
+  syncLayerControls();
+}
+function syncLayerControls(){
+  const details=!$('layerbox').hidden,stack=$('layerStack');
+  const chooser=phoneMaps.matches&&!details&&!document.body.classList.contains('inWorkspace');
+  stack.title=chooser?'Choose map layer':details?'Close map details':'Map details';
+  stack.setAttribute('aria-label',stack.title);
+  stack.setAttribute('aria-controls',chooser?'wxModes':'layerbox');
+  stack.setAttribute('aria-expanded',String(chooser?pickerOpen:details));
+  $('mapOptions').setAttribute('aria-expanded',String(details));
+}
+function closeMapDetails(focus=false){
+  if($('layerbox').hidden)return;
+  $('layerbox').hidden=true;
+  syncLayerControls();
+  if(focus)$('layerStack').focus({preventScroll:true});
 }
 function closeMapPicker(focus){
   pickerOpen=false;
@@ -13419,18 +13614,18 @@ function closeMapPicker(focus){
   $('mapHome').setAttribute('aria-expanded','false');
   if(focus)(pickerAnchor||$('mapHome')).focus({preventScroll:true});
   pickerAnchor=null;
-  $('layerStack').setAttribute('aria-expanded','false');
+  syncLayerControls();
 }
 function handleMapControls(a,b){
   const fromStack=a==='layers'&&b?.id==='layerStack'&&$('layerbox').hidden;
   if(((fromStack&&phoneMaps.matches)||(a==='mapHome'&&mapPickerMode()))&&!snowMap.guideOpen()&&!document.body.classList.contains('inWorkspace')){
     if(pickerOpen)closeMapPicker(true);
     else{
-      $('layerbox').hidden=true;
+      closeMapDetails();
       pickerAnchor=fromStack?b:$('mapHome');
       pickerOpen=true;
       positionLayerPicker();
-      if(phoneMaps.matches)$('layerStack').setAttribute('aria-expanded','true');
+      syncLayerControls();
       document.body.classList.add('choosingMap');
       $('mapHome').setAttribute('aria-expanded','true');
       const current=$('wxModes').querySelector('[aria-pressed=true]')||$('wxModes').querySelector('button');
@@ -13453,7 +13648,8 @@ document.addEventListener('pointerdown',e=>{
   if(pickerOpen&&!e.target.closest('#wxModes,#mapHome,#layerStack'))closeMapPicker(false);
 },true);
 document.addEventListener('focusin',e=>{
-  if(pickerOpen&&!e.target.closest('#wxModes,#mapHome,#layerStack'))closeMapPicker(false);
+  if(pickerOpen&&!e.target.closest?.('#wxModes,#mapHome,#layerStack'))closeMapPicker(false);
+  if(!$('layerbox').hidden&&!e.target.closest?.('#layerbox,#mapOptions,#layerStack'))closeMapDetails();
 });
 const solarMark=(shape,size=20)=>{
   const cross=shape==='sunrise'||shape==='sunset';

@@ -42,7 +42,9 @@ Open **Snow report** for resort totals and the forecast freezing level. In **Wea
 
 ## Snow forecast
 
-In **Guide**, tap a day on the snow chart for its hourly forecast. Drag on the graph or tap Play. Six readings are visible right away. Open **More readings** for the other six. Tap a reading to chart it, then use the arrows to move one hour at a time. Snow is shown in blue and rain in teal, with distinct labels and units. Switch between Whistler and Blackcomb or choose alpine, mid-mountain or valley to compare the same Pacific hour. The illustration follows the selected forecast, including light and precipitation. Reduce Motion keeps it still. No animation plays automatically through the timeline.
+In **Guide**, compare Alpine, Mid and Valley for the next seven days. The three rows use the same scale in centimetres. Today starts at the hour shown. A dash means no forecast and a zero means no snow forecast. Tap the mountain name to switch mountains. Swipe the dates on smaller screens or with larger text.
+
+Tap any day for an hourly forecast. All three elevations follow the same hour and chosen reading. Drag on the graph or tap Play. Six readings are visible right away. Open **More readings** for the other six. Tap a reading to chart it, then use the arrows to move one hour at a time. Snow is shown in blue and rain in teal, with distinct labels and units. Switch between Whistler and Blackcomb or choose alpine, mid-mountain or valley to compare the same Pacific hour. The illustration follows the selected forecast, including light and precipitation. Reduce Motion keeps it still. No animation plays automatically through the timeline.
 
 Planning for first chair? Tap the row ending at **9 AM PT** to see expected snowfall by morning. Before 9 AM it covers today from the current hour. Later it covers tomorrow from midnight. The resort’s past 24-hour snow total appears separately.
 
